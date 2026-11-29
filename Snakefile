@@ -1940,6 +1940,8 @@ rule collect_outputs:
         sas = lambda wcs: [
             f"{wcs.hugo_name}/sas/{wcs.structure_source}_{resrange}/naccess/{wcs.uniprot_ac}.rsa"
             for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]],
+        # Require per-range provenance to be generated. Keep these files in the
+        # NACCESS output directories because MAVISp expects exactly one file in simple_mode/sas/.
         sas_readmes=lambda wcs: [
             f"{wcs.hugo_name}/sas/{wcs.structure_source}_{resrange}/naccess/{wcs.uniprot_ac}.readme.txt"
             for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]],
