@@ -59,6 +59,8 @@ The pipeline requires the following databases:
 
 For `all` (the full workflow) and `essentials`, supply a PDB in `input_pdb` for each protein when running without FoldX. Omit `modules.mutations_aggregation.mutatex` from `config.yaml` to use this mode. The workflow collects ThermoMPNN and RaSP results and skips the MutateX-backed phosphorylation outputs. NACCESS calculates solvent accessibility from the trimmed input PDB and collects it in `simple_mode/sas/sasa.rsa`. With FoldX enabled, NACCESS continues to use the FoldX-prepared PDB. To include FoldX outputs, configure the MutateX repository and provide a complete scan for every residue range.
 
+Each per-range `sas/<structure_source>_<range>/naccess/<uniprot_ac>.readme.txt` records the input PDB used for NACCESS. SASA values can differ between runs that use FoldX-prepared structures and runs that use the trimmed `input_pdb`. The new per-range output path causes NACCESS to run again for results generated only under the old phosphorylation path.
+
 Before running the pipeline, please ensure that all the requirements are met.
 
 ### Input structure

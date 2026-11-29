@@ -1442,26 +1442,37 @@ rule phosphorylation_stability:
 rule naccess_sas:
     localrule: True
     output:
-        rsa="{hugo_name}/sas/{structure_source}_{resrange}/naccess/{uniprot_ac}.rsa"
+        rsa="{hugo_name}/sas/{structure_source}_{resrange}/naccess/{uniprot_ac}.rsa",
+        readme="{hugo_name}/sas/{structure_source}_{resrange}/naccess/{uniprot_ac}.readme.txt"
     input:
-        models=lambda wcs: [] if mutatex_path else f"{wcs.hugo_name}/structure_selection/original_model",
-        foldx_pdb=lambda wcs: [] if not mutatex_path else f"{mutatex_path}/" +\
+        readme_template=modules["mutations_aggregation"]["phosphorylation"]["naccess"]["readme"],
+        models=lambda wcs: [] if mutatex_path else [f"{wcs.hugo_name}/structure_selection/original_model"],
+        foldx_pdb=lambda wcs: [] if not mutatex_path else [f"{mutatex_path}/" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'research_field'].iloc[0]}/{wcs.hugo_name.lower()}/" +\
                         f"free/stability/mutatex_runs/{wcs.structure_source}_{wcs.resrange}/model_" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'model'].iloc[0]}/saturation/" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_scan/" +\
-                        f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_trimmed_model0_checked.pdb"
+                        f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_trimmed_model0_checked.pdb"]
     run:
         if input.foldx_pdb:
             pdb = Path(input.foldx_pdb[0])
+            source = "FoldX-prepared PDB from the MutateX repository"
         else:
             pdb = Path(input.models[0]) / f"{wildcards.uniprot_ac}_{wildcards.resrange}.pdb"
+            source = "Trimmed input_pdb"
         rsa = Path(output.rsa)
         outdir = rsa.parent
         outdir.mkdir(parents=True, exist_ok=True)
         pdb_name = rsa.with_suffix(".pdb").name
         shutil.copy(pdb, outdir / pdb_name)
         shell("cd {outdir:q} && naccess {pdb_name:q}")
+        template = Path(input.readme_template).read_text().rstrip()
+        Path(output.readme).write_text(
+            f"{template}\n\n"
+            f"Structure source: {source}\n"
+            f"Input PDB: {pdb}\n"
+            f"NACCESS input file: {pdb_name}\n"
+        )
 
 
 
@@ -1847,6 +1858,7 @@ rule metadata:
         metadata  = "{hugo_name}/metadata/metadata.yaml",
         importing = "{hugo_name}/metadata/importing.yaml"
     params:
+        # Track repository changes so the recorded FoldX version is refreshed.
         mutatex_repository = mutatex_path or ""
     run:
         gene    = wildcards.hugo_name
@@ -1927,6 +1939,9 @@ rule collect_outputs:
             for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]] if mutatex_path else [],
         sas = lambda wcs: [
             f"{wcs.hugo_name}/sas/{wcs.structure_source}_{resrange}/naccess/{wcs.uniprot_ac}.rsa"
+            for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]],
+        sas_readmes=lambda wcs: [
+            f"{wcs.hugo_name}/sas/{wcs.structure_source}_{resrange}/naccess/{wcs.uniprot_ac}.readme.txt"
             for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]],
         demask=lambda wcs: f"{wcs.hugo_name}/demask/myquery_predictions.txt",
         alphamissense=lambda wcs: f"{wcs.hugo_name}/alphamissense/am.tsv.gz",
@@ -2013,30 +2028,30 @@ rule collect_outputs:
             if phosphorylation_dir.is_dir() and not any(phosphorylation_dir.iterdir()):
                 phosphorylation_dir.rmdir()
 
-        # 5) demask
+        # demask
         dem_dir = out / "demask"
         dem_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(input.demask, dem_dir / "myquery_predictions.txt")
 
-        # 6) alphamissense
+        # alphamissense
         am_dir = out / "alphamissense"
         am_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(input.alphamissense, am_dir / "am.tsv.gz")
 
-        # 7) cancermuts
+        # cancermuts
         cm_dir = out / "cancermuts"
         cm_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(meta_src, cm_dir / meta_src.name)
 
-        # 8) efoldmine
+        # efoldmine
         ef_dir = out / "efoldmine"
         ef_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(input.efoldmine, ef_dir / Path(input.efoldmine).name)
 
-        # 9) metadata.yaml
+        # metadata.yaml
         shutil.copy(Path(hn) / "metadata" / "metadata.yaml", out / "metadata.yaml")
 
-        # 10) domain annotations (not available for non-canonical isoforms)
+        # domain annotations (not available for non-canonical isoforms)
         if input.pfam:
             pf_dir = out / "pfam"
             pf_dir.mkdir(parents=True, exist_ok=True)
@@ -2047,7 +2062,7 @@ rule collect_outputs:
             ted_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy(input.ted, ted_dir / "results.csv")
 
-        # 12) alphafold
+        # alphafold
         af_dir_path = Path(input.alphafold)
         af_csv = af_dir_path / f"{wildcards.hugo_name.lower()}/{wildcards.uniprot_ac}.csv"
 
@@ -2056,13 +2071,13 @@ rule collect_outputs:
             af_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy(af_csv, af_dir / af_csv.name)
 
-	# 13) merge stability
+        # merge stability
         ranges = sorted([Path(r).parent.name.split('_',1)[1] for r in input.structure_rasp],
             key=lambda x: int(x.split('-',1)[0]))
         merged_range = "_".join(ranges)
         base = out / "stability" / f"{wildcards.structure_source}_{merged_range}" / wildcards.structure_source / f"model_{wildcards.model}"
 
-        # 14) rasp predictions
+        # rasp predictions
         rasp_out = base / "rasp" / "post_processed.csv"
         (rasp_out.parent).mkdir(parents=True, exist_ok=True)
         rasp_files = []
@@ -2079,7 +2094,7 @@ rule collect_outputs:
                     header_written = True
                 fout.writelines(lines[1:])
        
-        # 15) ThermoMPNN predictions
+        # ThermoMPNN predictions
         thermompnn_out = base / "thermompnn" / (
             f"ThermoMPNN_inference_{wildcards.uniprot_ac}_{merged_range}_postprocessed.csv")
         thermompnn_out.parent.mkdir(parents=True, exist_ok=True)
@@ -2093,7 +2108,7 @@ rule collect_outputs:
                     header_written = True
                 fout.writelines(lines[1:])
 
-	# 16) foldx5 energies
+        # foldx5 energies
         fx_dir = base / "foldx5"
 
         def merge_foldx_csv(files, out_file):
@@ -2123,7 +2138,7 @@ rule collect_outputs:
             if fx_dir.is_dir() and not any(fx_dir.iterdir()):
                 fx_dir.rmdir()
 
-        # 17) mutation_list
+        # mutation_list
         ml_dir = out / "mutation_list"
         ml_dir.mkdir(parents=True, exist_ok=True)
         all_ml = glob.glob(f"{hn}/cancermuts/mutlist_*.txt")
@@ -2135,7 +2150,7 @@ rule collect_outputs:
             for line in fi:
                 fo.write(f"{line.rstrip()}\thttps://doi.org/10.1101/2022.10.22.513328\n")
 
-        # 18) touch the done‐file
+        # touch the done‐file
         Path(output[0]).touch()
 
 rule collect_outputs_idps:
