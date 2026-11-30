@@ -1881,6 +1881,12 @@ rule allosigma4:
               -i down_mutations.tsv -t 2 -d 8 -a 20")
 '''
 
+def metadata_pdb_id(row):
+    if row.structure_source in {"PDB", "Mod", "AlphaFill"}:
+        return row.model
+    return ""
+
+
 rule metadata:
     localrule: True
     input:
@@ -1890,7 +1896,8 @@ rule metadata:
         importing = "{hugo_name}/metadata/importing.yaml"
     params:
         # Track repository changes so the recorded FoldX version is refreshed.
-        mutatex_repository = mutatex_path or ""
+        mutatex_repository = mutatex_path or "",
+        pdb_id = lambda w: metadata_pdb_id(df.loc[df['protein'] == w.hugo_name].iloc[0])
     run:
         gene    = wildcards.hugo_name
         meta_dir = os.path.dirname(output.metadata)
@@ -1901,7 +1908,6 @@ rule metadata:
         uniprot_ac       = df.loc[df['protein'] == gene, 'uniprot_ac'].iloc[0]
         refseq_id        = df.loc[df['protein'] == gene, 'ref_seq'].fillna('').iloc[0]
         structure_source = df.loc[df['protein'] == gene, 'structure_source'].iloc[0]
-        pdb_id           = df.loc[df['protein'] == gene, 'input_pdb'].fillna('').iloc[0]
         raw_names        = df.loc[df['protein'] == gene, 'curator_name'].iloc[0]
         raw_affils       = df.loc[df['protein'] == gene, 'affiliation'].iloc[0]
 
@@ -1925,7 +1931,7 @@ rule metadata:
             'review_status': 0,
             'structure_source': structure_source,
             'linker_design': False,
-            'pdb_id': pdb_id,
+            'pdb_id': params.pdb_id,
             'stability_foldx_version': fetch_foldx_version(df, gene)
         }
         with open(output.metadata, 'w') as fh:
