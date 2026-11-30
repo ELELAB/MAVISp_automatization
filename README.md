@@ -87,11 +87,11 @@ where:
 | `AFDB` | AlphaFold Protein Structure Database | `v3`, `v4`, `v5`, or `v6`, matching the release used |
 | `AF2` | Locally generated AlphaFold 2 model | `AF2` |
 | `AF3` | AlphaFold 3 webserver model | `AF3` |
-| `PDB` | Experimental Protein Data Bank structure | A four-character PDB ID, such as `3PTB` |
-| `Mod` | Homology or edited template-based model | The experimental template’s PDB ID, or `AFDB`, `AF2`, or `AF3` for a predicted template |
+| `PDB` | Experimental Protein Data Bank structure | An uppercase four-character PDB ID, such as `3PTB` |
+| `Mod` | Homology or edited template-based model | The experimental template’s uppercase PDB ID, or `AFDB`, `AF2`, or `AF3` for a predicted template |
 | `AlphaFill` | Cofactor-bound model prepared with AlphaFill | `v4` for an AlphaFill-provided model, `v6` for a supplied AFDB v6 model, or `AF3` or `AF2` for a supplied AlphaFold model |
 
-PDB IDs are validated for format. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
+PDB IDs are validated for format and must use uppercase letters. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
 
 An additional and optional input file in txt format containing the mutations from other sources than COSMIC, cBioPortal, and Clinvar can be provided. The mutations will be aggregated along with all the mutations found in the afromentioned databases by cancermuts in the metatable. This file name must start with the hugo name of the protein in capital letters and end with .txt extension (i.e BLM_my_mutation_list.txt); the mutations must be reported in one letter code as reported below without header
 A34P

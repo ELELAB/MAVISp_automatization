@@ -380,12 +380,13 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
+PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
 STRUCTURE_MODEL_RULES = {
     "AFDB": (r"v[3-6]", "v3, v4, v5, or v6"),
     "AF2": (r"AF2", "AF2"),
     "AF3": (r"AF3", "AF3"),
-    "PDB": (r"[1-9][A-Za-z0-9]{3}", "a four-character PDB ID such as 3PTB"),
-    "Mod": (r"[1-9][A-Za-z0-9]{3}|AFDB|AF2|AF3", "a template PDB ID, AFDB, AF2, or AF3"),
+    "PDB": (PDB_ID_PATTERN, "an uppercase four-character PDB ID such as 3PTB"),
+    "Mod": (rf"{PDB_ID_PATTERN}|AFDB|AF2|AF3", "an uppercase template PDB ID, AFDB, AF2, or AF3"),
     "AlphaFill": (r"v4|v6|AF3|AF2", "v4, v6, AF3, or AF2"),
 }
 
