@@ -380,7 +380,45 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
+STRUCTURE_MODEL_RULES = {
+    "AFDB": (r"v[3-6]", "v3, v4, v5, or v6"),
+    "AF2": (r"AF2", "AF2"),
+    "AF3": (r"AF3", "AF3"),
+    "PDB": (r"[1-9][A-Za-z0-9]{3}", "a four-character PDB ID such as 3PTB"),
+    "Mod": (r"[1-9][A-Za-z0-9]{3}|AFDB|AF2|AF3", "a template PDB ID, AFDB, AF2, or AF3"),
+    "AlphaFill": (r"v4|v6|AF3|AF2", "v4, v6, AF3, or AF2"),
+}
+
+
+def validate_structure_models(rows, csv_path):
+    required = {"protein", "structure_source", "model"}
+    missing_columns = required.difference(rows.columns)
+    if missing_columns:
+        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing_columns))}")
+
+    errors = []
+    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
+        context = f"{csv_path} row {row_number} ({row.protein})"
+        if row.structure_source not in STRUCTURE_MODEL_RULES:
+            errors.append(
+                f"{context}: invalid structure_source {row.structure_source!r}. "
+                f"Expected one of {', '.join(STRUCTURE_MODEL_RULES)}."
+            )
+            continue
+
+        pattern, expected = STRUCTURE_MODEL_RULES[row.structure_source]
+        if re.fullmatch(pattern, str(row.model)) is None:
+            errors.append(
+                f"{context}: invalid model {row.model!r} for {row.structure_source}. "
+                f"Expected {expected}."
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
 df = pd.read_csv(config['input']['path'])
+validate_structure_models(df, config['input']['path'])
 
 #--------------------------------- Isoform handling -------------------------------#
 
