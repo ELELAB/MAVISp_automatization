@@ -738,14 +738,6 @@ rule structure_selection:
         if m.empty:
             raise ValueError(f"No row in df for gene {gene_uc}")
 
-        allowed_sources = {"AFDB", "AF3", "AF2", "PDB", "Mod"}
-        src = m["structure_source"].iloc[0]
-        if src not in allowed_sources:
-            raise ValueError(
-                f"Invalid structure_source '{src}' for gene {gene_uc}. "
-                f"Allowed values: {allowed_sources!r}"
-            )
-
         # ---------------- Basic vars ---------------- #
         gene_lc     = gene_uc.lower()
         uniprot_ac  = str(m["uniprot_ac"].iloc[0]).upper()
