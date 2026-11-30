@@ -1882,6 +1882,8 @@ rule allosigma4:
 '''
 
 def metadata_pdb_id(row):
+    if row.structure_source == "AlphaFill" and row.model in {"v4", "v6"}:
+        return "AFDB"
     if row.structure_source in {"PDB", "Mod", "AlphaFill"}:
         return row.model
     return ""
