@@ -1871,10 +1871,16 @@ rule metadata:
             person_affils = [x.strip() for x in raw_a.split(";") if x.strip()]
             curators_dict[name] = {"affiliation": person_affils}
 
+        aliases_path = os.path.join(gene, "cancermuts", "aliases.yaml")
+        with open(aliases_path) as fh:
+            aliases = yaml.safe_load(fh) or {}
+        ensembl_transcript_id = aliases.get("ensembl_transcript_id", "")
+
         metadata_dict = {
             'curators': curators_dict,
             'uniprot_ac': uniprot_ac,
             'refseq_id': refseq_id,
+            'ensembl_transcript_id': ensembl_transcript_id,
             'allosigma_distance_cutoff': [5.5],
 	    'allosigma_distance_mode': ['atomic_contacts'],
             'review_status': 0,
