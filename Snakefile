@@ -1574,10 +1574,8 @@ rule rasp_workflow:
     threads: 4
     shell:
         """
-        output_dir="{wildcards.path}/{wildcards.research_field}/{wildcards.hugo_name}/free/{wildcards.structure_source}_{wildcards.resrange}/{wildcards.model}_model"
-        mkdir -p "$output_dir"
+        output_dir=$(dirname -- "$(dirname -- "$(dirname -- {output.postprocessed:q})")")
         cp {config[modules][rasp][readme]} "$output_dir/"
-
         pdb_name=$(ls {input}/*_{wildcards.resrange}.pdb | xargs basename)
         processed_pdb=$(echo "$pdb_name" | sed 's/\.pdb$/_processed.pdb/')
 
