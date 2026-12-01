@@ -9,6 +9,7 @@ from cancermuts.datasources import ggetELMPredictions
 from cancermuts.exceptions import *
 from cancermuts.table import Table
 import pandas as pd
+import yaml
 
 parser=argparse.ArgumentParser(description='Pancancer: run Cancermuts"\
                                "software')
@@ -18,6 +19,7 @@ parser.add_argument("-a", "--uniprotAC", dest="uniprotAC", default= None, help="
 parser.add_argument("-r", "--refseq", dest="refseq", required=False, help="RefSeq isoform ID required for ClinVar mapping")
 parser.add_argument("-e", "--external_mutations", dest="external_mutations", nargs='+', default= None, help="csv file containing the external mutations to study")
 parser.add_argument("-f", "--isoform", dest="isoform", default=None, help="UniProt isoform accession (e.g. Q86Y26-4)")
+parser.add_argument("-t", "--enst_id", default=None, help="Ensembl transcript ID (e.g. ENST00000284776)")
 
 args=parser.parse_args()
 # create the corresponding uniprot object
@@ -25,11 +27,19 @@ up = UniProt()
 
 # get the sequence for the protein
 if args.isoform:
-    seq = up.get_sequence(args.prt, upid=args.uniprotID, upac=args.isoform.rsplit("-", 1)[0], isoform=args.isoform)
+    seq = up.get_sequence(args.prt, upid=args.uniprotID, upac=args.isoform.rsplit("-", 1)[0], isoform=args.isoform, enst_id=args.enst_id)
     # confirm non-canonical status
     print("Is the sequence canonical?", seq.is_canonical)
 else:
-    seq = up.get_sequence(args.prt, upid=args.uniprotID, upac=args.uniprotAC)
+    seq = up.get_sequence(args.prt, upid=args.uniprotID, upac=args.uniprotAC, enst_id=args.enst_id)
+
+if args.refseq:
+    seq.aliases["refseq"] = args.refseq
+
+with open("aliases.yaml", "w") as handle:
+    yaml.safe_dump(dict(seq.aliases), handle, sort_keys=False)
+
+print(seq.sequence)
 
 # save Ensembl transcript ID
 transcript_id = seq.aliases.get('ensembl_transcript_id')
@@ -37,9 +47,7 @@ if transcript_id:
     with open(f"transcript_id_{args.prt}.txt", "w") as fh:
         fh.write(transcript_id + "\n")
 else:
-    print("WARNING: no Ensembl transcript ID found for: f{args.prt}")
-
-print(seq.sequence)
+    print(f"WARNING: no Ensembl transcript ID found for: {args.prt}")
 
 # add mutations from cBioPortal
 try:
@@ -70,7 +78,6 @@ except ValueError as e:
 
 #add mutations from ClinVar:
 if args.refseq:
-    seq.aliases["refseq"] = args.refseq
     clinvar = ClinVar()
     clinvar_output = clinvar.add_mutations(seq, metadata=['clinvar_germline_classification', 'clinvar_germline_condition', 
         'clinvar_germline_review_status', 'genomic_mutations', 'clinvar_variant_id', 'genomic_coordinates', 

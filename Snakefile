@@ -1109,6 +1109,11 @@ rule cancermuts:
         base_id = row["base_id"]
         explicit_isoform = row["explicit_isoform"]
         ref_seq = row["ref_seq"]
+        enst_id = row.get("enst_id", None)
+        if pd.isna(enst_id):
+            enst_option = ""
+        else:
+            enst_option = f"--enst_id {enst_id}"
         
         if explicit_isoform:
             protein_id = base_id
@@ -1152,6 +1157,7 @@ rule cancermuts:
                                                -a {uniprot_ac} \
                                                   {isoform_option} \
                                                   {clinvar_option} \
+                                                  {enst_option} \
                                                -e {saturation_csv}")
         else:
             # pancancer_others
@@ -1169,6 +1175,7 @@ rule cancermuts:
                                                    -a {uniprot_ac} \
                                                       {isoform_option} \
                                                       {clinvar_option} \
+                                                      {enst_option} \
                                                    -e {external_mutation_list}")
             # pancancer
             else:
@@ -1179,6 +1186,7 @@ rule cancermuts:
                                                    -i {uniprot_id} \
                                                       {isoform_option} \
                                                       {clinvar_option} \
+                                                      {enst_option} \
                                                    -a {uniprot_ac}")
     #
 
@@ -1286,7 +1294,7 @@ rule mutlist:
         final_path = f"{path}/{research_field}/{wildcards.hugo_name.lower()}/"\
                         f"{cancermode}/{date}"
 
-        acc_clinvar = 'variants_to_check.csv entry_not_found.csv inconsistency_annotations.csv'
+        acc_files = 'variants_to_check.csv entry_not_found.csv inconsistency_annotations.csv aliases.yaml'
 
         shell("mkdir -p {final_path} &&"\
                 " mv {path}/{wildcards.hugo_name}/* {final_path} &&"\
@@ -1294,7 +1302,7 @@ rule mutlist:
                 " cp "\
                 "{final_path}/metatable_pancancer_{wildcards.hugo_name}.csv\
                 {wildcards.hugo_name}/cancermuts ; "\
-                f" for f in {acc_clinvar} ; do"\
+                f" for f in {acc_files} ; do"\
                 " if [ -f {final_path}/$f ] ; then"\
                 " cp "\
                 f"{final_path}/$f "\
@@ -1885,10 +1893,16 @@ rule metadata:
             person_affils = [x.strip() for x in raw_a.split(";") if x.strip()]
             curators_dict[name] = {"affiliation": person_affils}
 
+        aliases_path = os.path.join(gene, "cancermuts", "aliases.yaml")
+        with open(aliases_path) as fh:
+            aliases = yaml.safe_load(fh) or {}
+        ensembl_transcript_id = aliases.get("ensembl_transcript_id", "")
+
         metadata_dict = {
             'curators': curators_dict,
             'uniprot_ac': uniprot_ac,
             'refseq_id': refseq_id,
+            'ensembl_transcript_id': ensembl_transcript_id,
             'allosigma_distance_cutoff': [5.5],
 	    'allosigma_distance_mode': ['atomic_contacts'],
             'review_status': 0,
