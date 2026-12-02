@@ -179,16 +179,17 @@ modules['structure_selection'].update({"pdbminer_complexes":\
 
 modules['structure_selection']['procheck'].update({"readme":procheck_readme})
 
-def mutatex_trimmed_inputs(w):
-    """Return list of MutateX trimmed PDBs for this gene, or [] if external PDB is provided."""
+def structure_pdb_inputs(w):
+    """Declare the custom PDB or the legacy MutateX structure inputs."""
     row = df.loc[df['protein'].str.upper() == w.hugo_name]
     if row.empty:
         raise ValueError(f"No row in df for {w.hugo_name}")
     row = row.iloc[0]
 
-    # if external PDB is present, nothing to fetch from MutateX
     if not pd.isna(row['input_pdb']):
-        return []
+        return [row['input_pdb']]
+    if not mutatex_path:
+        raise ValueError(f"Set input_pdb for {w.hugo_name} in the input CSV when no MutateX repository is configured.")
 
     gene_lc     = w.hugo_name.lower()
     rf          = row['research_field']
@@ -199,19 +200,20 @@ def mutatex_trimmed_inputs(w):
     trimmed = row['trimmed']
     resranges = trimmed if isinstance(trimmed, (list, tuple)) else [trimmed]
 
-    base_repo = modules['mutations_aggregation']['mutatex']['repository']
-
     return [
-        f"{base_repo}/{rf}/{gene_lc}/free/stability/mutatex_input_preparation/"
+        f"{mutatex_path}/{rf}/{gene_lc}/free/stability/mutatex_input_preparation/"
         f"{ss}_{res}/model_{model}/saturation/{uniprot_ac}_trimmed.pdb"
         for res in resranges
     ]
 
-def fetch_foldx_version(modules, df, gene):
+def fetch_foldx_version(df, gene):
+    if not mutatex_path:
+        return None
+
     row = df.loc[df['protein'] == gene].iloc[0]
     versions= set()
     for resrange in row['trimmed']:
-        log_path = (f"{modules['mutations_aggregation']['mutatex']['repository']}/"
+        log_path = (f"{mutatex_path}/"
                     f"{row['research_field']}/{gene.lower()}/free/stability/mutatex_runs/"
                     f"{row['structure_source']}_{resrange}/model_{row['model']}/saturation/"
                     f"{row['uniprot_ac']}_scan/repair/repair_{row['uniprot_ac']}_trimmed_model0_checked/FoldXrun.log")
@@ -378,7 +380,46 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
+PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
+STRUCTURE_MODEL_RULES = {
+    "AFDB": (r"v[3-6]", "v3, v4, v5, or v6"),
+    "AF2": (r"AF2", "AF2"),
+    "AF3": (r"AF3", "AF3"),
+    "PDB": (PDB_ID_PATTERN, "an uppercase four-character PDB ID such as 3PTB"),
+    "Mod": (rf"{PDB_ID_PATTERN}|AFDB|AF2|AF3", "an uppercase template PDB ID, AFDB, AF2, or AF3"),
+    "AlphaFill": (r"v4|v6|AF3|AF2", "v4, v6, AF3, or AF2"),
+}
+
+
+def validate_structure_models(rows, csv_path):
+    required = {"protein", "structure_source", "model"}
+    missing_columns = required.difference(rows.columns)
+    if missing_columns:
+        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing_columns))}")
+
+    errors = []
+    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
+        context = f"{csv_path} row {row_number} ({row.protein})"
+        if row.structure_source not in STRUCTURE_MODEL_RULES:
+            errors.append(
+                f"{context}: invalid structure_source {row.structure_source!r}. "
+                f"Expected one of {', '.join(STRUCTURE_MODEL_RULES)}."
+            )
+            continue
+
+        pattern, expected = STRUCTURE_MODEL_RULES[row.structure_source]
+        if re.fullmatch(pattern, str(row.model)) is None:
+            errors.append(
+                f"{context}: invalid model {row.model!r} for {row.structure_source}. "
+                f"Expected {expected}."
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
 df = pd.read_csv(config['input']['path'])
+validate_structure_models(df, config['input']['path'])
 
 #--------------------------------- Isoform handling -------------------------------#
 
@@ -421,7 +462,7 @@ thermompnn_path=modules['thermompnn']['output_path_folder']
 df['output_thermompnn_folder'] = thermompnn_path
 
 # Mutatex
-mutatex_path=modules['mutations_aggregation']['mutatex']['repository']
+mutatex_path = (modules['mutations_aggregation'].get('mutatex') or {}).get('repository')
 
 # Rosetta
 rosetta_path=modules['rosetta_relax']['rosetta_folder'].rstrip("/")
@@ -537,13 +578,13 @@ rule all:
                structure_source = df_exploded['structure_source'],
                model = df_exploded['model']),
 
-        expand("{hugo_name}/phosphorylation/{structure_source}_{resrange}/mutatex/summary_stability.txt",
+        (expand("{hugo_name}/phosphorylation/{structure_source}_{resrange}/mutatex/summary_stability.txt",
             zip,
             hugo_name = df_exploded['protein'],
             resrange = df_exploded['trimmed'],
-            structure_source = df_exploded['structure_source']),
+            structure_source = df_exploded['structure_source']) if mutatex_path else []),
 
-        expand("{hugo_name}/phosphorylation/{structure_source}_{resrange}/naccess/{uniprot_ac}_trimmed_model0_checked.rsa",
+        expand("{hugo_name}/sas/{structure_source}_{resrange}/naccess/{uniprot_ac}.rsa",
             zip,
             hugo_name = df_exploded['protein'],
             resrange = df_exploded['trimmed'],
@@ -688,7 +729,7 @@ rule essentials_idps:
 rule structure_selection:
     localrule: True
     input:
-        mutatex_trimmed = mutatex_trimmed_inputs
+        pdbs = structure_pdb_inputs
     output:
         directory("{hugo_name}/structure_selection/original_model")
     run:
@@ -698,14 +739,6 @@ rule structure_selection:
         m = df[df["protein"].str.upper() == gene_uc]
         if m.empty:
             raise ValueError(f"No row in df for gene {gene_uc}")
-
-        allowed_sources = {"AFDB", "AF3", "AF2", "PDB", "Mod"}
-        src = m["structure_source"].iloc[0]
-        if src not in allowed_sources:
-            raise ValueError(
-                f"Invalid structure_source '{src}' for gene {gene_uc}. "
-                f"Allowed values: {allowed_sources!r}"
-            )
 
         # ---------------- Basic vars ---------------- #
         gene_lc     = gene_uc.lower()
@@ -739,7 +772,7 @@ rule structure_selection:
             # AF/MutateX: original model from the first resrange folder
             first_res = str(trimmed_list[0])
             mutatex_base_first = (
-                f"{modules['mutations_aggregation']['mutatex']['repository']}/"
+                f"{mutatex_path}/"
                 f"{rf}/{gene_lc}/free/stability/mutatex_input_preparation/"
                 f"{ss}_{first_res}/model_{model}/saturation/"
             )
@@ -749,7 +782,7 @@ rule structure_selection:
             shell("cp {src_orig} {gene_dir}/{uniprot_ac}.pdb")
         else:
             # Custom PDB → copy once as {gene_lc}/{UNIPROT}.pdb
-            shell("cp {pdb_custom} {gene_dir}/{uniprot_ac}.pdb")
+            shell("cp {pdb_custom:q} {gene_dir}/{uniprot_ac}.pdb")
 
         # ---------------- TRIMMED per-resrange PDBs (in root_dir/) ---------------- #
         for resrange in trimmed_list:
@@ -757,7 +790,7 @@ rule structure_selection:
             if pd.isna(pdb_custom):
                 # AF/MutateX: copy pre-trimmed
                 mutatex_trimmed = (
-                    f"{modules['mutations_aggregation']['mutatex']['repository']}/"
+                    f"{mutatex_path}/"
                     f"{rf}/{gene_lc}/free/stability/mutatex_input_preparation/"
                     f"{ss}_{resrange}/model_{model}/saturation/{uniprot_ac}_trimmed.pdb"
                 )
@@ -1399,13 +1432,13 @@ rule denovo_phospho:
 rule phosphorylation_stability:
     localrule: True
     input:
-        data=lambda wcs: f"{modules['mutations_aggregation']['mutatex']['repository']}/" +\
+        data=lambda wcs: f"{mutatex_path}/" +\
                          f"{df.loc[df['protein'] == wcs.hugo_name, 'research_field'].iloc[0]}/{wcs.hugo_name.lower()}/" +\
                          f"free/stability/mutatex_runs/{wcs.structure_source}_" +\
                          f"{wcs.resrange}/model_" +\
                          f"{df.loc[df['protein'] == wcs.hugo_name, 'model'].iloc[0]}/saturation/" +\
                          f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_scan/results/mutation_ddgs/final_averages/",
-        pdb=lambda wcs: f"{modules['mutations_aggregation']['mutatex']['repository']}/" +\
+        pdb=lambda wcs: f"{mutatex_path}/" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'research_field'].iloc[0]}/{wcs.hugo_name.lower()}/" +\
                         f"free/stability/mutatex_runs/{wcs.structure_source}_" +\
                         f"{wcs.resrange}/model_" +\
@@ -1438,23 +1471,40 @@ rule phosphorylation_stability:
                   bash run_ddgs.sh {os.path.basename(input.pdb)} {mutlist}
                """)
 
-rule phosphorylation_sas:
+rule naccess_sas:
     localrule: True
     output:
-        rsa="{hugo_name}/phosphorylation/{structure_source}_{resrange}/naccess/{uniprot_ac}_trimmed_model0_checked.rsa"
+        rsa="{hugo_name}/sas/{structure_source}_{resrange}/naccess/{uniprot_ac}.rsa",
+        readme="{hugo_name}/sas/{structure_source}_{resrange}/naccess/{uniprot_ac}.readme.txt"
     input:
-        pdb=lambda wcs: f"{modules['mutations_aggregation']['mutatex']['repository']}/" +\
+        readme_template=modules["mutations_aggregation"]["phosphorylation"]["naccess"]["readme"],
+        models=lambda wcs: [] if mutatex_path else [f"{wcs.hugo_name}/structure_selection/original_model"],
+        foldx_pdb=lambda wcs: [] if not mutatex_path else [f"{mutatex_path}/" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'research_field'].iloc[0]}/{wcs.hugo_name.lower()}/" +\
                         f"free/stability/mutatex_runs/{wcs.structure_source}_{wcs.resrange}/model_" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'model'].iloc[0]}/saturation/" +\
                         f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_scan/" +\
-                        f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_trimmed_model0_checked.pdb"
+                        f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}_trimmed_model0_checked.pdb"]
     run:
-        outdir = os.path.dirname(output.rsa)
-        pdb_fname = os.path.basename(input.pdb)
-        shutil.copy(modules['mutations_aggregation']['phosphorylation']['naccess']['readme'], outdir)
-        shutil.copy(input.pdb, outdir)
-        shell(f"cd {outdir} && naccess {pdb_fname}")
+        if input.foldx_pdb:
+            pdb = Path(input.foldx_pdb[0])
+            source = "FoldX-prepared PDB from the MutateX repository"
+        else:
+            pdb = Path(input.models[0]) / f"{wildcards.uniprot_ac}_{wildcards.resrange}.pdb"
+            source = "Trimmed input_pdb"
+        rsa = Path(output.rsa)
+        outdir = rsa.parent
+        outdir.mkdir(parents=True, exist_ok=True)
+        pdb_name = rsa.with_suffix(".pdb").name
+        shutil.copy(pdb, outdir / pdb_name)
+        shell("cd {outdir:q} && naccess {pdb_name:q}")
+        template = Path(input.readme_template).read_text().rstrip()
+        Path(output.readme).write_text(
+            f"{template}\n\n"
+            f"Structure source: {source}\n"
+            f"Input PDB: {pdb}\n"
+            f"NACCESS input file: {pdb_name}\n"
+        )
 
 
 
@@ -1835,6 +1885,14 @@ rule allosigma4:
               -i down_mutations.tsv -t 2 -d 8 -a 20")
 '''
 
+def metadata_pdb_id(row):
+    if row.structure_source == "AlphaFill" and row.model in {"v4", "v6"}:
+        return "AFDB"
+    if row.structure_source in {"PDB", "Mod", "AlphaFill"}:
+        return row.model
+    return ""
+
+
 rule metadata:
     localrule: True
     input:
@@ -1842,6 +1900,10 @@ rule metadata:
     output:
         metadata  = "{hugo_name}/metadata/metadata.yaml",
         importing = "{hugo_name}/metadata/importing.yaml"
+    params:
+        # Track repository changes so the recorded FoldX version is refreshed.
+        mutatex_repository = mutatex_path or "",
+        pdb_id = lambda w: metadata_pdb_id(df.loc[df['protein'] == w.hugo_name].iloc[0])
     run:
         gene    = wildcards.hugo_name
         meta_dir = os.path.dirname(output.metadata)
@@ -1852,7 +1914,6 @@ rule metadata:
         uniprot_ac       = df.loc[df['protein'] == gene, 'uniprot_ac'].iloc[0]
         refseq_id        = df.loc[df['protein'] == gene, 'ref_seq'].fillna('').iloc[0]
         structure_source = df.loc[df['protein'] == gene, 'structure_source'].iloc[0]
-        pdb_id           = df.loc[df['protein'] == gene, 'input_pdb'].fillna('').iloc[0]
         raw_names        = df.loc[df['protein'] == gene, 'curator_name'].iloc[0]
         raw_affils       = df.loc[df['protein'] == gene, 'affiliation'].iloc[0]
 
@@ -1876,8 +1937,8 @@ rule metadata:
             'review_status': 0,
             'structure_source': structure_source,
             'linker_design': False,
-            'pdb_id': pdb_id,
-            'stability_foldx_version': fetch_foldx_version(modules, df, gene)
+            'pdb_id': params.pdb_id,
+            'stability_foldx_version': fetch_foldx_version(df, gene)
         }
         with open(output.metadata, 'w') as fh:
             yaml.safe_dump(metadata_dict, fh, sort_keys=False)
@@ -1918,11 +1979,14 @@ rule collect_outputs:
     input:
         phosphorylation_stability = lambda wcs: [
             f"{wcs.hugo_name}/phosphorylation/{wcs.structure_source}_{resrange}/mutatex/summary_stability.txt"
+            for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]] if mutatex_path else [],
+        sas = lambda wcs: [
+            f"{wcs.hugo_name}/sas/{wcs.structure_source}_{resrange}/naccess/{wcs.uniprot_ac}.rsa"
             for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]],
-        phosphorylation_sas = lambda wcs: [
-            f"{wcs.hugo_name}/phosphorylation/{wcs.structure_source}_{resrange}/naccess/"
-            f"{df.loc[df['protein'] == wcs.hugo_name, 'uniprot_ac'].iloc[0]}"
-            f"_trimmed_model0_checked.rsa"
+        # Require per-range provenance to be generated. Keep these files in the
+        # NACCESS output directories because MAVISp expects exactly one file in simple_mode/sas/.
+        sas_readmes=lambda wcs: [
+            f"{wcs.hugo_name}/sas/{wcs.structure_source}_{resrange}/naccess/{wcs.uniprot_ac}.readme.txt"
             for resrange in df.loc[df['protein'] == wcs.hugo_name, 'trimmed'].iloc[0]],
         demask=lambda wcs: f"{wcs.hugo_name}/demask/myquery_predictions.txt",
         alphamissense=lambda wcs: f"{wcs.hugo_name}/alphamissense/am.tsv.gz",
@@ -1942,12 +2006,12 @@ rule collect_outputs:
             f"{mutatex_path}/{wcs.research_field}/{wcs.hugo_name.lower()}/free/stability/"
             f"mutatex_runs/{wcs.structure_source}_{resrange}/model_{wcs.model}/"
             f"saturation/{wcs.uniprot_ac}_table/energies.csv"
-            for resrange in df.loc[df['protein']==wcs.hugo_name,'trimmed'].iloc[0]],
+            for resrange in df.loc[df['protein']==wcs.hugo_name,'trimmed'].iloc[0]] if mutatex_path else [],
         structure_foldx5_std=lambda wcs: [
             f"{mutatex_path}/{wcs.research_field}/{wcs.hugo_name.lower()}/free/stability/"
             f"mutatex_runs/{wcs.structure_source}_{resrange}/model_{wcs.model}/"
             f"saturation/{wcs.uniprot_ac}_table/energies_std.csv"
-            for resrange in df.loc[df['protein']==wcs.hugo_name,'trimmed'].iloc[0]],
+            for resrange in df.loc[df['protein']==wcs.hugo_name,'trimmed'].iloc[0]] if mutatex_path else [],
         pfam=lambda wcs: (
             [] if df.loc[df['protein'] == wcs.hugo_name, 'run_as_isoform'].iloc[0]
             else f"{wcs.hugo_name}/structure_selection/domain_annotations/summary.csv"
@@ -1965,24 +2029,13 @@ rule collect_outputs:
         out  = Path(hn) / "simple_mode"
         out.mkdir(parents=True, exist_ok=True)
 
-        # 1) phosphorylation stability
-        phosphorylation_dir = out / "phosphorylation"
-        phosphorylation_dir.mkdir(parents=True, exist_ok=True)
-
-        stability_contents = []
-        for fn in input.phosphorylation_stability:
-            if Path(fn).stat().st_size > 0:
-                stability_contents.append(Path(fn).read_text())
-
-        if stability_contents:
-            with open(phosphorylation_dir / "summary_stability.txt", "w") as fw:
-                fw.writelines(stability_contents)
-
-	# 2) phosphorylation sasa.rsa
-        rsa_files = sorted(input.phosphorylation_sas,
+        meta_src = Path(input.cancermuts) / f"metatable_pancancer_{hn}.csv"
+        sas_dir = out / "sas"
+        sas_dir.mkdir(parents=True, exist_ok=True)
+        rsa_files = sorted(input.sas,
         key=lambda p: int(Path(p).parent.parent.name.split("_", 1)[1].split("-", 1)[1]))
         first, last = rsa_files[0], rsa_files[-1]
-        sasa_out = phosphorylation_dir / "sasa.rsa"
+        sasa_out = sas_dir / "sasa.rsa"
         with open(first) as fh_first:
             header = [next(fh_first) for _ in range(4)]
         res_lines = []
@@ -1999,39 +2052,52 @@ rule collect_outputs:
             fout.writelines(res_lines)
             fout.writelines(tail)
 
-	# 3) phosphorylation metatable
-        meta_src = Path(input.cancermuts) / f"metatable_pancancer_{hn}.csv"
-        shutil.copy(meta_src, phosphorylation_dir / "metatable.csv")
+        phosphorylation_dir = out / "phosphorylation"
+        summary_path = phosphorylation_dir / "summary_stability.txt"
+        if input.phosphorylation_stability:
+            phosphorylation_dir.mkdir(parents=True, exist_ok=True)
+            stability_contents = []
+            for fn in input.phosphorylation_stability:
+                if Path(fn).stat().st_size > 0:
+                    stability_contents.append(Path(fn).read_text())
 
-        # 4) copy SAS into its own folder
-        sas_dir = out / "sas"
-        sas_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy(sasa_out, sas_dir / "sasa.rsa")
+            if stability_contents:
+                with open(summary_path, "w") as fw:
+                    fw.writelines(stability_contents)
+            else:
+                summary_path.unlink(missing_ok=True)
+            shutil.copy(meta_src, phosphorylation_dir / "metatable.csv")
+            shutil.copy(sasa_out, phosphorylation_dir / "sasa.rsa")
+        else:
+            for filename in ("summary_stability.txt", "sasa.rsa", "metatable.csv"):
+                (phosphorylation_dir / filename).unlink(missing_ok=True)
+            if phosphorylation_dir.is_dir() and not any(phosphorylation_dir.iterdir()):
+                phosphorylation_dir.rmdir()
 
-        # 5) demask
+        # demask
         dem_dir = out / "demask"
         dem_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(input.demask, dem_dir / "myquery_predictions.txt")
 
-        # 6) alphamissense
+        # alphamissense
         am_dir = out / "alphamissense"
         am_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(input.alphamissense, am_dir / "am.tsv.gz")
 
-        # 7) cancermuts
+        # cancermuts
         cm_dir = out / "cancermuts"
         cm_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(meta_src, cm_dir / meta_src.name)
 
-        # 8) efoldmine
+        # efoldmine
         ef_dir = out / "efoldmine"
         ef_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy(input.efoldmine, ef_dir / Path(input.efoldmine).name)
 
-        # 9) metadata.yaml
+        # metadata.yaml
         shutil.copy(Path(hn) / "metadata" / "metadata.yaml", out / "metadata.yaml")
 
-        # 10) domain annotations (not available for non-canonical isoforms)
+        # domain annotations (not available for non-canonical isoforms)
         if input.pfam:
             pf_dir = out / "pfam"
             pf_dir.mkdir(parents=True, exist_ok=True)
@@ -2042,7 +2108,7 @@ rule collect_outputs:
             ted_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy(input.ted, ted_dir / "results.csv")
 
-        # 12) alphafold
+        # alphafold
         af_dir_path = Path(input.alphafold)
         af_csv = af_dir_path / f"{wildcards.hugo_name.lower()}/{wildcards.uniprot_ac}.csv"
 
@@ -2051,14 +2117,15 @@ rule collect_outputs:
             af_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy(af_csv, af_dir / af_csv.name)
 
-	# 13) merge stability
+        # merge stability
         ranges = sorted(
             df.loc[df['protein'] == wildcards.hugo_name, 'trimmed'].iloc[0],
             key=lambda x: int(x.split('-', 1)[0]))
+
         merged_range = "_".join(ranges)
         base = out / "stability" / f"{wildcards.structure_source}_{merged_range}" / wildcards.structure_source / f"model_{wildcards.model}"
 
-        # 14) rasp predictions
+        # rasp predictions
         rasp_out = base / "rasp" / "post_processed.csv"
         (rasp_out.parent).mkdir(parents=True, exist_ok=True)
         rasp_files = sorted(Path(r) for r in input.structure_rasp)
@@ -2071,7 +2138,7 @@ rule collect_outputs:
                     header_written = True
                 fout.writelines(lines[1:])
        
-        # 15) ThermoMPNN predictions
+        # ThermoMPNN predictions
         thermompnn_out = base / "thermompnn" / (
             f"ThermoMPNN_inference_{wildcards.uniprot_ac}_{merged_range}_postprocessed.csv")
         thermompnn_out.parent.mkdir(parents=True, exist_ok=True)
@@ -2085,9 +2152,8 @@ rule collect_outputs:
                     header_written = True
                 fout.writelines(lines[1:])
 
-	# 16) foldx5 energies
+        # foldx5 energies
         fx_dir = base / "foldx5"
-        fx_dir.mkdir(parents=True, exist_ok=True)
 
         def merge_foldx_csv(files, out_file):
             fx_files = sorted(Path(f) for f in files)
@@ -2106,10 +2172,17 @@ rule collect_outputs:
                 fout.write(header)
                 fout.writelines(fx_lines)
 
-        merge_foldx_csv(input.structure_foldx5, fx_dir / "energies.csv")
-        merge_foldx_csv(input.structure_foldx5_std, fx_dir / "energies_std.csv")
+        if input.structure_foldx5:
+            fx_dir.mkdir(parents=True, exist_ok=True)
+            merge_foldx_csv(input.structure_foldx5, fx_dir / "energies.csv")
+            merge_foldx_csv(input.structure_foldx5_std, fx_dir / "energies_std.csv")
+        else:
+            (fx_dir / "energies.csv").unlink(missing_ok=True)
+            (fx_dir / "energies_std.csv").unlink(missing_ok=True)
+            if fx_dir.is_dir() and not any(fx_dir.iterdir()):
+                fx_dir.rmdir()
 
-        # 17) mutation_list
+        # mutation_list
         ml_dir = out / "mutation_list"
         ml_dir.mkdir(parents=True, exist_ok=True)
         all_ml = glob.glob(f"{hn}/cancermuts/mutlist_*.txt")
@@ -2121,7 +2194,7 @@ rule collect_outputs:
             for line in fi:
                 fo.write(f"{line.rstrip()}\thttps://doi.org/10.1101/2022.10.22.513328\n")
 
-        # 18) touch the done‐file
+        # touch the done‐file
         Path(output[0]).touch()
 
 rule collect_outputs_idps:
