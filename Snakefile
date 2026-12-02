@@ -14,6 +14,41 @@ from datetime import datetime
 from pathlib import Path
 from functools import lru_cache
 
+PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
+
+COFACTOR_METADATA_MAP = {
+    "zn": "Zn2+",
+    "mg": "Mg2+",
+    "adp": "ADP",
+    "atp": "ATP",
+    "gdp": "GDP",
+    "gtp": "GTP",
+    "nadh": "NADH",
+    "nad": "NAD+",
+    "fadh": "FADH",
+    "fad": "FAD+",
+    "ca": "Ca2+",
+    "mn": "Mn2+",
+    "fe2": "Fe2+",
+    "fe3": "Fe3+",
+}
+ALLOWED_BINDING_STATES = {"free"}
+SUPPORTED_COFACTORS = set(COFACTOR_METADATA_MAP)
+COFACTOR_PATTERN = "(?:" + "|".join(sorted(SUPPORTED_COFACTORS)) + ")"
+BINDING_STATE_PATTERN = (
+    "(?:" + "|".join(sorted(ALLOWED_BINDING_STATES))
+    + rf"|{COFACTOR_PATTERN}(?:_{COFACTOR_PATTERN})*_bound)"
+)
+STRUCTURE_MODEL_RULES = {
+    "AFDB": (r"v[3-6]", "v3, v4, v5, or v6"),
+    "AF2": (r"AF2", "AF2"),
+    "AF3": (r"AF3", "AF3"),
+    "PDB": (PDB_ID_PATTERN, "an uppercase four-character PDB ID such as 3PTB"),
+    "Mod": (rf"{PDB_ID_PATTERN}|AFDB|AF2|AF3", "an uppercase template PDB ID, AFDB, AF2, or AF3"),
+    "AlphaFill": (r"v4|v6|AF3|AF2", "v4, v6, AF3, or AF2"),
+}
+
+
 def mutation_converter(x):
     return f"p.{IUPACData.protein_letters_1to3.get(x[0])}{x[1:-1]}\
                         {IUPACData.protein_letters_1to3.get(x[-1])}"
@@ -85,6 +120,145 @@ def get_canonical_isoform_ids(base_ac):
         f"Could not identify the displayed/canonical isoform for {base_ac} "
         "from the UniProt JSON record."
     )
+
+def structure_pdb_inputs(w):
+    """Declare the custom PDB or the legacy MutateX structure inputs."""
+    row = df.loc[df['protein'].str.upper() == w.hugo_name]
+    if row.empty:
+        raise ValueError(f"No row in df for {w.hugo_name}")
+    row = row.iloc[0]
+
+    if not pd.isna(row['input_pdb']):
+        return [row['input_pdb']]
+    if not mutatex_path:
+        raise ValueError(f"Set input_pdb for {w.hugo_name} in the input CSV when no MutateX repository is configured.")
+
+    gene_lc     = w.hugo_name.lower()
+    rf          = row['research_field']
+    ss          = row['structure_source']
+    model       = row['model']
+    uniprot_ac  = str(row['uniprot_ac']).upper()
+
+    trimmed = row['trimmed']
+    resranges = trimmed if isinstance(trimmed, (list, tuple)) else [trimmed]
+
+    return [
+        f"{mutatex_path}/{rf}/{gene_lc}/{row['binding_state']}/stability/mutatex_input_preparation/"
+        f"{ss}_{res}/model_{model}/saturation/{uniprot_ac}_trimmed.pdb"
+        for res in resranges
+    ]
+
+def fetch_foldx_version(df, gene):
+    if not mutatex_path:
+        return None
+
+    row = df.loc[df['protein'] == gene].iloc[0]
+    versions= set()
+    for resrange in row['trimmed']:
+        log_path = (f"{mutatex_path}/"
+                    f"{row['research_field']}/{gene.lower()}/{row['binding_state']}/stability/mutatex_runs/"
+                    f"{row['structure_source']}_{resrange}/model_{row['model']}/saturation/"
+                    f"{row['uniprot_ac']}_scan/repair/repair_{row['uniprot_ac']}_trimmed_model0_checked/FoldXrun.log")
+        log_path = Path(log_path)
+        if not log_path.exists():
+            return None
+        with open(log_path) as f:
+            lines = f.readlines()
+        m = re.search(r"FoldX[^0-9]*([0-9]+(?:\.[0-9]+)?)", lines[2])
+        if not m:
+            raise ValueError(f"Unexpected FoldX log format for file {log_path}")
+        version = "foldx"+ m.group(1)
+        if version not in {"foldx5", "foldx5.1"}:
+            raise ValueError(f"Unexpected FoldX version in {log_path}: {version}")
+        versions.add(version)
+        if len(versions) > 1:
+            raise ValueError(f"Inconsistent FoldX versions for {gene}: {sorted(versions)}")
+    return versions.pop()
+
+def validate_structure_models(rows, csv_path):
+    required = {"protein", "structure_source", "model", "binding_state"}
+    missing_columns = required.difference(rows.columns)
+    if missing_columns:
+        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing_columns))}")
+
+    errors = []
+    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
+        context = f"{csv_path} row {row_number} ({row.protein})"
+        if row.structure_source not in STRUCTURE_MODEL_RULES:
+            errors.append(
+                f"{context}: invalid structure_source {row.structure_source!r}. "
+                f"Expected one of {', '.join(STRUCTURE_MODEL_RULES)}."
+            )
+            continue
+
+        pattern, expected = STRUCTURE_MODEL_RULES[row.structure_source]
+        if re.fullmatch(pattern, str(row.model)) is None:
+            errors.append(
+                f"{context}: invalid model {row.model!r} for {row.structure_source}. "
+                f"Expected {expected}."
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
+def validate_binding_states(rows, csv_path):
+    """Use the MutateX binding state conventions."""
+    errors = []
+    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
+        context = f"{csv_path} row {row_number} ({row.protein})"
+        state = row.binding_state
+
+        if pd.isna(state):
+            errors.append(f"{context}: missing binding_state.")
+            continue
+        if state in ALLOWED_BINDING_STATES:
+            continue
+        if not (isinstance(state, str) and state.endswith("_bound")):
+            errors.append(
+                f"{context}: invalid binding_state {state!r}. Expected "
+                "'free' or alphabetically sorted cofactors separated by '_' "
+                "and ending in '_bound' (e.g. atp_zn_bound)."
+            )
+            continue
+
+        cofactors = state[:-6].split("_")
+        invalid_cofactors = [c for c in cofactors if c not in SUPPORTED_COFACTORS]
+        if invalid_cofactors:
+            errors.append(
+                f"{context}: unsupported cofactor(s) {', '.join(repr(c) for c in invalid_cofactors)} "
+                f"in {state!r}. Supported cofactors: {', '.join(sorted(SUPPORTED_COFACTORS))}."
+            )
+            continue
+        if cofactors != sorted(cofactors):
+            sorted_state = "_".join(sorted(cofactors)) + "_bound"
+            errors.append(
+                f"{context}: cofactors must be in alphabetical order; "
+                f"did you mean {sorted_state!r}?"
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
+def binding_state_to_cofactors(binding_state):
+    if binding_state == "free":
+        return []
+    return [COFACTOR_METADATA_MAP[c] for c in binding_state.removesuffix("_bound").split("_")]
+
+
+def binding_state_for(gene):
+    return df.loc[df["protein"].str.upper() == gene.upper(), "binding_state"].iloc[0]
+
+
+def structure_model_for_state(wcs):
+    expected = binding_state_for(wcs.hugo_name)
+    if wcs.binding_state != expected:
+        raise ValueError(
+            f"{wcs.hugo_name}: requested binding_state {wcs.binding_state!r}, expected {expected!r}"
+        )
+    return f"{wcs.hugo_name.upper()}/structure_selection/original_model/"
+
+
 
 configfile: "config.yaml"
 
@@ -179,59 +353,6 @@ modules['structure_selection'].update({"pdbminer_complexes":\
 
 modules['structure_selection']['procheck'].update({"readme":procheck_readme})
 
-def structure_pdb_inputs(w):
-    """Declare the custom PDB or the legacy MutateX structure inputs."""
-    row = df.loc[df['protein'].str.upper() == w.hugo_name]
-    if row.empty:
-        raise ValueError(f"No row in df for {w.hugo_name}")
-    row = row.iloc[0]
-
-    if not pd.isna(row['input_pdb']):
-        return [row['input_pdb']]
-    if not mutatex_path:
-        raise ValueError(f"Set input_pdb for {w.hugo_name} in the input CSV when no MutateX repository is configured.")
-
-    gene_lc     = w.hugo_name.lower()
-    rf          = row['research_field']
-    ss          = row['structure_source']
-    model       = row['model']
-    uniprot_ac  = str(row['uniprot_ac']).upper()
-
-    trimmed = row['trimmed']
-    resranges = trimmed if isinstance(trimmed, (list, tuple)) else [trimmed]
-
-    return [
-        f"{mutatex_path}/{rf}/{gene_lc}/{row['binding_state']}/stability/mutatex_input_preparation/"
-        f"{ss}_{res}/model_{model}/saturation/{uniprot_ac}_trimmed.pdb"
-        for res in resranges
-    ]
-
-def fetch_foldx_version(df, gene):
-    if not mutatex_path:
-        return None
-
-    row = df.loc[df['protein'] == gene].iloc[0]
-    versions= set()
-    for resrange in row['trimmed']:
-        log_path = (f"{mutatex_path}/"
-                    f"{row['research_field']}/{gene.lower()}/{row['binding_state']}/stability/mutatex_runs/"
-                    f"{row['structure_source']}_{resrange}/model_{row['model']}/saturation/"
-                    f"{row['uniprot_ac']}_scan/repair/repair_{row['uniprot_ac']}_trimmed_model0_checked/FoldXrun.log")
-        log_path = Path(log_path)
-        if not log_path.exists():
-            return None
-        with open(log_path) as f:
-            lines = f.readlines()
-        m = re.search(r"FoldX[^0-9]*([0-9]+(?:\.[0-9]+)?)", lines[2])
-        if not m:
-            raise ValueError(f"Unexpected FoldX log format for file {log_path}")
-        version = "foldx"+ m.group(1)
-        if version not in {"foldx5", "foldx5.1"}:
-            raise ValueError(f"Unexpected FoldX version in {log_path}: {version}")
-        versions.add(version)
-        if len(versions) > 1:
-            raise ValueError(f"Inconsistent FoldX versions for {gene}: {sorted(versions)}")
-    return versions.pop()
 
 #---------------------------- Aggregation step -----------------------------#
 
@@ -380,138 +501,16 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
-PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
-
-# Keep in sync with mutatex_pipelines/custom_collect_scan/Snakefile
-# and the supported cofactor names in MAVISp/mavisp/modes.py.
-COFACTOR_METADATA_MAP = {
-    "zn": "Zn2+",
-    "mg": "Mg2+",
-    "adp": "ADP",
-    "atp": "ATP",
-    "gdp": "GDP",
-    "gtp": "GTP",
-    "nadh": "NADH",
-    "nad": "NAD+",
-    "fadh": "FADH",
-    "fad": "FAD+",
-    "ca": "Ca2+",
-    "mn": "Mn2+",
-    "fe2": "Fe2+",
-    "fe3": "Fe3+",
-}
-ALLOWED_BINDING_STATES = {"free"}
-SUPPORTED_COFACTORS = set(COFACTOR_METADATA_MAP)
-COFACTOR_PATTERN = "(?:" + "|".join(sorted(SUPPORTED_COFACTORS)) + ")"
-BINDING_STATE_PATTERN = (
-    "(?:" + "|".join(sorted(ALLOWED_BINDING_STATES))
-    + rf"|{COFACTOR_PATTERN}(?:_{COFACTOR_PATTERN})*_bound)"
-)
-STRUCTURE_MODEL_RULES = {
-    "AFDB": (r"v[3-6]", "v3, v4, v5, or v6"),
-    "AF2": (r"AF2", "AF2"),
-    "AF3": (r"AF3", "AF3"),
-    "PDB": (PDB_ID_PATTERN, "an uppercase four-character PDB ID such as 3PTB"),
-    "Mod": (rf"{PDB_ID_PATTERN}|AFDB|AF2|AF3", "an uppercase template PDB ID, AFDB, AF2, or AF3"),
-    "AlphaFill": (r"v4|v6|AF3|AF2", "v4, v6, AF3, or AF2"),
-}
 
 
-def validate_structure_models(rows, csv_path):
-    required = {"protein", "structure_source", "model", "binding_state"}
-    missing_columns = required.difference(rows.columns)
-    if missing_columns:
-        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing_columns))}")
-
-    errors = []
-    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
-        context = f"{csv_path} row {row_number} ({row.protein})"
-        if row.structure_source not in STRUCTURE_MODEL_RULES:
-            errors.append(
-                f"{context}: invalid structure_source {row.structure_source!r}. "
-                f"Expected one of {', '.join(STRUCTURE_MODEL_RULES)}."
-            )
-            continue
-
-        pattern, expected = STRUCTURE_MODEL_RULES[row.structure_source]
-        if re.fullmatch(pattern, str(row.model)) is None:
-            errors.append(
-                f"{context}: invalid model {row.model!r} for {row.structure_source}. "
-                f"Expected {expected}."
-            )
-
-    if errors:
-        raise ValueError("\n".join(errors))
-
-
-def validate_binding_states(rows, csv_path):
-    """Use the MutateX binding state conventions."""
-    errors = []
-    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
-        context = f"{csv_path} row {row_number} ({row.protein})"
-        state = row.binding_state
-
-        if pd.isna(state):
-            errors.append(f"{context}: missing binding_state.")
-            continue
-        if state in ALLOWED_BINDING_STATES:
-            continue
-        if not (isinstance(state, str) and state.endswith("_bound")):
-            errors.append(
-                f"{context}: invalid binding_state {state!r}. Expected "
-                "'free' or alphabetically sorted cofactors separated by '_' "
-                "and ending in '_bound' (e.g. atp_zn_bound)."
-            )
-            continue
-
-        cofactors = state[:-6].split("_")
-        invalid_cofactors = [c for c in cofactors if c not in SUPPORTED_COFACTORS]
-        if invalid_cofactors:
-            errors.append(
-                f"{context}: unsupported cofactor(s) {', '.join(repr(c) for c in invalid_cofactors)} "
-                f"in {state!r}. Supported cofactors: {', '.join(sorted(SUPPORTED_COFACTORS))}."
-            )
-            continue
-        if cofactors != sorted(cofactors):
-            sorted_state = "_".join(sorted(cofactors)) + "_bound"
-            errors.append(
-                f"{context}: cofactors must be in alphabetical order; "
-                f"did you mean {sorted_state!r}?"
-            )
-
-    state_counts = rows.groupby(rows["protein"].str.upper())["binding_state"].nunique()
-    conflicting = state_counts[state_counts > 1].index.tolist()
-    if conflicting:
-        errors.append(
-            f"{csv_path}: proteins with multiple binding states: {', '.join(conflicting)}. "
-            "Use separate working directories for different states of the same protein."
-        )
-    if errors:
-        raise ValueError("\n".join(errors))
 
 
 df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
+
 validate_structure_models(df, config['input']['path'])
+
 validate_binding_states(df, config['input']['path'])
 
-
-def binding_state_to_cofactors(binding_state):
-    if binding_state == "free":
-        return []
-    return [COFACTOR_METADATA_MAP[c] for c in binding_state.removesuffix("_bound").split("_")]
-
-
-def binding_state_for(gene):
-    return df.loc[df["protein"].str.upper() == gene.upper(), "binding_state"].iloc[0]
-
-
-def structure_model_for_state(wcs):
-    expected = binding_state_for(wcs.hugo_name)
-    if wcs.binding_state != expected:
-        raise ValueError(
-            f"{wcs.hugo_name}: requested binding_state {wcs.binding_state!r}, expected {expected!r}"
-        )
-    return f"{wcs.hugo_name.upper()}/structure_selection/original_model/"
 
 
 #--------------------------------- Isoform handling -------------------------------#
@@ -703,7 +702,7 @@ rule all:
                 "{hugo_name}/metadata/importing.yaml"],
                 hugo_name= df_exploded['protein'].str.upper()),
 
-        expand("{hugo_name}/simple_mode/collection_{research_field}_{structure_source}_{resrange}_{uniprot_ac}_{model}.binding-{binding_state}.done",
+        expand("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
                 research_field = df_exploded['research_field'],
@@ -771,7 +770,7 @@ rule idps:
                 "{hugo_name}/metadata/importing.yaml"],
                 hugo_name= df_exploded['protein'].str.upper()),
 
-        expand("{hugo_name}/simple_mode/collection_{research_field}_{structure_source}_{resrange}_{uniprot_ac}_{model}.binding-{binding_state}.idp.done",
+        expand("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.idp.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
                 research_field = df_exploded['research_field'],
@@ -799,7 +798,7 @@ rule idps:
 rule essentials:
     localrule: True
     input:
-        expand("{hugo_name}/simple_mode/collection_{research_field}_{structure_source}_{resrange}_{uniprot_ac}_{model}.binding-{binding_state}.done",
+        expand("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
                 research_field = df_exploded['research_field'],
@@ -816,7 +815,7 @@ rule essentials_idps:
     input:
         expand(
             "{hugo_name}/simple_mode/"
-            "collection_{research_field}_{structure_source}_{resrange}_{uniprot_ac}_{model}.binding-{binding_state}.idp.done",
+            "collection_{research_field}_{structure_source}_{binding_state}_{resrange}_{uniprot_ac}_{model}.idp.done",
             zip,
             hugo_name=df_exploded['protein'].str.upper(),
             research_field=df_exploded['research_field'],
@@ -2129,7 +2128,7 @@ rule collect_outputs:
         alphafold=structure_model_for_state,
         metadata = lambda wcs: f"{wcs.hugo_name}/metadata/metadata.yaml"
     output:
-        temp("{hugo_name}/simple_mode/collection_{research_field}_{structure_source}_{resrange}_{uniprot_ac}_{model}.binding-{binding_state}.done")
+        temp("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.done")
     run:
         hn   = wildcards.hugo_name
         out  = Path(hn) / "simple_mode"
@@ -2323,7 +2322,7 @@ rule collect_outputs_idps:
         alphafold=structure_model_for_state,
         metadata = lambda wcs: f"{wcs.hugo_name}/metadata/metadata.yaml"
     output:
-        temp("{hugo_name}/simple_mode/collection_{research_field}_{structure_source}_{resrange}_{uniprot_ac}_{model}.binding-{binding_state}.idp.done")
+        temp("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.idp.done")
     run:
         hn   = wildcards.hugo_name
         out  = Path(hn) / "simple_mode"
