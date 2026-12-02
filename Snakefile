@@ -380,7 +380,46 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
+PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
+STRUCTURE_MODEL_RULES = {
+    "AFDB": (r"v[3-6]", "v3, v4, v5, or v6"),
+    "AF2": (r"AF2", "AF2"),
+    "AF3": (r"AF3", "AF3"),
+    "PDB": (PDB_ID_PATTERN, "an uppercase four-character PDB ID such as 3PTB"),
+    "Mod": (rf"{PDB_ID_PATTERN}|AFDB|AF2|AF3", "an uppercase template PDB ID, AFDB, AF2, or AF3"),
+    "AlphaFill": (r"v4|v6|AF3|AF2", "v4, v6, AF3, or AF2"),
+}
+
+
+def validate_structure_models(rows, csv_path):
+    required = {"protein", "structure_source", "model"}
+    missing_columns = required.difference(rows.columns)
+    if missing_columns:
+        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing_columns))}")
+
+    errors = []
+    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
+        context = f"{csv_path} row {row_number} ({row.protein})"
+        if row.structure_source not in STRUCTURE_MODEL_RULES:
+            errors.append(
+                f"{context}: invalid structure_source {row.structure_source!r}. "
+                f"Expected one of {', '.join(STRUCTURE_MODEL_RULES)}."
+            )
+            continue
+
+        pattern, expected = STRUCTURE_MODEL_RULES[row.structure_source]
+        if re.fullmatch(pattern, str(row.model)) is None:
+            errors.append(
+                f"{context}: invalid model {row.model!r} for {row.structure_source}. "
+                f"Expected {expected}."
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+
+
 df = pd.read_csv(config['input']['path'])
+validate_structure_models(df, config['input']['path'])
 
 #--------------------------------- Isoform handling -------------------------------#
 
@@ -699,14 +738,6 @@ rule structure_selection:
         m = df[df["protein"].str.upper() == gene_uc]
         if m.empty:
             raise ValueError(f"No row in df for gene {gene_uc}")
-
-        allowed_sources = {"AFDB", "AF3", "AF2", "PDB", "Mod"}
-        src = m["structure_source"].iloc[0]
-        if src not in allowed_sources:
-            raise ValueError(
-                f"Invalid structure_source '{src}' for gene {gene_uc}. "
-                f"Allowed values: {allowed_sources!r}"
-            )
 
         # ---------------- Basic vars ---------------- #
         gene_lc     = gene_uc.lower()
@@ -1850,6 +1881,14 @@ rule allosigma4:
               -i down_mutations.tsv -t 2 -d 8 -a 20")
 '''
 
+def metadata_pdb_id(row):
+    if row.structure_source == "AlphaFill" and row.model in {"v4", "v6"}:
+        return "AFDB"
+    if row.structure_source in {"PDB", "Mod", "AlphaFill"}:
+        return row.model
+    return ""
+
+
 rule metadata:
     localrule: True
     input:
@@ -1859,7 +1898,8 @@ rule metadata:
         importing = "{hugo_name}/metadata/importing.yaml"
     params:
         # Track repository changes so the recorded FoldX version is refreshed.
-        mutatex_repository = mutatex_path or ""
+        mutatex_repository = mutatex_path or "",
+        pdb_id = lambda w: metadata_pdb_id(df.loc[df['protein'] == w.hugo_name].iloc[0])
     run:
         gene    = wildcards.hugo_name
         meta_dir = os.path.dirname(output.metadata)
@@ -1870,7 +1910,6 @@ rule metadata:
         uniprot_ac       = df.loc[df['protein'] == gene, 'uniprot_ac'].iloc[0]
         refseq_id        = df.loc[df['protein'] == gene, 'ref_seq'].fillna('').iloc[0]
         structure_source = df.loc[df['protein'] == gene, 'structure_source'].iloc[0]
-        pdb_id           = df.loc[df['protein'] == gene, 'input_pdb'].fillna('').iloc[0]
         raw_names        = df.loc[df['protein'] == gene, 'curator_name'].iloc[0]
         raw_affils       = df.loc[df['protein'] == gene, 'affiliation'].iloc[0]
 
@@ -1894,7 +1933,7 @@ rule metadata:
             'review_status': 0,
             'structure_source': structure_source,
             'linker_design': False,
-            'pdb_id': pdb_id,
+            'pdb_id': params.pdb_id,
             'stability_foldx_version': fetch_foldx_version(df, gene)
         }
         with open(output.metadata, 'w') as fh:
