@@ -702,7 +702,7 @@ rule all:
                 "{hugo_name}/metadata/importing.yaml"],
                 hugo_name= df_exploded['protein'].str.upper()),
 
-        expand("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.done",
+        expand("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
                 research_field = df_exploded['research_field'],
@@ -770,7 +770,7 @@ rule idps:
                 "{hugo_name}/metadata/importing.yaml"],
                 hugo_name= df_exploded['protein'].str.upper()),
 
-        expand("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.idp.done",
+        expand("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.idp.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
                 research_field = df_exploded['research_field'],
@@ -798,7 +798,7 @@ rule idps:
 rule essentials:
     localrule: True
     input:
-        expand("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.done",
+        expand("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
                 research_field = df_exploded['research_field'],
@@ -815,7 +815,7 @@ rule essentials_idps:
     input:
         expand(
             "{hugo_name}/simple_mode/"
-            "collection_{research_field}_{structure_source}_{binding_state}_{resrange}_{uniprot_ac}_{model}.idp.done",
+            "collection__{research_field}__{structure_source}__{binding_state}__{resrange}__{uniprot_ac}__{model}.idp.done",
             zip,
             hugo_name=df_exploded['protein'].str.upper(),
             research_field=df_exploded['research_field'],
@@ -2128,7 +2128,7 @@ rule collect_outputs:
         alphafold=structure_model_for_state,
         metadata = lambda wcs: f"{wcs.hugo_name}/metadata/metadata.yaml"
     output:
-        temp("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.done")
+        temp("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.done")
     run:
         hn   = wildcards.hugo_name
         out  = Path(hn) / "simple_mode"
@@ -2322,7 +2322,7 @@ rule collect_outputs_idps:
         alphafold=structure_model_for_state,
         metadata = lambda wcs: f"{wcs.hugo_name}/metadata/metadata.yaml"
     output:
-        temp("{hugo_name}/simple_mode/collection_{research_field}_{binding_state}_{structure_source}_{resrange}_{uniprot_ac}_{model}.idp.done")
+        temp("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.idp.done")
     run:
         hn   = wildcards.hugo_name
         out  = Path(hn) / "simple_mode"
