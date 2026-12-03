@@ -176,7 +176,7 @@ def fetch_foldx_version(df, gene):
     return versions.pop()
 
 def validate_structure_models(rows, csv_path):
-    required = {"protein", "structure_source", "model", "binding_state"}
+    required = {"protein", "structure_source", "model"}
     missing_columns = required.difference(rows.columns)
     if missing_columns:
         raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing_columns))}")
@@ -205,6 +205,10 @@ def validate_structure_models(rows, csv_path):
 def validate_binding_states(rows, csv_path):
     """Use the MutateX binding state conventions."""
     errors = []
+
+    if "binding_state" not in rows.columns:
+        raise ValueError(f"{csv_path}: missing column binding_state")
+
     for row_number, row in enumerate(rows.itertuples(index=False), start=2):
         context = f"{csv_path} row {row_number} ({row.protein})"
         state = row.binding_state
@@ -501,16 +505,11 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
-
-
-
-
 df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
 
 validate_structure_models(df, config['input']['path'])
 
 validate_binding_states(df, config['input']['path'])
-
 
 
 #--------------------------------- Isoform handling -------------------------------#
@@ -815,7 +814,7 @@ rule essentials_idps:
     input:
         expand(
             "{hugo_name}/simple_mode/"
-            "collection__{research_field}__{structure_source}__{binding_state}__{resrange}__{uniprot_ac}__{model}.idp.done",
+            "collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.idp.done",
             zip,
             hugo_name=df_exploded['protein'].str.upper(),
             research_field=df_exploded['research_field'],
