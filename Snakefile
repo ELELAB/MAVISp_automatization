@@ -175,6 +175,11 @@ def fetch_foldx_version(df, gene):
             raise ValueError(f"Inconsistent FoldX versions for {gene}: {sorted(versions)}")
     return versions.pop()
 
+def validate_entries(rows, csv_path):
+    for col in ['protein', 'uniprot_ac', 'uniprot_id', 'ref_seq']:
+        if rows[col].duplicated().any():
+	    raise ValueError(f"{csv_path}: duplicated values in column {col}")
+
 def validate_structure_models(rows, csv_path):
     required = {"protein", "structure_source", "model"}
     missing_columns = required.difference(rows.columns)
@@ -506,6 +511,8 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                                            "readme":allosigma4_readme}}})
 
 df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
+
+validate_entries(df, config['input']['path'])
 
 validate_structure_models(df, config['input']['path'])
 
