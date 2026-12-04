@@ -178,7 +178,7 @@ def fetch_foldx_version(df, gene):
 def validate_entries(rows, csv_path):
     for col in ['protein', 'uniprot_ac', 'uniprot_id', 'ref_seq']:
         if rows[col].duplicated().any():
-	    raise ValueError(f"{csv_path}: duplicated values in column {col}")
+            raise ValueError(f"{csv_path}: duplicated values in column {col}")
 
 def validate_structure_models(rows, csv_path):
     required = {"protein", "structure_source", "model"}
