@@ -177,7 +177,7 @@ def fetch_foldx_version(df, gene):
 
 def validate_entries(rows, csv_path):
     for col in ['protein', 'uniprot_ac', 'uniprot_id', 'ref_seq']:
-        if rows[col].duplicated().any():
+        if rows[col].dropna().duplicated().any():
             raise ValueError(f"{csv_path}: duplicated values in column {col}")
 
 def validate_structure_models(rows, csv_path):
@@ -643,6 +643,7 @@ rule all:
             zip,
             resrange = df_exploded['trimmed'],
             hugo_name = df_exploded['protein'].str.lower(),
+            binding_state = df_exploded['binding_state',
             path = df_exploded['output_path_folder'],
             uniprot_ac = df_exploded['uniprot_ac'].str.upper(),
             research_field = df_exploded['research_field'],
