@@ -643,7 +643,7 @@ rule all:
             zip,
             resrange = df_exploded['trimmed'],
             hugo_name = df_exploded['protein'].str.lower(),
-            binding_state = df_exploded['binding_state',
+            binding_state = df_exploded['binding_state'],
             path = df_exploded['output_path_folder'],
             uniprot_ac = df_exploded['uniprot_ac'].str.upper(),
             research_field = df_exploded['research_field'],
