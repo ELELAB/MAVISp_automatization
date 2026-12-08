@@ -1,5 +1,10 @@
-2026-11-27 16:36:25,953 - INFO - PDBminer is starting
-2026-11-27 16:36:26,160 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
-2026-11-27 16:36:26,160 - INFO - Pipeline is starting
-2026-11-27 16:36:45,478 - INFO - total runtime: 0:00:19.525006
-2026-11-27 16:36:45,478 - INFO - PDBminer has finished.
+2026-10-12 16:10:16,802 - INFO - PDBminer is starting
+2026-10-12 16:10:17,005 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
+2026-10-12 16:10:17,005 - INFO - Pipeline is starting
+2026-10-12 16:10:29,662 - INFO - total runtime: 0:00:12.859857
+2026-10-12 16:10:29,663 - INFO - PDBminer has finished.
+2026-11-18 11:31:22,107 - INFO - PDBminer is starting
+2026-11-18 11:31:23,084 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
+2026-11-18 11:31:23,084 - INFO - Pipeline is starting
+2026-11-18 11:31:30,082 - ERROR - EXITING: The sequence could not be retrieved, ensure that isoform None exist, P55854.
+2026-11-18 11:31:30,110 - ERROR - Fatal error in worker: The sequence could not be retrieved, ensure that isoform None exists for P55854 (status 429).

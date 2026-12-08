@@ -9,7 +9,6 @@ curators:
     - DCI, Denmark
 uniprot_ac: P55854
 refseq_id: NP_008867
-ensembl_transcript_id: ENST00000332859
 allosigma_distance_cutoff:
 - 5.5
 allosigma_distance_mode:

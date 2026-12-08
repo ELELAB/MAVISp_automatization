@@ -4,7 +4,6 @@ curators:
     - DCI, Denmark
 uniprot_ac: P48539
 refseq_id: NP_006189
-ensembl_transcript_id: ENST00000328619
 allosigma_distance_cutoff:
 - 5.5
 allosigma_distance_mode:

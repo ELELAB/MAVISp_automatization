@@ -9,7 +9,6 @@ curators:
     - DCI, Denmark
 uniprot_ac: Q86Y26-4
 refseq_id: NP_001271221
-ensembl_transcript_id: ENST00000537011
 allosigma_distance_cutoff:
 - 5.5
 allosigma_distance_mode:
