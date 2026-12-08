@@ -1237,12 +1237,6 @@ rule cancermuts:
             if os.path.exists(generated_plot):
                 os.rename(generated_plot, expected_plot)
 
-            generated_transcript = f"{path}/transcript_id_{base_id}.txt"
-            expected_transcript = f"{path}/transcript_id_{wildcards.hugo_name}.txt"
-
-            if os.path.exists(generated_transcript):
-                os.rename(generated_transcript, expected_transcript)
-
 ################ Mutlists generation and protein annotations ################
 
 rule mutlist:
@@ -1340,12 +1334,7 @@ rule mutlist:
                 f"{final_path}/$f "\
                 "{wildcards.hugo_name}/cancermuts ;"\
                 " fi ; "\
-            " done ; "\
-            " if [ -f {final_path}/transcript_id_{wildcards.hugo_name}.txt ] ; then "\
-            " cp {final_path}/transcript_id_{wildcards.hugo_name}.txt "\
-            "{wildcards.hugo_name}/cancermuts ; "\
-            " fi ")
-
+                " done ")
 
 rule domains:
     localrule: True
@@ -1599,25 +1588,20 @@ rule alphamissense:
         "{hugo_name}/alphamissense/am.tsv.gz"
     params:
         uniprot_ac = lambda wcs: df.loc[df['protein'] == wcs.hugo_name,
-                                           'uniprot_ac'].iloc[0],
-        transcript_file = lambda wcs: os.path.abspath(
-            f"{wcs.hugo_name}/cancermuts/"
-            f"transcript_id_{wcs.hugo_name}.txt"
-        )
-    shell:
-        """
-        cd $(dirname {output})
-        cp ../../{config[modules][mutations_classifier][alphamissense][readme]} .
-        cp ../../{config[modules][mutations_classifier][alphamissense][script]} .
+                                           'uniprot_ac'].iloc[0]
+    run:
+        aliases_path = os.path.join(input.cancermuts, "aliases.yaml")
+        with open(aliases_path) as fh:
+            aliases = yaml.safe_load(fh)
+        enst = aliases.get("ensembl_transcript_id", "")
 
-        if [ -f "{params.transcript_file}" ]; then
-            enst=$(cat "{params.transcript_file}")
-        else
-            enst=""
-        fi
+        shell("""
+            cd $(dirname {output:q})
+            cp ../../{config[modules][mutations_classifier][alphamissense][readme]} .
+            cp ../../{config[modules][mutations_classifier][alphamissense][script]} .
+            bash do.sh {params.uniprot_ac:q} {enst:q}
+        """)
 
-        bash do.sh {params.uniprot_ac} "$enst"
-        """
 
 ############################## Calculations #################################
 rule rasp_workflow:

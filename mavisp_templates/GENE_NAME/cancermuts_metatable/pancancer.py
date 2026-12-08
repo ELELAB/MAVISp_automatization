@@ -41,14 +41,6 @@ with open("aliases.yaml", "w") as handle:
 
 print(seq.sequence)
 
-# save Ensembl transcript ID
-transcript_id = seq.aliases.get('ensembl_transcript_id')
-if transcript_id:
-    with open(f"transcript_id_{args.prt}.txt", "w") as fh:
-        fh.write(transcript_id + "\n")
-else:
-    print(f"WARNING: no Ensembl transcript ID found for: {args.prt}")
-
 # add mutations from cBioPortal
 try:
     cb = cBioPortal()

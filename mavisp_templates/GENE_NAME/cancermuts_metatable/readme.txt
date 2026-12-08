@@ -44,7 +44,5 @@ python pancancer.py \
 # metatable_pancancer_<protein>.csv
 # plot_metatable_pancancer_<protein>.pdf
 # aliases.yaml: aliases used, including ENST and RefSeq when available.
-# transcript_id_<protein>.txt: selected ENST, when available,
-#                             used by the AlphaMissense fallback.
 
 # If no Entrez ID can be assigned, cBioPortal retrieval is skipped.
