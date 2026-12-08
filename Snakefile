@@ -269,6 +269,48 @@ def structure_model_for_state(wcs):
 
 
 
+def require_matching_pdbs(method, selected, saved):
+    paths = f"selected: {selected}\n  saved input: {saved}"
+    try:
+        matches = selected.read_bytes() == saved.read_bytes()
+    except OSError as error:
+        raise ValueError(f"{method} PDB comparison failed: {error}\n  {paths}") from error
+    if not matches:
+        raise ValueError(f"{method} PDB mismatch\n  {paths}")
+
+
+def validate_stability_pdbs(wcs, selected_dir, ranges):
+    gene = wcs.hugo_name
+    accession = wcs.uniprot_ac
+    selected_dir = Path(selected_dir)
+    selected_full = selected_dir / gene.lower() / f"{accession}.pdb"
+
+    for resrange in ranges:
+        structure = f"{wcs.structure_source}_{resrange}"
+        model = f"{wcs.model}_model"
+        pdb_name = f"{accession}_{resrange}.pdb"
+        selected = selected_dir / pdb_name
+        calculation_dir = Path(wcs.research_field) / gene.lower() / wcs.binding_state / structure / model
+
+        require_matching_pdbs("RaSP", selected, Path(rasp_path) / calculation_dir / pdb_name)
+        require_matching_pdbs("ThermoMPNN", selected, Path(thermompnn_path) / calculation_dir / pdb_name)
+
+        rosetta_dir = (Path(rosetta_path) / wcs.research_field / gene / wcs.binding_state
+                       / structure / model / "ref2015_cartesian2020")
+        # Collection also runs in workflows that do not request Rosetta.
+        if (rosetta_dir / "relax" / f"relax_{accession}_{resrange}_0001.pdb").is_file():
+            require_matching_pdbs("Rosetta", selected, rosetta_dir / pdb_name)
+
+        if mutatex_path:
+            preparation = (Path(mutatex_path) / wcs.research_field / gene.lower() / wcs.binding_state
+                           / "stability" / "mutatex_input_preparation" / structure
+                           / f"model_{wcs.model}" / "saturation")
+            require_matching_pdbs("MutateX / FoldX (full-length)", selected_full,
+                                  preparation / f"{accession}.pdb")
+            require_matching_pdbs("MutateX / FoldX (trimmed)", selected,
+                                  preparation / f"{accession}_trimmed.pdb")
+
+
 configfile: "config.yaml"
 
 ######################### Script and readme paths ###########################
@@ -2142,6 +2184,11 @@ rule collect_outputs:
         temp("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.done")
     run:
         hn   = wildcards.hugo_name
+        ranges = sorted(
+            df.loc[df['protein'] == wildcards.hugo_name, 'trimmed'].iloc[0],
+            key=lambda x: int(x.split('-', 1)[0]))
+        validate_stability_pdbs(wildcards, input.alphafold, ranges)
+
         out  = Path(hn) / "simple_mode"
         out.mkdir(parents=True, exist_ok=True)
 
@@ -2234,10 +2281,6 @@ rule collect_outputs:
             shutil.copy(af_csv, af_dir / af_csv.name)
 
         # merge stability
-        ranges = sorted(
-            df.loc[df['protein'] == wildcards.hugo_name, 'trimmed'].iloc[0],
-            key=lambda x: int(x.split('-', 1)[0]))
-
         merged_range = "_".join(ranges)
         base = out / "stability" / f"{wildcards.structure_source}_{merged_range}" / wildcards.structure_source / f"model_{wildcards.model}"
 
