@@ -1,0 +1,15 @@
+-in:ignore_unrecognized_res true
+-in:file:fullatom true
+-out:prefix relax_
+-out:file:scorefile scorefile.sc
+-out:file:scorefile_format text
+-out:level 300
+-out:chname true
+-out:chtimestamp true
+-out:save_times true
+-run:checkpoint true
+-run:version true
+-run:ignore_zero_occupancy false
+-parser:protocol /home/elenikia/.cache/Python-Eggs/RosettaDDGPrediction-0.0.1-py3.10.egg-tmp/RosettaDDGPrediction/RosettaScripts/Cartddg2020_relax.xml
+-parser:script_vars repeats=4 scfname=ref2015_cart
+-in:file:s /data/user/elenikia/MAVISp_auto_enst_id/MAVISp_automatization/example/standard/rosetta_data/mavisp_others/DLG4/free/PDB_311-394/8AH7_model/ref2015_cartesian2020/P78352_311-394.pdb

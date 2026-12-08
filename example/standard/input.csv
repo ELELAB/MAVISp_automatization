@@ -1,4 +1,4 @@
-protein,uniprot_ac,uniprot_id,trimmed,ref_seq,enst_id,research_field,input_pdb,structure_source,model,curator_name,affiliation
-CRX,O43186,CRX_HUMAN,36-104,NP_000545,,tf,,AFDB,v3,Elena Papaleo_Pablo Sanchez-Izquierdo,"DTU, Denmark; DCI, Denmark_DTU, Denmark; DCI, Denmark"
-DLG4,P78352,DLG4_HUMAN,311-394,NP_001308004,,mavisp_others,8AH7.pdb,PDB,8AH7,Elena Papaleo_Pablo Sanchez-Izquierdo,"DTU, Denmark; DCI, Denmark_DTU, Denmark; DCI, Denmark"
-NUTM1-4,Q86Y26-4,NUTM1-4_HUMAN,234-500,NP_001271221,,elegant,,AFDB,v6,Elena Papaleo_Pablo Sanchez-Izquierdo,"DTU, Denmark; DCI, Denmark_DTU, Denmark; DCI, Denmark"
+protein,uniprot_ac,uniprot_id,trimmed,ref_seq,enst_id,research_field,binding_state,input_pdb,structure_source,model,curator_name,affiliation
+CRX,O43186,CRX_HUMAN,36-104,NP_000545,,tf,free,,AFDB,v3,Elena Papaleo_Pablo Sanchez-Izquierdo,"DTU, Denmark; DCI, Denmark_DTU, Denmark; DCI, Denmark"
+DLG4,P78352,DLG4_HUMAN,311-394,NP_001308004,,mavisp_others,free,8AH7.pdb,PDB,8AH7,Elena Papaleo_Pablo Sanchez-Izquierdo,"DTU, Denmark; DCI, Denmark_DTU, Denmark; DCI, Denmark"
+NUTM1-4,Q86Y26-4,NUTM1-4_HUMAN,234-500,NP_001271221,,elegant,free,,AFDB,v6,Elena Papaleo_Pablo Sanchez-Izquierdo,"DTU, Denmark; DCI, Denmark_DTU, Denmark; DCI, Denmark"
