@@ -2,7 +2,6 @@ import pandas as pd
 import os
 import re
 import shutil
-import time
 import configparser
 import yaml
 import urllib
@@ -12,6 +11,7 @@ from Bio.Data import IUPACData
 import glob
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from functools import lru_cache
 
 PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
@@ -1356,7 +1356,8 @@ rule mutlist:
         f"{modules['mutations_aggregation']['cancermuts']['folder_name']}"+
         "{hugo_name}"+"/metatable_pancancer_{hugo_name}.csv"
     output:
-        directory("{hugo_name}/cancermuts")
+        folder=directory("{hugo_name}/cancermuts"),
+        current="{hugo_name}/cancermuts_current_mutlist.txt"
     run:
         # list with the ranges of the trimmed models to
         # obtain from the AF model
@@ -1392,16 +1393,17 @@ rule mutlist:
         script = modules['mutlist_generation']['script']
         readme = modules['mutlist_generation']['readme']
         metatable = os.path.abspath(input[1])
+        date = datetime.fromtimestamp(os.path.getmtime(metatable)).strftime("%d%m%Y")
         shell("set +u && "\
                 "{config[modules][mutations_aggregation][mutlist][source]} && "\
                 "set -u && "\
-                "mkdir -p {output} &&"\
-                " cd {output} &&"\
+                "mkdir -p {output.folder} &&"\
+                " cd {output.folder} &&"\
                 " cp ../../{input[0]}/*.pdb . &&"\
                 " cp ../../{script} . &&"\
                 " cp ../../{readme} . &&"\
                 " python get_mutlists.py -m {metatable}"\
-                                " -d {ren}"\
+                                " -d {ren} -D {date}"\
                                 " -M"\
                                 " -R"\
                                 " -H"\
@@ -1417,10 +1419,6 @@ rule mutlist:
 
         research_field  = df.loc[df['protein'] == wildcards.hugo_name,\
                                                 'research_field'].iloc[0]
-        ti_c = os.path.getmtime(input[1])
-        s_ti = time.ctime(ti_c)
-        t_obj = time.strptime(s_ti)
-        date=time.strftime("%d%m%Y", t_obj)
 
         if os.path.exists(external_mutlist):
             cancermode="pancancer_others"
@@ -1449,6 +1447,11 @@ rule mutlist:
             " cp {final_path}/transcript_id_{wildcards.hugo_name}.txt "\
             "{wildcards.hugo_name}/cancermuts ; "\
             " fi ")
+
+        current_list = Path(output.folder) / f"mutlist_{date}.txt"
+        if not current_list.is_file():
+            raise FileNotFoundError(f"get_mutlists.py did not create {current_list}")
+        Path(output.current).write_text(current_list.name + "\n")
 
 
 rule domains:
@@ -2090,6 +2093,29 @@ rule metadata:
         with open(output.importing, 'w') as fh:
             yaml.safe_dump(importing_dict, fh, sort_keys=False)
 
+def export_mutation_list(source_dir, current_list, output_dir):
+    name = Path(current_list).read_text().strip()
+    match = re.fullmatch(r"mutlist_([0-9]{8})\.txt", name)
+    if match is None:
+        raise ValueError(f"Invalid current mutation list in {current_list}: {name!r}")
+
+    source = Path(source_dir) / name
+    output_dir.mkdir(parents=True, exist_ok=True)
+    destination = output_dir / f"mutations_pmid_{match[1]}.txt"
+
+    with TemporaryDirectory(dir=output_dir.parent) as staging_dir:
+        temporary = Path(staging_dir) / destination.name
+        with source.open() as mutations, temporary.open("w") as staged:
+            staged.write("mutation\tPMID\n")
+            for line in mutations:
+                staged.write(f"{line.rstrip()}\thttps://doi.org/10.1101/2022.10.22.513328\n")
+        temporary.replace(destination)
+
+    for previous in output_dir.glob("mutations_pmid_*.txt"):
+        if previous != destination and re.fullmatch(r"mutations_pmid_[0-9]{8}\.txt", previous.name):
+            previous.unlink(missing_ok=True)
+
+
 rule collect_outputs:
     localrule: True
     input:
@@ -2107,6 +2133,7 @@ rule collect_outputs:
         demask=lambda wcs: f"{wcs.hugo_name}/demask/myquery_predictions.txt",
         alphamissense=lambda wcs: f"{wcs.hugo_name}/alphamissense/am.tsv.gz",
         cancermuts=lambda wcs: f"{wcs.hugo_name}/cancermuts/",
+        current_mutlist=rules.mutlist.output.current,
         efoldmine=lambda wcs: f"{wcs.hugo_name}/efoldmine/{wcs.uniprot_ac}.tabular",
         structure_rasp=lambda wcs: [
             f"{rasp_path}/{wcs.research_field}/{wcs.hugo_name.lower()}/{wcs.binding_state}/"
@@ -2299,16 +2326,7 @@ rule collect_outputs:
                 fx_dir.rmdir()
 
         # mutation_list
-        ml_dir = out / "mutation_list"
-        ml_dir.mkdir(parents=True, exist_ok=True)
-        all_ml = glob.glob(f"{hn}/cancermuts/mutlist_*.txt")
-        pat   = re.compile(r"mutlist_[0-9]{8}\.txt$")
-        fpath = next(p for p in all_ml if pat.search(p))
-        basename = Path(fpath).name.replace("mutlist_", "mutations_pmid_")
-        with open(fpath) as fi, open(ml_dir / basename, "w") as fo:
-            fo.write("mutation\tPMID\n")
-            for line in fi:
-                fo.write(f"{line.rstrip()}\thttps://doi.org/10.1101/2022.10.22.513328\n")
+        export_mutation_list(input.cancermuts, input.current_mutlist, out / "mutation_list")
 
         # touch the done‐file
         Path(output[0]).touch()
@@ -2319,6 +2337,7 @@ rule collect_outputs_idps:
         demask=lambda wcs: f"{wcs.hugo_name}/demask/myquery_predictions.txt",
         alphamissense=lambda wcs: f"{wcs.hugo_name}/alphamissense/am.tsv.gz",
         cancermuts=lambda wcs: f"{wcs.hugo_name}/cancermuts/",
+        current_mutlist=rules.mutlist.output.current,
         efoldmine=lambda wcs: f"{wcs.hugo_name}/efoldmine/{wcs.uniprot_ac}.tabular",
         pfam=lambda wcs: (
             [] if df.loc[df['protein'] == wcs.hugo_name, 'run_as_isoform'].iloc[0]
@@ -2382,16 +2401,7 @@ rule collect_outputs_idps:
             shutil.copy(af_csv, af_dir / af_csv.name)
 
         # 14) mutation_list
-        ml_dir = out / "mutation_list"
-        ml_dir.mkdir(parents=True, exist_ok=True)
-        all_ml = glob.glob(f"{hn}/cancermuts/mutlist_*.txt")
-        pat   = re.compile(r"mutlist_[0-9]{8}\.txt$")
-        fpath = next(p for p in all_ml if pat.search(p))
-        basename = Path(fpath).name.replace("mutlist_", "mutations_pmid_")
-        with open(fpath) as fi, open(ml_dir / basename, "w") as fo:
-            fo.write("mutation\tPMID\n")
-            for line in fi:
-                fo.write(f"{line.rstrip()}\thttps://doi.org/10.1101/2022.10.22.513328\n")
+        export_mutation_list(input.cancermuts, input.current_mutlist, out / "mutation_list")
 
         # 15) touch the done‐file
         Path(output[0]).touch()
