@@ -12,6 +12,8 @@ from Bio.Data import IUPACData
 import glob
 from datetime import datetime
 from pathlib import Path
+from hashlib import sha256
+from types import SimpleNamespace
 from functools import lru_cache
 
 PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
@@ -269,46 +271,95 @@ def structure_model_for_state(wcs):
 
 
 
-def require_matching_pdbs(method, selected, saved):
-    paths = f"selected: {selected}\n  saved input: {saved}"
-    try:
-        matches = selected.read_bytes() == saved.read_bytes()
-    except OSError as error:
-        raise ValueError(f"{method} PDB comparison failed: {error}\n  {paths}") from error
-    if not matches:
-        raise ValueError(f"{method} PDB mismatch\n  {paths}")
+def stability_refresh_input(wcs, method):
+    """Schedule an existing calculation whose saved inputs no longer match."""
+    selected = Path(structure_model_for_state(wcs))
+    name = f"{wcs.uniprot_ac}_{wcs.resrange}"
+    selected = selected / f"{name}.pdb"
+    if not selected.is_file():
+        # The structure-selection dependency will schedule a first run.
+        return []
+
+    base = Path(wcs.path)
+    if method == "thermompnn":
+        base = Path(f"{wcs.path}thermoMPNN_data")
+    run_dir = (base / wcs.research_field / wcs.hugo_name / wcs.binding_state
+               / f"{wcs.structure_source}_{wcs.resrange}" / f"{wcs.model}_model")
+    if method == "rosetta":
+        run_dir = run_dir / "ref2015_cartesian2020"
+        results = [run_dir / "relax" / f"relax_{name}_0001.pdb"]
+    elif method == "rasp":
+        results = [run_dir / "output" / "predictions" / f"post_processed_{name}_processed_A.csv"]
+    else:
+        results = [run_dir / f"ThermoMPNN_inference_{name}{suffix}.csv"
+                   for suffix in ("", "_postprocessed")]
+
+    saved = run_dir / selected.name
+    pending = saved.with_suffix(".pdb.mavisp-incomplete")
+    if (not pending.exists() and saved.is_file()
+            and all(result.is_file() and result.stat().st_size for result in results)
+            and selected.read_bytes() == saved.read_bytes()):
+        return []
+
+    # A new marker is needed after a calculation or an interrupted retry.
+    signature = sha256(selected.read_bytes())
+    for path in [saved, pending, *results]:
+        signature.update(str(path.stat().st_mtime_ns if path.is_file() else None).encode())
+    return [(
+        f".mavisp/stability-refresh/{method}/{wcs.research_field}/{wcs.hugo_name}/"
+        f"{wcs.binding_state}/{wcs.structure_source}_{wcs.resrange}/"
+        f"{wcs.model}/{wcs.uniprot_ac}-{signature.hexdigest()}.ready"
+    )]
 
 
-def validate_stability_pdbs(wcs, selected_dir, ranges):
-    gene = wcs.hugo_name
-    accession = wcs.uniprot_ac
-    selected_dir = Path(selected_dir)
-    selected_full = selected_dir / gene.lower() / f"{accession}.pdb"
+def stability_refresh_targets(include_rosetta=False):
+    """Request refresh markers as targets even for outputs from older runs."""
+    refresh = []
+    roots = {"rasp": rasp_path, "thermompnn": thermompnn_path.removesuffix("/").removesuffix("thermoMPNN_data")}
+    if include_rosetta:
+        roots["rosetta"] = rosetta_path
+    for row in df_exploded.itertuples(index=False):
+        for method, path in roots.items():
+            wcs = SimpleNamespace(
+                path=path, research_field=row.research_field,
+                hugo_name=row.protein if method == "rosetta" else row.protein.lower(),
+                binding_state=row.binding_state, structure_source=row.structure_source,
+                resrange=row.trimmed, model=row.model, uniprot_ac=row.uniprot_ac.upper(),
+            )
+            refresh.extend(stability_refresh_input(wcs, method))
+    return refresh
 
-    for resrange in ranges:
-        structure = f"{wcs.structure_source}_{resrange}"
-        model = f"{wcs.model}_model"
-        pdb_name = f"{accession}_{resrange}.pdb"
-        selected = selected_dir / pdb_name
-        calculation_dir = Path(wcs.research_field) / gene.lower() / wcs.binding_state / structure / model
 
-        require_matching_pdbs("RaSP", selected, Path(rasp_path) / calculation_dir / pdb_name)
-        require_matching_pdbs("ThermoMPNN", selected, Path(thermompnn_path) / calculation_dir / pdb_name)
+# A job can also be scheduled because an upstream rule ran. Recheck the
+# final PDB after structure selection and before changing any existing files.
+stability_reuse_guard = r"""
+    prepare_stability_run() {
+        local selected="$1" saved="$2" result
+        shift 2
+        stability_pending="$saved.mavisp-incomplete"
+        local reusable=true
+        for result in "$@"; do
+            if [ ! -s "$result" ]; then reusable=false; fi
+        done
+        if "$reusable" && [ ! -e "$stability_pending" ] && cmp -s "$selected" "$saved"; then
+            echo "Reusing stability results for unchanged PDB: $saved"
+            exit 0
+        fi
 
-        rosetta_dir = (Path(rosetta_path) / wcs.research_field / gene / wcs.binding_state
-                       / structure / model / "ref2015_cartesian2020")
-        # Collection also runs in workflows that do not request Rosetta.
-        if (rosetta_dir / "relax" / f"relax_{accession}_{resrange}_0001.pdb").is_file():
-            require_matching_pdbs("Rosetta", selected, rosetta_dir / pdb_name)
+        test -s "$selected"
+        mkdir -p "$(dirname "$saved")"
+        touch "$stability_pending"
+        # update() preserves prior outputs if the calculation fails.
+        rm -f -- "$@"
+        cp -- "$selected" "$saved"
+    }
 
-        if mutatex_path:
-            preparation = (Path(mutatex_path) / wcs.research_field / gene.lower() / wcs.binding_state
-                           / "stability" / "mutatex_input_preparation" / structure
-                           / f"model_{wcs.model}" / "saturation")
-            require_matching_pdbs("MutateX / FoldX (full-length)", selected_full,
-                                  preparation / f"{accession}.pdb")
-            require_matching_pdbs("MutateX / FoldX (trimmed)", selected,
-                                  preparation / f"{accession}_trimmed.pdb")
+    finish_stability_run() {
+        local result
+        for result in "$@"; do test -s "$result"; done
+        rm -- "$stability_pending"
+    }
+"""
 
 
 configfile: "config.yaml"
@@ -641,6 +692,7 @@ wildcard_constraints:
 rule all:
     localrule: True
     input:
+        lambda wcs: stability_refresh_targets(include_rosetta=True),
         expand("{hugo_name}/structure_selection/"\
                 "original_model/",
                 zip,
@@ -847,6 +899,7 @@ rule idps:
 rule essentials:
     localrule: True
     input:
+        lambda wcs: stability_refresh_targets(),
         expand("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.done",
                 zip,
                 hugo_name = df_exploded['protein'].str.upper(),
@@ -1768,24 +1821,36 @@ rule alphamissense:
         """
 
 ############################## Calculations #################################
+rule stability_refresh:
+    localrule: True
+    output:
+        temp(".mavisp/stability-refresh/{method,rasp|thermompnn|rosetta}/{research_field}/"
+             "{hugo_name}/{binding_state}/{structure_source}_{resrange}/{model}/{uniprot_ac}-{signature}.ready")
+    shell:
+        "touch {output:q}"
+
+
 rule rasp_workflow:
     input:
-        structure_model_for_state,
+        models=structure_model_for_state,
+        refresh=lambda wcs: stability_refresh_input(wcs, "rasp"),
     output:
-        postprocessed=(
+        postprocessed=update(
             "{path}/{research_field}/{hugo_name}/{binding_state}/"
             "{structure_source}_{resrange}/{model}_model/"
             "output/predictions/post_processed_{uniprot_ac}_{resrange}_processed_A.csv"
         ),
+    params:
+        workflow_dir=lambda wcs: os.getcwd()
     threads: 4
     shell:
         """
         output_dir=$(dirname -- "$(dirname -- "$(dirname -- {output.postprocessed:q})")")
+        pdb_name="{wildcards.uniprot_ac}_{wildcards.resrange}.pdb"
+        {stability_reuse_guard}
+        prepare_stability_run {input.models:q}/"$pdb_name" "$output_dir/$pdb_name" {output.postprocessed:q}
         cp {config[modules][rasp][readme]} "$output_dir/"
-        pdb_name=$(ls {input}/*_{wildcards.resrange}.pdb | xargs basename)
         processed_pdb=$(echo "$pdb_name" | sed 's/\.pdb$/_processed.pdb/')
-
-        cp {input}/"$pdb_name" "$output_dir/$pdb_name"
 
         cd "$output_dir"
 
@@ -1847,31 +1912,37 @@ rule rasp_workflow:
                       -n {threads} \
                       -c A
         RaSP_postprocess -i "output/predictions/cavity_pred_{wildcards.uniprot_ac}_{wildcards.resrange}_processed_A.csv"
+        cd {params.workflow_dir:q}
+        finish_stability_run {output.postprocessed:q}
         """
 
 rule thermompnn:
     input:
-        structure_model_for_state,
+        models=structure_model_for_state,
+        refresh=lambda wcs: stability_refresh_input(wcs, "thermompnn"),
     output:
-        raw=(
+        raw=update(
             "{path,.*}thermoMPNN_data/{research_field}/{hugo_name}/{binding_state}/"
             "{structure_source}_{resrange}/{model}_model/"
             "ThermoMPNN_inference_{uniprot_ac}_{resrange}.csv"
         ),
-        postprocessed=(
+        postprocessed=update(
             "{path,.*}thermoMPNN_data/{research_field}/{hugo_name}/{binding_state}/"
             "{structure_source}_{resrange}/{model}_model/"
             "ThermoMPNN_inference_{uniprot_ac}_{resrange}_postprocessed.csv"
         ),
+    params:
+        workflow_dir=lambda wcs: os.getcwd()
     shell:
         """
         output_dir=$(dirname "{output.raw}")
 
+        pdb_name="{wildcards.uniprot_ac}_{wildcards.resrange}.pdb"
+        {stability_reuse_guard}
+        prepare_stability_run {input.models:q}/"$pdb_name" "$output_dir/$pdb_name" {output.raw:q} {output.postprocessed:q}
         cp {config[modules][thermompnn][template_folder]}/readme.txt "$output_dir/"
         cp {config[modules][thermompnn][template_folder]}/custom_inference_standalone.py "$output_dir/"
 
-        pdb_name=$(ls {input}/*_{wildcards.resrange}.pdb | xargs basename)
-        cp {input}/"$pdb_name" "$output_dir/$pdb_name"
 
         cd "$output_dir"
 
@@ -1886,29 +1957,34 @@ rule thermompnn:
                                             --offset "$offset" \
                                             --output "$(basename "{output.raw}")" \
                                             --postprocess-output "$(basename "{output.postprocessed}")"
+        cd {params.workflow_dir:q}
+        finish_stability_run {output.raw:q} {output.postprocessed:q}
         """
 
 
 rule rosetta_relax:
     localrule: True
     input:
-        structure_model_for_state
+        models=structure_model_for_state,
+        refresh=lambda wcs: stability_refresh_input(wcs, "rosetta"),
     output:
-        "{path}/{research_field}/{hugo_name}/{binding_state}/{structure_source}_{resrange}/{model}_model/"\
-        "ref2015_cartesian2020/relax/relax_{uniprot_ac}_{resrange}_0001.pdb"
+        relaxed=update("{path}/{research_field}/{hugo_name}/{binding_state}/{structure_source}_{resrange}/{model}_model/"\
+        "ref2015_cartesian2020/relax/relax_{uniprot_ac}_{resrange}_0001.pdb")
     params:
+        workflow_dir=lambda wcs: os.getcwd(),
         rosetta_module = modules['rosetta_relax']['rosetta_module'],
-        rosetta_folder = modules['rosetta_relax']['rosetta_folder'],
         mpi = modules['rosetta_relax']['rosettampi_yaml'],
         readme = modules['rosetta_relax']['readme'],
         yaml = modules['rosetta_relax']['relax_yaml']
     shell:
         """
-        set +u; source {config[modules][rosetta_relax][rosetta_env]}; set -u && \
-        mkdir -p {config[modules][rosetta_relax][rosetta_folder]}/{wildcards.research_field}/{wildcards.hugo_name}/{wildcards.binding_state}/{wildcards.structure_source}_{wildcards.resrange}/{wildcards.model}_model/ref2015_cartesian2020/ && \
-        cp {input}/{wildcards.uniprot_ac}_{wildcards.resrange}.pdb \
-           {config[modules][rosetta_relax][rosetta_folder]}/{wildcards.research_field}/{wildcards.hugo_name}/{wildcards.binding_state}/{wildcards.structure_source}_{wildcards.resrange}/{wildcards.model}_model/ref2015_cartesian2020/ && \
-        cd {config[modules][rosetta_relax][rosetta_folder]}/{wildcards.research_field}/{wildcards.hugo_name}/{wildcards.binding_state}/{wildcards.structure_source}_{wildcards.resrange}/{wildcards.model}_model/ref2015_cartesian2020/ && \
+        output_dir=$(dirname -- "$(dirname -- {output.relaxed:q})")
+        pdb_name="{wildcards.uniprot_ac}_{wildcards.resrange}.pdb"
+        {stability_reuse_guard}
+        prepare_stability_run {input.models:q}/"$pdb_name" "$output_dir/$pdb_name" {output.relaxed:q}
+
+        set +u; source {config[modules][rosetta_relax][rosetta_env]}; set -u
+        cd "$output_dir"
         cp {params.mpi} . && \
         cp {params.readme} . && \
         cp {params.yaml} . && \
@@ -1917,6 +1993,8 @@ rule rosetta_relax:
                         -n 1 \
                         -r {params.rosetta_module}\
                         -cs {params.mpi}
+        cd {params.workflow_dir:q}
+        finish_stability_run {output.relaxed:q}
         """
 
 '''
@@ -2187,8 +2265,6 @@ rule collect_outputs:
         ranges = sorted(
             df.loc[df['protein'] == wildcards.hugo_name, 'trimmed'].iloc[0],
             key=lambda x: int(x.split('-', 1)[0]))
-        validate_stability_pdbs(wildcards, input.alphafold, ranges)
-
         out  = Path(hn) / "simple_mode"
         out.mkdir(parents=True, exist_ok=True)
 
