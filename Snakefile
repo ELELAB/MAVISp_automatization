@@ -5,6 +5,8 @@ import shutil
 import configparser
 import yaml
 import urllib
+import urllib.error
+import urllib.parse
 import urllib.request
 import json
 from Bio.Data import IUPACData
@@ -89,18 +91,70 @@ def isoform_parser(row):
     return (entry_id, base_id, base_ac, isoform_number)
 
 @lru_cache(maxsize=None)
-def get_canonical_isoform_ids(base_ac):
-    """Return the UniProt isoform ID(s) marked as the displayed/canonical sequence."""
-
-    url = f"https://rest.uniprot.org/uniprotkb/{base_ac}.json"
+def get_uniprot_record(base_ac):
+    """Fetch the UniProtKB entry shared by the evidence and isoform checks."""
+    url = f"https://rest.uniprot.org/uniprotkb/{urllib.parse.quote(base_ac, safe='')}.json"
     try:
         with urllib.request.urlopen(url, timeout=30) as response:
             record = json.load(response)
-    except Exception as exc:
-        raise RuntimeError(
-            f"Could not retrieve UniProt JSON for {base_ac}: {exc}"
-        ) from exc
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"Could not retrieve UniProt JSON for {base_ac}: {exc}") from exc
+    if not isinstance(record, dict):
+        raise RuntimeError(f"Unexpected UniProt JSON response for {base_ac}")
+    return record
 
+
+def validate_protein_evidence(rows, csv_path, required):
+    if not isinstance(required, bool):
+        raise ValueError("input.require_protein_level_evidence must be a YAML boolean")
+    if not required:
+        return
+
+    missing = {"protein", "uniprot_ac"}.difference(rows.columns)
+    if missing:
+        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing))}")
+
+    evidence_by_accession = {}
+    errors = []
+    for row_number, row in enumerate(rows.itertuples(index=False), start=2):
+        accession = "" if pd.isna(row.uniprot_ac) else str(row.uniprot_ac).strip()
+        context = f"{csv_path} row {row_number} ({row.protein}, UniProt {accession or '<missing>'})"
+        if not accession:
+            errors.append(f"{context}: missing UniProt accession")
+            continue
+
+        base_ac, _ = split_isoform_suffix(accession.upper())
+        if base_ac not in evidence_by_accession:
+            try:
+                evidence = get_uniprot_record(base_ac).get("proteinExistence")
+            except RuntimeError as exc:
+                cause = exc.__cause__
+                if isinstance(cause, urllib.error.HTTPError) and cause.code in {404, 410}:
+                    problem = f"accession {base_ac} was not found in UniProtKB (HTTP {cause.code})"
+                else:
+                    problem = f"UniProtKB lookup failed: {exc}"
+            else:
+                level = re.fullmatch(r"([1-5]):\s*.+", evidence) if isinstance(evidence, str) else None
+                if level is None:
+                    problem = f"UniProtKB lookup did not return a valid proteinExistence value for {base_ac}"
+                elif level[1] != "1":
+                    problem = f"insufficient protein-level evidence ({evidence}). PE 1 is required"
+                else:
+                    problem = None
+            evidence_by_accession[base_ac] = problem
+
+        problem = evidence_by_accession[base_ac]
+        if problem is not None:
+            errors.append(f"{context}: {problem}")
+
+    if errors:
+        raise ValueError("UniProtKB protein evidence validation failed:\n" + "\n".join(errors))
+
+
+@lru_cache(maxsize=None)
+def get_canonical_isoform_ids(base_ac):
+    """Return the UniProt isoform ID(s) marked as the displayed/canonical sequence."""
+    record = get_uniprot_record(base_ac.upper())
     alternative_products_found = False
     canonical_ids = []
 
@@ -511,6 +565,15 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                                            "readme":allosigma4_readme}}})
 
 df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
+
+# Snakemake 7 uses mode 0 for the scheduler. Newer versions expose exec_mode.
+# Worker processes also parse the Snakefile, so keep the evidence check here
+# in the scheduler only.
+execution_mode = getattr(workflow, "exec_mode", None)
+if (execution_mode.name == "DEFAULT" if execution_mode is not None else workflow.mode == 0):
+    validate_protein_evidence(
+        df, config["input"]["path"], config["input"].get("require_protein_level_evidence", False)
+    )
 
 validate_entries(df, config['input']['path'])
 

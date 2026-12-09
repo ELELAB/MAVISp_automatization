@@ -125,9 +125,17 @@ of it with Python and the `pandas`, `requests`, and `biopython` packages.
 ### Configfile.yaml
 The pipeline supports a configuration file in the yaml format allowing customization of the script location and the environment settings required by the various software utilized in the pipeline. Below is an example of a configuration file:
 
+
+With `input.require_protein_level_evidence: true`, startup checks each distinct UniProtKB
+entry for PE 1 (evidence at protein level) before scheduling jobs. Isoform accessions
+use the evidence recorded for their base entry. Errors identify the protein, accession,
+and CSV row. This check is enabled in the bundled curation configuration. Set the
+option to `false` to skip it. Older configs that omit it keep their previous behavior.
+
 ```
 input:
     path: input.csv
+    require_protein_level_evidence: true
 modules:
     interactome:
         mentha2pdb:

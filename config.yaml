@@ -1,5 +1,6 @@
 input:
     path: input.csv
+    require_protein_level_evidence: true
 modules:
     interactome:
         mentha2pdb:
