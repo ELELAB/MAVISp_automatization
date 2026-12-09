@@ -15,6 +15,9 @@ from hashlib import sha256
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from functools import lru_cache
+from snakemake.utils import min_version
+
+min_version("8.7")
 
 PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
 
@@ -1555,7 +1558,7 @@ rule mutlist:
 rule domains:
     localrule: True
     input:
-        directory("{hugo_name}/cancermuts/")
+        "{hugo_name}/cancermuts/"
     output:
         "{hugo_name}/structure_selection/domain_annotations/"
         "domains_mutlist.csv",

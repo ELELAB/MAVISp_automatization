@@ -418,7 +418,11 @@ BLM
 
 ```
 ## Usage
-Run the commands below from the relevant example folder on bioinfo01 using Snakemake 7.32.4. The SLURM profile submits RaSP and ThermoMPNN to a GPU node; the other rules run locally.
+Run the commands below from the relevant example folder on bioinfo01. The
+stability rules use the `update()` output flag and require Snakemake 8.7 or
+later. Install `snakemake-executor-plugin-slurm` in the same environment as
+Snakemake before using the SLURM profile. The profile submits RaSP and
+ThermoMPNN to a GPU node. The other rules run locally.
 
 ### Reusing stability calculations
 
