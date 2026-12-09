@@ -104,15 +104,31 @@ def get_uniprot_record(base_ac):
     return record
 
 
+def protein_evidence_problem(record, accession):
+    if record.get("entryType") == "Inactive":
+        reason = record.get("inactiveReason") or {}
+        kind = reason.get("inactiveReasonType", "").lower()
+        replacements = reason.get("mergeDemergeTo") or []
+        if replacements and kind in {"merged", "demerged"}:
+            detail = f"{kind} into {', '.join(replacements)}"
+        else:
+            detail = kind or "reason unavailable"
+        return f"{accession} is inactive in UniProtKB ({detail})"
+
+    evidence = record.get("proteinExistence")
+    level = re.fullmatch(r"([1-5]):\s*.+", evidence) if isinstance(evidence, str) else None
+    if level is None:
+        return f"UniProtKB lookup did not return a valid proteinExistence value for {accession}"
+    if level[1] != "1":
+        return f"insufficient protein-level evidence ({evidence}). PE 1 is required"
+    return None
+
+
 def validate_protein_evidence(rows, csv_path, required):
     if not isinstance(required, bool):
         raise ValueError("input.require_protein_level_evidence must be a YAML boolean")
     if not required:
         return
-
-    missing = {"protein", "uniprot_ac"}.difference(rows.columns)
-    if missing:
-        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing))}")
 
     evidence_by_accession = {}
     errors = []
@@ -126,7 +142,7 @@ def validate_protein_evidence(rows, csv_path, required):
         base_ac, _ = split_isoform_suffix(accession.upper())
         if base_ac not in evidence_by_accession:
             try:
-                evidence = get_uniprot_record(base_ac).get("proteinExistence")
+                record = get_uniprot_record(base_ac)
             except RuntimeError as exc:
                 cause = exc.__cause__
                 if isinstance(cause, urllib.error.HTTPError) and cause.code in {404, 410}:
@@ -134,13 +150,7 @@ def validate_protein_evidence(rows, csv_path, required):
                 else:
                     problem = f"UniProtKB lookup failed: {exc}"
             else:
-                level = re.fullmatch(r"([1-5]):\s*.+", evidence) if isinstance(evidence, str) else None
-                if level is None:
-                    problem = f"UniProtKB lookup did not return a valid proteinExistence value for {base_ac}"
-                elif level[1] != "1":
-                    problem = f"insufficient protein-level evidence ({evidence}). PE 1 is required"
-                else:
-                    problem = None
+                problem = protein_evidence_problem(record, base_ac)
             evidence_by_accession[base_ac] = problem
 
         problem = evidence_by_accession[base_ac]
@@ -230,7 +240,11 @@ def fetch_foldx_version(df, gene):
     return versions.pop()
 
 def validate_entries(rows, csv_path):
-    for col in ['protein', 'uniprot_ac', 'uniprot_id', 'ref_seq']:
+    required = ['protein', 'uniprot_ac', 'uniprot_id', 'ref_seq']
+    missing = set(required).difference(rows.columns)
+    if missing:
+        raise ValueError(f"{csv_path}: missing columns {', '.join(sorted(missing))}")
+    for col in required:
         if rows[col].dropna().duplicated().any():
             raise ValueError(f"{csv_path}: duplicated values in column {col}")
 
@@ -566,6 +580,12 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
 
 df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
 
+validate_entries(df, config['input']['path'])
+
+validate_structure_models(df, config['input']['path'])
+
+validate_binding_states(df, config['input']['path'])
+
 # Snakemake 7 uses mode 0 for the scheduler. Newer versions expose exec_mode.
 # Worker processes also parse the Snakefile, so keep the evidence check here
 # in the scheduler only.
@@ -574,12 +594,6 @@ if (execution_mode.name == "DEFAULT" if execution_mode is not None else workflow
     validate_protein_evidence(
         df, config["input"]["path"], config["input"].get("require_protein_level_evidence", False)
     )
-
-validate_entries(df, config['input']['path'])
-
-validate_structure_models(df, config['input']['path'])
-
-validate_binding_states(df, config['input']['path'])
 
 
 #--------------------------------- Isoform handling -------------------------------#
