@@ -102,6 +102,26 @@ Y678L
 "curator_name" is the names of the curators that have worked in the curation of the protein (in case of multiple curators specify the names "_" separated).
 "affiliation" is the organitation/s where the curator is affiliated to (in case of multiple curators specify the affiliations "_" separated in the same order as where introduced the curators). Put this whole field between comas ("affiliation1_affiliation2") to avoid parsing issues.
 
+### Preparing the input CSV
+
+The [input preparation templates](templates_input_prep/) include a RefSeq
+matching workflow, AlphaFold structure retrieval, and optional transmembrane
+and QC helpers. Run the scripts from the template directory or a working copy
+of it with Python and the `pandas`, `requests`, and `biopython` packages.
+
+1. Supply `unique_proteins.csv` with `PROTEIN,UNIPROT` columns.
+2. Run `bash do.sh` to generate `refseq_matches.csv`, `mavisp_input.csv`,
+   `mavisp_input_review.csv`, and the structure files. The batch template
+   uses the bundled [MANE GRCh38 v1.5 summary](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/).
+3. Review the report and confirm the RefSeq selections, residue ranges,
+   project, curator, and affiliation before using the CSV as pipeline input.
+   The project and curator defaults are editable via
+   `prepare_mavisp_input.py --help`. Keep the referenced PDB files accessible
+   from the pipeline working directory.
+4. Optionally run `python check_tm_v3.py unique_proteins.csv` to flag
+   transmembrane proteins or `python prepare_mavisp_qc.py --input mavisp_input.csv`
+   to generate the QC command.
+
 ### Configfile.yaml
 The pipeline supports a configuration file in the yaml format allowing customization of the script location and the environment settings required by the various software utilized in the pipeline. Below is an example of a configuration file:
 
