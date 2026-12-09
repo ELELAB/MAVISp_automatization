@@ -105,6 +105,10 @@ def get_uniprot_record(base_ac):
 
 
 def protein_evidence_problem(record, accession):
+    primary = record.get("primaryAccession")
+    if primary and primary != accession:
+        return f"{accession} is a secondary accession in UniProtKB; use {primary}"
+
     if record.get("entryType") == "Inactive":
         reason = record.get("inactiveReason") or {}
         kind = reason.get("inactiveReasonType", "").lower()
