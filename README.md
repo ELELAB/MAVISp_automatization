@@ -452,6 +452,18 @@ mkdir -p slurm_logs
 snakemake --snakefile ../../Snakefile --profile ../../profiles/slurm all
 ```
 
+For long-running SLURM workflows on Snakemake 7.32.4, use the launcher to
+keep the accounting search window open across midnight. From the same example
+directory, run:
+
+```bash
+../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm all
+```
+
+The launcher adds the workflow start time to the built-in SLURM status query
+and passes your usual Snakemake arguments through. Activate the Snakemake 7.32.4
+environment first and use the `slurm: true` profile.
+
 to use the target rule for IDPs, instead:
 
 ```bash
