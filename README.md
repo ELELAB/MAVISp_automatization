@@ -84,6 +84,8 @@ where:
 - `input_pdb` is the path to a custom PDB. A relative path is resolved from the workflow working directory. Leave it blank when a custom structure is unnecessary. It is required when running without a MutateX repository and for `idps` targets.
 - `structure_source` and `model` are case-sensitive and are used in workflow paths. They match `database` and `version` in the [MutateX pipeline](https://github.com/ELELAB/mutatex_pipelines/pull/51).
 
+- `linker_design` is optional and defaults to `false`. For a `Mod` entry with an intentionally designed linker, set it to `true`. Mutation-list generation then warns about positions missing from the PDB and omits their mutations. A wild-type mismatch at a present position still causes an error. The value is written as a boolean in `metadata.yaml`.
+
 | `structure_source` | Structure source | Required `model` |
 |---|---|---|
 | `AFDB` | AlphaFold Protein Structure Database | `v3`, `v4`, `v5`, or `v6`, matching the release used |

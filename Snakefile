@@ -510,7 +510,18 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
-df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
+df = pd.read_csv(
+    config['input']['path'], dtype={'binding_state': 'string', 'linker_design': 'string'},
+)
+if 'linker_design' not in df:
+    df['linker_design'] = False
+else:
+    linker_design = df['linker_design'].fillna('').str.strip().str.lower()
+    invalid = ~linker_design.isin(['', 'false', 'true'])
+    if invalid.any():
+        proteins = ', '.join(df.loc[invalid, 'protein'].astype(str))
+        raise ValueError(f"{config['input']['path']}: linker_design must be true, false, or blank for {proteins}.")
+    df['linker_design'] = linker_design.eq('true')
 
 validate_entries(df, config['input']['path'])
 
@@ -1358,6 +1369,11 @@ rule mutlist:
     output:
         folder=directory("{hugo_name}/cancermuts"),
         current="{hugo_name}/cancermuts_current_mutlist.txt"
+    params:
+        allow_missing_pdb_residues=lambda w: bool(
+            df.loc[df['protein'].eq(w.hugo_name) & df['structure_source'].eq('Mod'),
+                   'linker_design'].any()
+        )
     run:
         # list with the ranges of the trimmed models to
         # obtain from the AF model
@@ -1394,6 +1410,9 @@ rule mutlist:
         readme = modules['mutlist_generation']['readme']
         metatable = os.path.abspath(input[1])
         date = datetime.fromtimestamp(os.path.getmtime(metatable)).strftime("%d%m%Y")
+        missing_residue_option = (
+            "--allow-missing-pdb-residues" if params.allow_missing_pdb_residues else ""
+        )
         shell("set +u && "\
                 "{config[modules][mutations_aggregation][mutlist][source]} && "\
                 "set -u && "\
@@ -1407,7 +1426,7 @@ rule mutlist:
                                 " -M"\
                                 " -R"\
                                 " -H"\
-                                " -p {pdbs}")
+                                " -p {pdbs} {missing_residue_option}")
 
         ######### move the cancermuts file in the correct path ###########
 
@@ -2021,6 +2040,7 @@ rule metadata:
         # Track repository changes so the recorded FoldX version is refreshed.
         mutatex_repository = mutatex_path or "",
         pdb_id = lambda w: metadata_pdb_id(df.loc[df['protein'] == w.hugo_name].iloc[0]),
+        linker_design = lambda w: bool(df.loc[df['protein'] == w.hugo_name, 'linker_design'].iloc[0]),
         binding_state = lambda w: binding_state_for(w.hugo_name)
     run:
         gene    = wildcards.hugo_name
@@ -2054,7 +2074,7 @@ rule metadata:
 	    'allosigma_distance_mode': ['atomic_contacts'],
             'review_status': 0,
             'structure_source': structure_source,
-            'linker_design': False,
+            'linker_design': params.linker_design,
             'pdb_id': params.pdb_id,
             'cofactors_in_structure': binding_state_to_cofactors(params.binding_state),
             'stability_foldx_version': fetch_foldx_version(df, gene)
