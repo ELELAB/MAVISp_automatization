@@ -440,7 +440,10 @@ BLM
 ## Usage
 Run the commands below from the relevant example folder on bioinfo01 using Snakemake 7.32.4. The SLURM profile submits RaSP and ThermoMPNN to a GPU node; the other rules run locally.
 
-In order to run the pipeline (see example folder):
+Use the launcher below for all bioinfo01 SLURM runs with Snakemake 7.32.4
+and the built-in `slurm: true` profile. The launcher adds a fixed workflow
+start time to that version's SLURM status query so jobs remain visible after
+midnight.
 
 ```bash
 conda deactivate
@@ -449,20 +452,8 @@ module load python/3.10
 
 mkdir -p slurm_logs
 
-snakemake --snakefile ../../Snakefile --profile ../../profiles/slurm all
-```
-
-For long-running SLURM workflows on Snakemake 7.32.4, use the launcher to
-keep the accounting search window open across midnight. From the same example
-directory, run:
-
-```bash
 ../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm all
 ```
-
-The launcher adds the workflow start time to the built-in SLURM status query
-and passes your usual Snakemake arguments through. Activate the Snakemake 7.32.4
-environment first and use the `slurm: true` profile.
 
 to use the target rule for IDPs, instead:
 
@@ -471,7 +462,7 @@ conda deactivate
 
 module load python/3.10
 
-snakemake --snakefile ../../Snakefile --profile ../../profiles/slurm idps
+../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm idps
 ```
 
 notice that in this case the `input.csv` file must specify a custom PDB file per row.
@@ -485,7 +476,7 @@ module load python/3.10
 
 mkdir -p slurm_logs
 
-snakemake --snakefile ../../Snakefile --profile ../../profiles/slurm essentials
+../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm essentials
 ```
 
 to use the mode to run only idps essential data:
@@ -495,9 +486,15 @@ conda deactivate
 
 module load python/3.10
 
-snakemake --snakefile ../../Snakefile --profile ../../profiles/slurm essentials_idps
+../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm essentials_idps
 ```
 
 SLURM job logs are written to `slurm_logs/`.
 
-To queue a Snakemake command with Task Spooler, prefix it with `tsp -N 1` and keep the `--snakefile` and `--profile` options.
+To queue the workflow with Task Spooler, run the launcher from the same
+example directory. It records the accounting start time when Task Spooler
+starts the job.
+
+```bash
+tsp -N 1 ../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm all
+```
