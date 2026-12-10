@@ -276,6 +276,12 @@ configfile: "config.yaml"
 
 modules = config['modules']
 
+if modules["mutations_aggregation"]["cancermuts"].get("saturation", True) is not True:
+    raise ValueError(
+        "Only saturation mutagenesis is supported. Remove "
+        "modules.mutations_aggregation.cancermuts.saturation from config.yaml."
+    )
+
 # the script and the readme files for each module are added in the config
 # dictionary
 
@@ -1174,7 +1180,7 @@ rule saturation_list:
 rule cancermuts:
     localrule: True
     input:
-        saturation_mutlist=lambda wcs: f"{wcs.hugo_name}/saturation_mutlist/saturation_mutlist.txt" if modules['mutations_aggregation']['cancermuts']['saturation'] else [],
+        saturation_mutlist="{hugo_name}/saturation_mutlist/saturation_mutlist.txt",
     output:
         f"{modules['mutations_aggregation']['cancermuts']['folder_name']}"+
         "{hugo_name}/metatable_pancancer_{hugo_name}.csv"
@@ -1185,57 +1191,11 @@ rule cancermuts:
     retries:
         3
     run:
-        input_files=[]
+        path = os.path.dirname(output[0])
+        saturation_list = os.path.basename(input.saturation_mutlist)
+        saturation_csv = os.path.splitext(saturation_list)[0] + ".csv"
+        shutil.copy(input.saturation_mutlist, path)
 
-    # check the presence of external mutation lists and
-    # copy them inside the protein folder
-
-        for f in os.listdir('.'):
-            filepath = os.path.join(".", f)
-            if os.path.isfile(filepath):
-                if (f.startswith(wildcards.hugo_name) or\
-                   f.startswith(wildcards.hugo_name.lower())) and\
-                   f.endswith(".txt"):
-                    shell("mkdir -p {wildcards.hugo_name}/"\
-                                    "external_mutation_lists/")
-                    shutil.copy(f,f'{wildcards.hugo_name}/'\
-                                  f'external_mutation_lists/{f}')
-                    input_files.append(f)
-
-        path=modules['mutations_aggregation']['cancermuts']['folder_name']+\
-                    str(wildcards.hugo_name)
-
-        if input.saturation_mutlist:
-            shutil.copy(input.saturation_mutlist, path)
-
-
-         ################ mutation list from external sources ###############
-
-        # write the cancermuts input file in which the mutations
-        # have been converted in one letter code
-        # check for external mutation lists
-        if input_files:
-            for i in input_files:
-                df_external = pd.read_csv(i, header=None)
-                df_external['mutations'] = df_external[0].apply(lambda x: \
-                f"p.{IUPACData.protein_letters_1to3.get(x[0])}"\
-                f"{x[1:-1]}{IUPACData.protein_letters_1to3.get(x[-1])}")
-                df_external=df_external.rename(columns={"mutations":"site",
-                                                        0:"name"})
-                df_external["type"]="mutation"
-                df_external["function"]=""
-                df_external["reference"]=""
-                output_file=i.split(".")[0]
-                df_external.to_csv(f'{path}/{output_file}_input.csv',
-                                   sep=";",
-                                   index=False)
-
-
-        # copy the metatable plotting script in the folder
-
-        shell("cp mavisp_templates/GENE_NAME/cancermuts_metatable/plot.py {path}/")
-
-        #### run cancermuts depending on the input files availability ###
         env = modules["mutations_aggregation"]["cancermuts"]["source"]
         hgvs_config = modules["mutations_aggregation"]["cancermuts"].get("local_uta_seqrepo", {})
         if hgvs_config.get("enabled", False):
@@ -1266,65 +1226,22 @@ rule cancermuts:
         else:
             clinvar_option = f'-r {ref_seq}'
 
-        script = os.path.abspath(modules["mutations_aggregation"]\
-                                        ["cancermuts"]\
-                                        ["script_pancancer"])
+        cancermuts = modules["mutations_aggregation"]["cancermuts"]
+        script = os.path.abspath(cancermuts["script_pancancer"])
+        readme = cancermuts["readme"]
+        converter = cancermuts["script_inputs"]
+        plot_script = cancermuts["script_plot"]
 
-        cancermuts_readme = modules["mutations_aggregation"]\
-                                 ["cancermuts"]\
-                                 ["readme"]
-
-        cancermuts_input_script = modules["mutations_aggregation"]\
-                                         ["cancermuts"]\
-                                         ["script_inputs"]
-
-        shell("cp {script}\
-                  {cancermuts_readme}\
-                  {cancermuts_input_script} {path}")
-
-        if input.saturation_mutlist:
-            saturation_csv = os.path.splitext(os.path.basename(input.saturation_mutlist))[0] + ".csv"
-
-
-            shell("cd {path}/ &&"\
-                  "python input_csv.py $(basename {input.saturation_mutlist}) && "\
-                  "set +eu && . {env} && set -eu && "\
-                  "mv input.csv {saturation_csv} && "\
-                  "{hgvs_env}"\
-                  "python {script} -p {protein_id}\
-                                               -i {uniprot_id} \
-                                               -a {uniprot_ac} \
-                                                  {isoform_option} \
-                                                  {clinvar_option} \
-                                               -e {saturation_csv}")
-        else:
-            # pancancer_others
-            if input_files:
-                external_mutation_list=[]
-                for mutlist in input_files:
-                    final_mutlist=mutlist.split(".")[0]+"_input.csv"
-                    external_mutation_list.append(final_mutlist)
-                external_mutation_list=" ".join(external_mutation_list)
-                shell("cd {path} &&"\
-                      " set +eu && . {env} &&"\
-                      "{hgvs_env}"\
-                      " set -eu && python {script} -p {protein_id}\
-                                                   -i {uniprot_id} \
-                                                   -a {uniprot_ac} \
-                                                      {isoform_option} \
-                                                      {clinvar_option} \
-                                                   -e {external_mutation_list}")
-            # pancancer
-            else:
-                shell("cd {path} &&"\
-                      " set +eu && . {env} &&"\
-                      "{hgvs_env}"\
-                      " set -eu && python {script} -p {protein_id} \
-                                                   -i {uniprot_id} \
-                                                      {isoform_option} \
-                                                      {clinvar_option} \
-                                                   -a {uniprot_ac}")
-    #
+        shell("cp {script:q} {readme:q} {converter:q} {plot_script:q} {path:q}")
+        shell(
+            "cd {path:q} && "
+            "python input_csv.py {saturation_list:q} && "
+            "set +eu && . {env:q} && set -eu && "
+            "mv input.csv {saturation_csv:q} && "
+            "{hgvs_env}"
+            "python {script:q} -p {protein_id:q} -i {uniprot_id:q} -a {uniprot_ac:q} "
+            "{isoform_option} {clinvar_option} -e {saturation_csv:q}"
+        )
 
         # rename explicit-isoform outputs to match Snakemake hugo_name
         if explicit_isoform:
@@ -1412,21 +1329,10 @@ rule mutlist:
         ######### move the cancermuts file in the correct path ###########
 
         path = modules['mutations_aggregation']['cancermuts']['folder_name']
-
-
-        external_mutlist = f"{wildcards.hugo_name}/"\
-                            f"external_mutation_lists"
-
-        research_field  = df.loc[df['protein'] == wildcards.hugo_name,\
-                                                'research_field'].iloc[0]
-
-        if os.path.exists(external_mutlist):
-            cancermode="pancancer_others"
-        else:
-            cancermode="pancancer_saturation"
-
-        final_path = f"{path}/{research_field}/{wildcards.hugo_name.lower()}/"\
-                        f"{cancermode}/{date}"
+        research_field = df.loc[df['protein'] == wildcards.hugo_name, 'research_field'].iloc[0]
+        final_path = os.path.join(
+            path, research_field, wildcards.hugo_name.lower(), "pancancer_saturation", date,
+        )
 
         acc_clinvar = 'variants_to_check.csv entry_not_found.csv inconsistency_annotations.csv'
 

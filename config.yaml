@@ -27,7 +27,6 @@ modules:
     mutations_aggregation:
         cancermuts:
             source: /usr/local/envs/cancermuts/bin/activate
-            saturation: true
             ELM_connections_per_run: 1
             folder_name: /data/raw_data/computational_data/cancermuts_data/
 
