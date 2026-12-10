@@ -450,8 +450,6 @@ conda deactivate
 
 module load python/3.10
 
-mkdir -p slurm_logs
-
 ../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm all
 ```
 
@@ -474,8 +472,6 @@ conda deactivate
 
 module load python/3.10
 
-mkdir -p slurm_logs
-
 ../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm essentials
 ```
 
@@ -489,7 +485,7 @@ module load python/3.10
 ../../profiles/slurm/run-snakemake-7.sh --snakefile ../../Snakefile --profile ../../profiles/slurm essentials_idps
 ```
 
-SLURM job logs are written to `slurm_logs/`.
+Snakemake creates `.snakemake/slurm_logs/` automatically for SLURM job logs.
 
 To queue the workflow with Task Spooler, run the launcher from the same
 example directory. It records the accounting start time when Task Spooler
