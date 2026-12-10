@@ -310,7 +310,8 @@ def main():
     parser.add_argument(
         "--allow-missing-pdb-residues",
         action="store_true",
-        help="Skip mutations at positions absent from the PDB while checking wild-type residue identity at present positions.",
+        help=("Skip mutations at positions missing from the PDB, such as a designed linker. "
+              "Wild-type identity is still checked at present positions."),
     )
 
     mutatex_helpstr = "Generate mutatex mutlist"
