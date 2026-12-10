@@ -95,10 +95,8 @@ where:
 
 PDB IDs are validated for format and must use uppercase letters. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
 
-An additional and optional input file in txt format containing the mutations from other sources than COSMIC, cBioPortal, and Clinvar can be provided. The mutations will be aggregated along with all the mutations found in the afromentioned databases by cancermuts in the metatable. This file name must start with the hugo name of the protein in capital letters and end with .txt extension (i.e BLM_my_mutation_list.txt); the mutations must be reported in one letter code as reported below without header
-A34P
-C56Y
-Y678L
+The workflow generates a saturation mutation list for each protein and uses it as the mutation-list input to CancerMuts. Results are archived under `pancancer_saturation`. Custom mutation lists are no longer supported. Legacy configs with `modules.mutations_aggregation.cancermuts.saturation: true` still work, and the setting can be removed. Remove the setting if it is set to `false` so the workflow can run in saturation mode.
+
 "curator_name" is the names of the curators that have worked in the curation of the protein (in case of multiple curators specify the names "_" separated).
 "affiliation" is the organitation/s where the curator is affiliated to (in case of multiple curators specify the affiliations "_" separated in the same order as where introduced the curators). Put this whole field between comas ("affiliation1_affiliation2") to avoid parsing issues.
 
@@ -157,7 +155,6 @@ modules:
             source: /usr/local/envs/cancermuts/bin/activate
             Cosmic_database_path: /data/databases/cosmic-v96/CosmicMutantExport.tsv
             template_path: /data/raw_data/computational_data/cancermuts_testing/mavisp_templates_final/pancancer.py
-            saturation: true
             ELM_connections_per_run: 1
             folder_name: /data/raw_data/computational_data/cancermuts_testing/
         mutlist:
@@ -289,10 +286,6 @@ BLM
 │   ├── myquery_homologs.a2m
 │   ├── myquery_predictions.txt
 │   └── readme.txt
-│
-├── external_mutation_lists
-│   ├── BLM_icope_sention_input.txt
-│   └── BLM_icope_sention_input2.txt
 │
 ├── interactome
 │   ├── hpc_atlas
