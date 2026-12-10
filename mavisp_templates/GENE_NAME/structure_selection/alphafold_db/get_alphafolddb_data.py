@@ -135,7 +135,7 @@ def main(config,
     # Get the cut-off for the pLDDT score
     plddt_cutoff = config["plddt_cutoff"]
     
-    # For each UniProt ID
+    # Keys may be a UniProt accession or a per-range model ID (<AC>_<range>).
     for model_id, protein_data in config["uniprot_ids"].items():
 
 

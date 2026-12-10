@@ -881,7 +881,8 @@ rule structure_selection:
         os.makedirs(gene_dir, exist_ok=True)
 
         # Keep the existing scoring and trimming helpers with the results.
-        for source in (readme, script, script_trim, readme_trim):
+        shutil.copy(readme, os.path.join(root_dir, "readme_alphafold.txt"))
+        for source in (script, script_trim, readme_trim):
             shutil.copy(source, root_dir)
 
         scoring_models = {uniprot_ac: {"dir_name": gene_lc}}
@@ -905,22 +906,21 @@ rule structure_selection:
                 original = os.path.join(gene_dir, f"{uniprot_ac}.pdb")
                 shutil.copy(input.pdbs[0], original)
 
-            for idx, resrange in enumerate(trimmed_list):
+            pdbs_by_range = input.pdbs if multiple_models else [input.pdbs[0]] * len(trimmed_list)
+            for resrange, source in zip(trimmed_list, pdbs_by_range):
                 out_pdb = os.path.join(root_dir, f"{uniprot_ac}_{resrange}.pdb")
                 if multiple_models:
                     model_id = f"{uniprot_ac}_{resrange}"
-                    original = os.path.join(gene_dir, f"{model_id}.pdb")
-                    shutil.copy(input.pdbs[idx], original)
+                    shutil.copy(source, os.path.join(gene_dir, f"{model_id}.pdb"))
                     scoring_models[model_id] = {
                         "dir_name": gene_lc, "uniprot_id": uniprot_ac, "residue_range": resrange,
                     }
 
                 start, end = resrange.split("-")
-                shell("python {script_trim:q} {original:q} A {start:q} {end:q} {out_pdb:q}")
-                if multiple_models:
-                    with open(out_pdb) as handle:
-                        if not any(line.startswith(("ATOM  ", "HETATM")) for line in handle):
-                            raise ValueError(f"{input.pdbs[idx]} has no chain A residues in range {resrange}.")
+                shell("python {script_trim:q} {source:q} A {start:q} {end:q} {out_pdb:q}")
+                with open(out_pdb) as handle:
+                    if not any(line.startswith(("ATOM  ", "HETATM")) for line in handle):
+                        raise ValueError(f"{source} has no chain A residues in range {resrange}.")
 
         # ---------------- Run AF scoring for AlphaFold-derived models ---------------- #
         af_sources = {"AFDB", "AF2", "AF3"}
