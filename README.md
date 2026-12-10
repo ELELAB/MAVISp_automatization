@@ -82,7 +82,6 @@ where:
 - `binding_state` is required and case-sensitive. Use `free` or one or more supported lowercase cofactors in alphabetical order, separated by underscores and ending in `_bound` (e.g. `zn_bound`, `atp_zn_bound`). Supported cofactors: `adp`, `atp`, `ca`, `fad`, `fadh`, `fe2`, `fe3`, `gdp`, `gtp`, `mg`, `mn`, `nad`, `nadh`, `zn`. This follows the [MutateX pipeline](https://github.com/ELELAB/mutatex_pipelines/blob/main/custom_collect_scan/Snakefile). The state replaces the previously hard-coded `free` directory in MutateX, RaSP, ThermoMPNN and Rosetta paths. Local protein folders and the MAVISp `simple_mode` layout remain unchanged. Set `free` explicitly when migrating previous inputs.
 - The generated `metadata.yaml` includes `cofactors_in_structure`, a list using the names accepted by MAVISp (e.g. `[ATP, Zn2+]` for `atp_zn_bound`). Repeated cofactors are preserved; `free` produces an empty list.
 - `input_pdb` is the path to a custom PDB. A relative path is resolved from the workflow working directory. Leave it blank when a custom structure is unnecessary. It is required when running without a MutateX repository and for `idps` targets.
-- `linker_design` is optional and defaults to `false`. Set it to `true` only for `Mod` entries with an intentionally designed linker. This relaxes the missing-position check across the entire entry. Mutation-list generation reports all missing PDB positions within the requested ranges and omits their mutations. A wild-type mismatch at a present position still causes an error. The value is written as a boolean in `metadata.yaml`.
 - `structure_source` and `model` are case-sensitive and are used in workflow paths. They match `database` and `version` in the [MutateX pipeline](https://github.com/ELELAB/mutatex_pipelines/pull/51).
 
 | `structure_source` | Structure source | Required `model` |
@@ -93,6 +92,8 @@ where:
 | `PDB` | Experimental Protein Data Bank structure | An uppercase four-character PDB ID, such as `3PTB` |
 | `Mod` | Homology or edited template-based model | The experimental template’s uppercase PDB ID, or `AFDB`, `AF2`, or `AF3` for a predicted template |
 | `AlphaFill` | Cofactor-bound model prepared with AlphaFill | `v4` for an AlphaFill-provided model, `v6` for a supplied AFDB v6 model, or `AF3` or `AF2` for a supplied AlphaFold model |
+
+- `linker_design` is optional and defaults to `false`. Set it to `true` only for `Mod` entries with an intentionally designed linker. This relaxes the missing-position check across the entire entry. Mutation-list generation reports all missing PDB positions within the requested ranges and omits their mutations. A wild-type mismatch at a present position still causes an error. The value is written as a boolean in `metadata.yaml`.
 
 PDB IDs are validated for format and must use uppercase letters. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
 
