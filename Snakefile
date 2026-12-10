@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from functools import lru_cache
+from snakemake.logging import logger
 
 PDB_ID_PATTERN = r"[1-9][A-Z0-9]{3}"
 
@@ -1191,6 +1192,11 @@ rule cancermuts:
     retries:
         3
     run:
+        prefixes = (wildcards.hugo_name, wildcards.hugo_name.lower())
+        for entry in sorted(Path(".").iterdir()):
+            if entry.suffix == ".txt" and entry.name.startswith(prefixes) and entry.is_file():
+                logger.warning(f"Custom mutation lists are no longer supported. Ignored {entry.name!r}.")
+
         path = os.path.dirname(output[0])
         saturation_list = os.path.basename(input.saturation_mutlist)
         saturation_csv = os.path.splitext(saturation_list)[0] + ".csv"

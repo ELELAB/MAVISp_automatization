@@ -95,11 +95,7 @@ where:
 
 PDB IDs are validated for format and must use uppercase letters. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
 
-The workflow generates a saturation mutation list for each protein and uses it
-as the mutation-list input to CancerMuts. CancerMuts results are archived under
-`pancancer_saturation`. Remove the legacy
-`modules.mutations_aggregation.cancermuts.saturation` setting from existing configs.
-Custom mutation lists are no longer supported.
+The workflow generates a saturation mutation list for each protein and uses it as the mutation-list input to CancerMuts. Results are archived under `pancancer_saturation`. Custom mutation lists are no longer supported. Legacy configs with `modules.mutations_aggregation.cancermuts.saturation: true` still work, and the setting can be removed. Remove the setting if it is set to `false` so the workflow can run in saturation mode.
 
 "curator_name" is the names of the curators that have worked in the curation of the protein (in case of multiple curators specify the names "_" separated).
 "affiliation" is the organitation/s where the curator is affiliated to (in case of multiple curators specify the affiliations "_" separated in the same order as where introduced the curators). Put this whole field between comas ("affiliation1_affiliation2") to avoid parsing issues.
