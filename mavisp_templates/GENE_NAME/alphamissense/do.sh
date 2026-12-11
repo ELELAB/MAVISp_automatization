@@ -13,7 +13,7 @@ ln -snf "$isoform_db" .
 zcat "$canonical_db" | head -n 4 | tail -n 1 > am.tsv
 
 # find lines containing UniProt AC of interest and save them to file
-if zgrep -P "${upac}\t" "$canonical_db" >> am.tsv; then
+if [[ "$upac" != *-* ]] && zgrep -P "${upac}\t" "$canonical_db" >> am.tsv; then
     echo "AlphaMissense predictions found for UniProt accession ${upac}"
 else
     echo "No AlphaMissense predictions found for ${upac}; trying transcript fallback"

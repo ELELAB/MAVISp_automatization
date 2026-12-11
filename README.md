@@ -67,10 +67,10 @@ Before running the pipeline, please ensure that all the requirements are met.
 
 The pipeline necessitates a CSV input file, a folder containing the scripts essential for the MAVISP framework (mavisp_templates), and a config.yaml file specifying the locations of the scripts essential for the pipeline. The input file, 'input.csv,' and the scripts directory should reside in the same directory as the Snakefile (an example is provided in the repository). The CSV file should encompass the subsequent comma-separated columns:
 
-|protein|uniprot_ac|uniprot_id|trimmed|ref_seq|research_field|binding_state|input_pdb|structure_source|model|curator_name|affiliation|
-|-------|----------|----------|-------|-------|--------------|-------------|---------|----------------|-----|------------|-----------|
-|GPR42|O15529|GPR42_HUMAN|13-324_400-534|NP_001335124|elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|
-|PSG9|Q00887|PSG9_HUMAN|31-418|NP_002775|elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|
+|protein|uniprot_ac|uniprot_id|trimmed|ref_seq|enst_id|research_field|binding_state|input_pdb|structure_source|model|curator_name|affiliation|
+|-------|----------|----------|-------|-------|---|--------------|-------------|---------|----------------|-----|------------|-----------|
+|GPR42|O15529|GPR42_HUMAN|13-324_400-534|NP_001335124||elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|
+|PSG9|Q00887|PSG9_HUMAN|31-418|NP_002775||elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|
 
 where:
 "protein" is the hugo name of the protein
@@ -78,6 +78,7 @@ where:
 "uniprot_ac" is the uniprot accession number of the protein. For isoforms, the full isoform accession needs to be provided (i.e Q86Y26-4). The pipeline automatically determines whether the accession corresponds to a canonical or non-canonical isoform.
 "trimmed" represents the residues range of your trimmed model (in case of multiple models specify the ranges "_" separeted)
 - `ref_seq` is the RefSeq protein accession corresponding to the canonical UniProt isoform. Prefer the MANE entry when multiple matching RefSeq accessions are available. Use the `NP_` accession without its version suffix.
+- `enst_id` is an optional Ensembl transcript ID used for COSMIC and local REVEL filtering in Cancermuts and for the AlphaMissense fallback when no predictions are found using the UniProt accession. If absent or empty, Cancermuts selects the transcript from UniProt and warns if multiple distinct IDs are found.
 - `research_field` is the protein project folder listed in the associated GitHub issue.
 - `binding_state` is required and case-sensitive. Use `free` or one or more supported lowercase cofactors in alphabetical order, separated by underscores and ending in `_bound` (e.g. `zn_bound`, `atp_zn_bound`). Supported cofactors: `adp`, `atp`, `ca`, `fad`, `fadh`, `fe2`, `fe3`, `gdp`, `gtp`, `mg`, `mn`, `nad`, `nadh`, `zn`. This follows the [MutateX pipeline](https://github.com/ELELAB/mutatex_pipelines/blob/main/custom_collect_scan/Snakefile). The state replaces the previously hard-coded `free` directory in MutateX, RaSP, ThermoMPNN and Rosetta paths. Local protein folders and the MAVISp `simple_mode` layout remain unchanged. Set `free` explicitly when migrating previous inputs.
 - The generated `metadata.yaml` includes `cofactors_in_structure`, a list using the names accepted by MAVISp (e.g. `[ATP, Zn2+]` for `atp_zn_bound`). Repeated cofactors are preserved; `free` produces an empty list.
@@ -280,6 +281,7 @@ BLM
 │   ├── readme.txt
 │   ├── metatable_pancancer_BLM.csv  
 │   ├── inconsistency_annotations.csv
+│   ├── aliases.yaml
 │   └── .snakemake_timestamp
 │
 ├── demask

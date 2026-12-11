@@ -1253,6 +1253,11 @@ rule cancermuts:
         base_id = row["base_id"]
         explicit_isoform = row["explicit_isoform"]
         ref_seq = row["ref_seq"]
+        enst_id = row.get("enst_id", None)
+        if pd.isna(enst_id):
+            enst_option = ""
+        else:
+            enst_option = f"--enst_id {enst_id}"
         
         if explicit_isoform:
             protein_id = base_id
@@ -1296,6 +1301,7 @@ rule cancermuts:
                                                -a {uniprot_ac} \
                                                   {isoform_option} \
                                                   {clinvar_option} \
+                                                  {enst_option} \
                                                -e {saturation_csv}")
         else:
             # pancancer_others
@@ -1313,6 +1319,7 @@ rule cancermuts:
                                                    -a {uniprot_ac} \
                                                       {isoform_option} \
                                                       {clinvar_option} \
+                                                      {enst_option} \
                                                    -e {external_mutation_list}")
             # pancancer
             else:
@@ -1323,6 +1330,7 @@ rule cancermuts:
                                                    -i {uniprot_id} \
                                                       {isoform_option} \
                                                       {clinvar_option} \
+                                                      {enst_option} \
                                                    -a {uniprot_ac}")
     #
 
@@ -1340,12 +1348,6 @@ rule cancermuts:
 
             if os.path.exists(generated_plot):
                 os.rename(generated_plot, expected_plot)
-
-            generated_transcript = f"{path}/transcript_id_{base_id}.txt"
-            expected_transcript = f"{path}/transcript_id_{wildcards.hugo_name}.txt"
-
-            if os.path.exists(generated_transcript):
-                os.rename(generated_transcript, expected_transcript)
 
 ################ Mutlists generation and protein annotations ################
 
@@ -1428,7 +1430,7 @@ rule mutlist:
         final_path = f"{path}/{research_field}/{wildcards.hugo_name.lower()}/"\
                         f"{cancermode}/{date}"
 
-        acc_clinvar = 'variants_to_check.csv entry_not_found.csv inconsistency_annotations.csv'
+        acc_files = 'variants_to_check.csv entry_not_found.csv inconsistency_annotations.csv aliases.yaml'
 
         shell("mkdir -p {final_path} &&"\
                 " mv {path}/{wildcards.hugo_name}/* {final_path} &&"\
@@ -1436,18 +1438,14 @@ rule mutlist:
                 " cp "\
                 "{final_path}/metatable_pancancer_{wildcards.hugo_name}.csv\
                 {wildcards.hugo_name}/cancermuts ; "\
-                f" for f in {acc_clinvar} ; do"\
+                f" for f in {acc_files} ; do"\
                 " if [ -f {final_path}/$f ] ; then"\
                 " cp "\
                 f"{final_path}/$f "\
                 "{wildcards.hugo_name}/cancermuts ;"\
                 " fi ; "\
-            " done ; "\
-            " if [ -f {final_path}/transcript_id_{wildcards.hugo_name}.txt ] ; then "\
-            " cp {final_path}/transcript_id_{wildcards.hugo_name}.txt "\
-            "{wildcards.hugo_name}/cancermuts ; "\
-            " fi ")
-
+                " done ")
+                
         current_list = Path(output.folder) / f"mutlist_{date}.txt"
         if not current_list.is_file():
             raise FileNotFoundError(f"get_mutlists.py did not create {current_list}")
@@ -1708,25 +1706,20 @@ rule alphamissense:
         "{hugo_name}/alphamissense/am.tsv.gz"
     params:
         uniprot_ac = lambda wcs: df.loc[df['protein'] == wcs.hugo_name,
-                                           'uniprot_ac'].iloc[0],
-        transcript_file = lambda wcs: os.path.abspath(
-            f"{wcs.hugo_name}/cancermuts/"
-            f"transcript_id_{wcs.hugo_name}.txt"
-        )
-    shell:
-        """
-        cd $(dirname {output})
-        cp ../../{config[modules][mutations_classifier][alphamissense][readme]} .
-        cp ../../{config[modules][mutations_classifier][alphamissense][script]} .
+                                           'uniprot_ac'].iloc[0]
+    run:
+        aliases_path = os.path.join(input.cancermuts, "aliases.yaml")
+        with open(aliases_path) as fh:
+            aliases = yaml.safe_load(fh)
+        enst = aliases.get("ensembl_transcript_id", "")
 
-        if [ -f "{params.transcript_file}" ]; then
-            enst=$(cat "{params.transcript_file}")
-        else
-            enst=""
-        fi
+        shell("""
+            cd $(dirname {output:q})
+            cp ../../{config[modules][mutations_classifier][alphamissense][readme]} .
+            cp ../../{config[modules][mutations_classifier][alphamissense][script]} .
+            bash do.sh {params.uniprot_ac:q} {enst:q}
+        """)
 
-        bash do.sh {params.uniprot_ac} "$enst"
-        """
 
 ############################## Calculations #################################
 rule rasp_workflow:
@@ -2046,10 +2039,16 @@ rule metadata:
             person_affils = [x.strip() for x in raw_a.split(";") if x.strip()]
             curators_dict[name] = {"affiliation": person_affils}
 
+        aliases_path = os.path.join(gene, "cancermuts", "aliases.yaml")
+        with open(aliases_path) as fh:
+            aliases = yaml.safe_load(fh) or {}
+        ensembl_transcript_id = aliases.get("ensembl_transcript_id", "")
+
         metadata_dict = {
             'curators': curators_dict,
             'uniprot_ac': uniprot_ac,
             'refseq_id': refseq_id,
+            'ensembl_transcript_id': ensembl_transcript_id,
             'allosigma_distance_cutoff': [5.5],
 	    'allosigma_distance_mode': ['atomic_contacts'],
             'review_status': 0,

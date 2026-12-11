@@ -1,0 +1,5 @@
+naccess *.pdb
+
+Structure source: FoldX-prepared PDB from the MutateX repository
+Input PDB: mutatex_data/mavisp_others/dlg4/free/stability/mutatex_runs/PDB_311-394/model_8AH7/saturation/P78352_scan/P78352_trimmed_model0_checked.pdb
+NACCESS input file: P78352.pdb

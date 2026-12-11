@@ -1,10 +1,5 @@
-2026-10-12 15:53:01,436 - INFO - PDBminer is starting
-2026-10-12 15:53:01,634 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
-2026-10-12 15:53:01,634 - INFO - Pipeline is starting
-2026-10-12 15:53:04,682 - INFO - total runtime: 0:00:03.245897
-2026-10-12 15:53:04,682 - INFO - PDBminer has finished.
-2026-11-18 10:04:10,436 - INFO - PDBminer is starting
-2026-11-18 10:04:10,658 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
-2026-11-18 10:04:10,658 - INFO - Pipeline is starting
-2026-11-18 10:04:14,229 - INFO - total runtime: 0:00:03.792572
-2026-11-18 10:04:14,229 - INFO - PDBminer has finished.
+2026-12-08 14:12:34,143 - INFO - PDBminer is starting
+2026-12-08 14:12:34,372 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
+2026-12-08 14:12:34,372 - INFO - Pipeline is starting
+2026-12-08 14:12:37,141 - INFO - total runtime: 0:00:02.997916
+2026-12-08 14:12:37,142 - INFO - PDBminer has finished.
