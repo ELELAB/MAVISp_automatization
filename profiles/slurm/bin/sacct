@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Match the built-in status query in Snakemake 7.32.4. Other sacct calls,
+# such as account lookup, retain their original arguments.
+if [[ $# -eq 6 && $1 == -X && $2 == --parsable2 && $3 == --noheader &&
+      $4 == --format=JobIdRaw,State && $5 == --name ]]; then
+    set -- "$@" --starttime "${MAVISP_SLURM_ACCOUNTING_START:?Use run-snakemake-7.sh}"
+fi
+
+exec "${MAVISP_REAL_SACCT:?Use run-snakemake-7.sh}" "$@"
