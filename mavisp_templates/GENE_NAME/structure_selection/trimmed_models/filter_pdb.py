@@ -29,7 +29,11 @@ def split_chain(pdb_file, output_file, *args):
     # Récupération des chaînes spécifiées
     model = structure[0]
     print(model)
-    chains = [model[c] for c in args[0::3]]
+    chain_ids = args[0::3]
+    for chain_id in chain_ids:
+        if chain_id not in model:
+            raise SystemExit(f"{pdb_file} has no chain {chain_id}.")
+    chains = [model[chain_id] for chain_id in chain_ids]
     print(chains)
     # Sélection des résidus spécifiés pour chaque chaîne
     selected_res = []

@@ -135,8 +135,8 @@ def main(config,
     # Get the cut-off for the pLDDT score
     plddt_cutoff = config["plddt_cutoff"]
     
-    # For each UniProt ID
-    for uniprot_id, protein_data in config["uniprot_ids"].items():
+    # Keys may be a UniProt accession or a per-range model ID (<AC>_<range>).
+    for model_id, protein_data in config["uniprot_ids"].items():
 
 
         #----------------------- Local PDB ------------------------#
@@ -149,13 +149,13 @@ def main(config,
         protein_dir = os.path.join(wd, protein_dir_name)
         os.makedirs(protein_dir, exist_ok = True)
 
-        # Expect a local PDB placed beforehand at <wd>/<dir_name>/<uniprot_id>.pdb
-        out_pdb_file = os.path.join(protein_dir, f"{uniprot_id}.pdb")
+        # Expect a local PDB placed beforehand at <wd>/<dir_name>/<model_id>.pdb
+        out_pdb_file = os.path.join(protein_dir, f"{model_id}.pdb")
 
         if not os.path.exists(out_pdb_file):
             raise FileNotFoundError(
                 f"Expected local PDB not found: {out_pdb_file}\n"
-                f"Place a file named {uniprot_id}.pdb in {protein_dir} before running."
+                f"Place a file named {model_id}.pdb in {protein_dir} before running."
             )
 
 
@@ -178,12 +178,14 @@ def main(config,
         # Append the residue ranges representing these regions
         # to the final list
         data.append(\
-                {"uniprot_id" : uniprot_id,
+                {"uniprot_id" : protein_data.get("uniprot_id", model_id),
                  "dir_name" : protein_dir_name,
                  f"regions_pLDDT_greaterequal_{plddt_cutoff}" : \
                     ";".join(plddt_greaterequal_ranges),
                  f"regions_pLDDT_lower_{plddt_cutoff}" : \
                     ";".join(plddt_lower_ranges)})
+        if "residue_range" in protein_data:
+            data[-1]["residue_range"] = protein_data["residue_range"]
 
 
         #------------------ Per-residue data frame -------------------#
@@ -196,7 +198,7 @@ def main(config,
 
         # Save the new data frame to a CSV file
         merged_csv = \
-            os.path.join(protein_dir, f"{uniprot_id}.csv")
+            os.path.join(protein_dir, f"{model_id}.csv")
         merged_df.to_csv(merged_csv, sep = ",", index = False)
 
 

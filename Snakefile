@@ -129,7 +129,14 @@ def structure_pdb_inputs(w):
     row = row.iloc[0]
 
     if not pd.isna(row['input_pdb']):
-        return [row['input_pdb']]
+        paths = [path.strip() for path in row['input_pdb'].split(";")]
+        if not all(paths) or len(paths) not in (1, len(row['trimmed'])):
+            ranges = ", ".join(row['trimmed'])
+            raise ValueError(
+                f"Invalid input_pdb for {w.hugo_name}: supply one PDB or one "
+                f"semicolon-separated PDB per trimmed range, in order ({ranges})."
+            )
+        return paths
     if not mutatex_path:
         raise ValueError(f"Set input_pdb for {w.hugo_name} in the input CSV when no MutateX repository is configured.")
 
@@ -867,61 +874,61 @@ rule structure_selection:
         script_trim = modules['structure_selection']['trimmed_models']['script']   
         readme_trim = modules['structure_selection']['trimmed_models']['readme']
 
-        pdb_custom = m["input_pdb"].iloc[0]  
+        custom_models = not pd.isna(m["input_pdb"].iloc[0])
 
-        # ---------------- Layout ---------------- #
-        root_dir = str(output)                           
-        gene_dir = os.path.join(root_dir, gene_lc)       
-        os.makedirs(root_dir, exist_ok=True)
+        root_dir = str(output)
+        gene_dir = os.path.join(root_dir, gene_lc)
         os.makedirs(gene_dir, exist_ok=True)
 
-        # drop helper scripts/readmes 
-        shell("cd {root_dir} && cp -f ../../../{readme} . && cp -f ../../../{script} .")
-        shell("cp -f {script_trim} {root_dir}/filter_pdb.py && cp -f {readme_trim} {root_dir}/readme.txt")
+        # Keep the existing scoring and trimming helpers with the results.
+        shutil.copy(readme, os.path.join(root_dir, "readme_alphafold.txt"))
+        for source in (script, script_trim, readme_trim):
+            shutil.copy(source, root_dir)
 
-        # ---------------- ORIGINAL model (in {gene_lc}/) ---------------- #
-        if pd.isna(pdb_custom):
-            # AF/MutateX: original model from the first resrange folder
-            first_res = str(trimmed_list[0])
-            mutatex_base_first = (
-                f"{mutatex_path}/"
-                f"{rf}/{gene_lc}/{binding_state}/stability/mutatex_input_preparation/"
-                f"{ss}_{first_res}/model_{model}/saturation/"
+        scoring_models = {uniprot_ac: {"dir_name": gene_lc}}
+        if not custom_models:
+            first_res = trimmed_list[0]
+            src_orig = os.path.join(
+                mutatex_path, rf, gene_lc, binding_state, "stability",
+                "mutatex_input_preparation", f"{ss}_{first_res}", f"model_{model}",
+                "saturation", f"{uniprot_ac}.pdb",
             )
-            src_orig = os.path.join(mutatex_base_first, f"{uniprot_ac}.pdb")
             if not os.path.exists(src_orig):
                 raise FileNotFoundError(f"Missing MutateX original PDB: {src_orig}")
-            shell("cp {src_orig} {gene_dir}/{uniprot_ac}.pdb")
+            shutil.copy(src_orig, gene_dir)
+            for resrange, source in zip(trimmed_list, input.pdbs):
+                shutil.copy(source, os.path.join(root_dir, f"{uniprot_ac}_{resrange}.pdb"))
         else:
-            # Custom PDB → copy once as {gene_lc}/{UNIPROT}.pdb
-            shell("cp {pdb_custom:q} {gene_dir}/{uniprot_ac}.pdb")
-
-        # ---------------- TRIMMED per-resrange PDBs (in root_dir/) ---------------- #
-        for resrange in trimmed_list:
-            out_pdb = os.path.join(root_dir, f"{uniprot_ac}_{resrange}.pdb")
-            if pd.isna(pdb_custom):
-                # AF/MutateX: copy pre-trimmed
-                mutatex_trimmed = (
-                    f"{mutatex_path}/"
-                    f"{rf}/{gene_lc}/{binding_state}/stability/mutatex_input_preparation/"
-                    f"{ss}_{resrange}/model_{model}/saturation/{uniprot_ac}_trimmed.pdb"
-                )
-                if not os.path.exists(mutatex_trimmed):
-                    raise FileNotFoundError(f"Missing MutateX trimmed PDB for {gene_uc} {resrange}: {mutatex_trimmed}")
-                shell("cp {mutatex_trimmed} {out_pdb}")
+            multiple_models = len(input.pdbs) > 1
+            if multiple_models:
+                scoring_models = {}
             else:
-                start, end = str(resrange).split("-")
-                shell("python {script_trim} {gene_dir}/{uniprot_ac}.pdb A {start} {end} {out_pdb}")
+                original = os.path.join(gene_dir, f"{uniprot_ac}.pdb")
+                shutil.copy(input.pdbs[0], original)
 
-        # ---------------- Run AF scoring script ONLY for AF/MutateX ---------------- #
+            pdbs_by_range = input.pdbs if multiple_models else [input.pdbs[0]] * len(trimmed_list)
+            for resrange, source in zip(trimmed_list, pdbs_by_range):
+                out_pdb = os.path.join(root_dir, f"{uniprot_ac}_{resrange}.pdb")
+                if multiple_models:
+                    model_id = f"{uniprot_ac}_{resrange}"
+                    shutil.copy(source, os.path.join(gene_dir, f"{model_id}.pdb"))
+                    scoring_models[model_id] = {
+                        "dir_name": gene_lc, "uniprot_id": uniprot_ac, "residue_range": resrange,
+                    }
+
+                start, end = resrange.split("-")
+                shell("python {script_trim:q} {source:q} A {start:q} {end:q} {out_pdb:q}")
+                with open(out_pdb) as handle:
+                    if not any(line.startswith(("ATOM  ", "HETATM")) for line in handle):
+                        raise ValueError(f"{source} has no chain A residues in range {resrange}.")
+
+        # ---------------- Run AF scoring for AlphaFold-derived models ---------------- #
         af_sources = {"AFDB", "AF2", "AF3"}
         if ss in af_sources:
             cfg = {
                 "dssp_exec": dssp_exec,
                 "plddt_cutoff": 70,
-                "uniprot_ids": {
-                    uniprot_ac: {"dir_name": gene_lc}
-                }
+                "uniprot_ids": scoring_models
             }
             cfg_path = os.path.join(root_dir, "config_alphafolddb.yaml")
             with open(cfg_path, "w") as f:

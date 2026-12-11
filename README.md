@@ -82,7 +82,7 @@ where:
 - `research_field` is the protein project folder listed in the associated GitHub issue.
 - `binding_state` is required and case-sensitive. Use `free` or one or more supported lowercase cofactors in alphabetical order, separated by underscores and ending in `_bound` (e.g. `zn_bound`, `atp_zn_bound`). Supported cofactors: `adp`, `atp`, `ca`, `fad`, `fadh`, `fe2`, `fe3`, `gdp`, `gtp`, `mg`, `mn`, `nad`, `nadh`, `zn`. This follows the [MutateX pipeline](https://github.com/ELELAB/mutatex_pipelines/blob/main/custom_collect_scan/Snakefile). The state replaces the previously hard-coded `free` directory in MutateX, RaSP, ThermoMPNN and Rosetta paths. Local protein folders and the MAVISp `simple_mode` layout remain unchanged. Set `free` explicitly when migrating previous inputs.
 - The generated `metadata.yaml` includes `cofactors_in_structure`, a list using the names accepted by MAVISp (e.g. `[ATP, Zn2+]` for `atp_zn_bound`). Repeated cofactors are preserved; `free` produces an empty list.
-- `input_pdb` is the path to a custom PDB. A relative path is resolved from the workflow working directory. Leave it blank when a custom structure is unnecessary. It is required when running without a MutateX repository and for `idps` targets.
+- `input_pdb` accepts one custom PDB path for all trimmed ranges, or a semicolon-separated list with one path per range in the same order as `trimmed`. For example, `trimmed=4-62_173-537` and `input_pdb=znf257_nterm.pdb;znf257_cterm.pdb` pair the first file with `4-62` and the second with `173-537`. Each PDB should use the residue numbering of its assigned range. Use semicolons because PDB filenames can contain underscores. Relative paths are resolved from the workflow working directory. `input_pdb` is required when running without a MutateX repository and for `idps` targets. Otherwise, leave it blank to use the configured MutateX structures.
 - `structure_source` and `model` are case-sensitive and are used in workflow paths. They match `database` and `version` in the [MutateX pipeline](https://github.com/ELELAB/mutatex_pipelines/pull/51).
 
 | `structure_source` | Structure source | Required `model` |
@@ -102,6 +102,14 @@ C56Y
 Y678L
 "curator_name" is the names of the curators that have worked in the curation of the protein (in case of multiple curators specify the names "_" separated).
 "affiliation" is the organitation/s where the curator is affiliated to (in case of multiple curators specify the affiliations "_" separated in the same order as where introduced the curators). Put this whole field between comas ("affiliation1_affiliation2") to avoid parsing issues.
+
+For one custom PDB, structure selection saves the untrimmed model as
+`structure_selection/original_model/<gene>/<AC>.pdb`. With several custom PDBs,
+it saves one untrimmed model per range as `<gene>/<AC>_<range>.pdb` under the same
+directory. For AlphaFold-derived structures, the per-residue CSV uses the same
+basename as the untrimmed PDB. With several PDBs, `regions_pLDDT.csv` contains one
+row per model and includes a `residue_range` column. Trimmed models retain their
+usual `original_model/<AC>_<range>.pdb` paths.
 
 ### Preparing the input CSV
 
