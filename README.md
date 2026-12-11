@@ -94,6 +94,8 @@ where:
 | `Mod` | Homology or edited template-based model | The experimental template’s uppercase PDB ID, or `AFDB`, `AF2`, or `AF3` for a predicted template |
 | `AlphaFill` | Cofactor-bound model prepared with AlphaFill | `v4` for an AlphaFill-provided model, `v6` for a supplied AFDB v6 model, or `AF3` or `AF2` for a supplied AlphaFold model |
 
+- `linker_design` is optional and defaults to `false`. Set it to `true` only for `Mod` entries with an intentionally designed linker. This relaxes the missing-position check across the entire entry. Mutation-list generation reports all missing PDB positions within the requested ranges and omits their mutations. A wild-type mismatch at a present position still causes an error. The value is written as a boolean in `metadata.yaml`.
+
 PDB IDs are validated for format and must use uppercase letters. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
 
 An additional and optional input file in txt format containing the mutations from other sources than COSMIC, cBioPortal, and Clinvar can be provided. The mutations will be aggregated along with all the mutations found in the afromentioned databases by cancermuts in the metatable. This file name must start with the hugo name of the protein in capital letters and end with .txt extension (i.e BLM_my_mutation_list.txt); the mutations must be reported in one letter code as reported below without header

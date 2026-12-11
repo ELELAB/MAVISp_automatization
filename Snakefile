@@ -249,6 +249,34 @@ def validate_binding_states(rows, csv_path):
     if errors:
         raise ValueError("\n".join(errors))
 
+def validate_linker_design(rows, csv_path):
+    """Normalize the optional flag and restrict designed linkers to Mod entries."""
+    if "linker_design" not in rows:
+        rows["linker_design"] = False
+        return
+
+    values = rows["linker_design"].fillna("").str.strip().str.lower()
+    errors = []
+    for row_number, (protein, source, value) in enumerate(
+        zip(rows["protein"], rows["structure_source"], values), start=2,
+    ):
+        context = f"{csv_path} row {row_number} ({protein})"
+        if value not in ("", "false", "true"):
+            errors.append(f"{context}: linker_design must be true, false, or blank.")
+        elif value == "true" and source != "Mod":
+            errors.append(
+                f"{context}: linker_design=true requires structure_source=Mod; got {source!r}."
+            )
+
+    if errors:
+        raise ValueError("\n".join(errors))
+    rows["linker_design"] = values.eq("true")
+
+
+def linker_design_for(wildcards):
+    return bool(df.loc[df["protein"].eq(wildcards.hugo_name), "linker_design"].iloc[0])
+
+
 def binding_state_to_cofactors(binding_state):
     if binding_state == "free":
         return []
@@ -510,13 +538,15 @@ modules.update({"allosigma":{"allosigma1":{"aminoacids":allosigma_aminoacid,
                              "allosigma4":{"script":allosigma_filtering,
                                            "readme":allosigma4_readme}}})
 
-df = pd.read_csv(config['input']['path'], dtype={'binding_state': 'string'})
-
+df = pd.read_csv(
+    config['input']['path'], dtype={'binding_state': 'string', 'linker_design': 'string'},
+)
 validate_entries(df, config['input']['path'])
 
 validate_structure_models(df, config['input']['path'])
 
 validate_binding_states(df, config['input']['path'])
+validate_linker_design(df, config['input']['path'])
 
 
 #--------------------------------- Isoform handling -------------------------------#
@@ -1360,6 +1390,8 @@ rule mutlist:
     output:
         folder=directory("{hugo_name}/cancermuts"),
         current="{hugo_name}/cancermuts_current_mutlist.txt"
+    params:
+        linker_design=linker_design_for
     run:
         # list with the ranges of the trimmed models to
         # obtain from the AF model
@@ -1396,6 +1428,9 @@ rule mutlist:
         readme = modules['mutlist_generation']['readme']
         metatable = os.path.abspath(input[1])
         date = datetime.fromtimestamp(os.path.getmtime(metatable)).strftime("%d%m%Y")
+        missing_residue_option = (
+            "--allow-missing-pdb-residues" if params.linker_design else ""
+        )
         shell("set +u && "\
                 "{config[modules][mutations_aggregation][mutlist][source]} && "\
                 "set -u && "\
@@ -1409,7 +1444,7 @@ rule mutlist:
                                 " -M"\
                                 " -R"\
                                 " -H"\
-                                " -p {pdbs}")
+                                " -p {pdbs} {missing_residue_option}")
 
         ######### move the cancermuts file in the correct path ###########
 
@@ -2014,6 +2049,7 @@ rule metadata:
         # Track repository changes so the recorded FoldX version is refreshed.
         mutatex_repository = mutatex_path or "",
         pdb_id = lambda w: metadata_pdb_id(df.loc[df['protein'] == w.hugo_name].iloc[0]),
+        linker_design = linker_design_for,
         binding_state = lambda w: binding_state_for(w.hugo_name)
     run:
         gene    = wildcards.hugo_name
@@ -2053,7 +2089,7 @@ rule metadata:
 	    'allosigma_distance_mode': ['atomic_contacts'],
             'review_status': 0,
             'structure_source': structure_source,
-            'linker_design': False,
+            'linker_design': params.linker_design,
             'pdb_id': params.pdb_id,
             'cofactors_in_structure': binding_state_to_cofactors(params.binding_state),
             'stability_foldx_version': fetch_foldx_version(df, gene)
