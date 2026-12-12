@@ -440,7 +440,26 @@ BLM
 
 ```
 ## Usage
-Run the commands below from the relevant example folder on bioinfo01 using Snakemake 7.32.4. The SLURM profile submits RaSP and ThermoMPNN to a GPU node; the other rules run locally.
+Run the commands below from the relevant example folder on bioinfo01. The
+stability rules use the `update()` output flag and require Snakemake 8.7 or
+later. Install `snakemake-executor-plugin-slurm` in the same environment as
+Snakemake before using the SLURM profile. The profile submits RaSP and
+ThermoMPNN to a GPU node. The other rules run locally.
+
+### Reusing stability calculations
+
+RaSP, ThermoMPNN, and Rosetta reuse complete results when their saved input PDB
+matches the selected PDB byte for byte. A changed PDB, missing result, or
+interrupted calculation triggers a rerun. Software, configuration, and template
+changes alone do not invalidate matching results. To recalculate after one of
+these changes, move the saved input PDB out of the corresponding calculation
+directory and run the workflow again. `--forcerun` alone still runs the reuse check.
+
+If structure selection reruns, Snakemake may submit RaSP or ThermoMPNN jobs to
+SLURM. A matching job exits after checking its saved input and results.
+
+MutateX/FoldX calculations are managed by `mutatex_pipelines`. This workflow
+consumes their outputs for collection and phosphorylation.
 
 In order to run the pipeline (see example folder):
 
