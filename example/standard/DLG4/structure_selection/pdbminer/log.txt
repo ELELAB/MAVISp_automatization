@@ -1,0 +1,5 @@
+2026-12-08 13:59:18,965 - INFO - PDBminer is starting
+2026-12-08 13:59:19,199 - INFO - input file created based on hugo name and uniprot id, file name: input_file.csv
+2026-12-08 13:59:19,199 - INFO - Pipeline is starting
+2026-12-08 13:59:56,891 - INFO - total runtime: 0:00:37.925885
+2026-12-08 13:59:56,891 - INFO - PDBminer has finished.

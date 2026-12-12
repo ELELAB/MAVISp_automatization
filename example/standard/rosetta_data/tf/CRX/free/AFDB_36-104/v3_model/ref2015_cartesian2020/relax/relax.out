@@ -1,29 +1,29 @@
-core.init: (0) [2026-11-30 16:27:36:] Checking for fconfig files in pwd and ./rosetta/flags 
-core.init: (0) [2026-11-30 16:27:36:] Rosetta version information
-core.init: (0) [2026-11-30 16:27:36:] Package:                 rosetta.source.release-314
-core.init: (0) [2026-11-30 16:27:36:] Testing Server Revision: 314
-core.init: (0) [2026-11-30 16:27:36:] PEP-440 Version:         2022.11+release.512e589
-core.init: (0) [2026-11-30 16:27:36:] Git Commit:              512e58946eaed9de20d65cdeea465e7690dc9e9a
-core.init: (0) [2026-11-30 16:27:36:] URL:                     https://www.rosettacommons.org
-core.init: (0) [2026-11-30 16:27:36:] Date:                    2022-03-14T17:54:23.772418
-core.init: (0) [2026-11-30 16:27:36:] command: /usr/local/rosetta-2022.11/main/source/bin/rosetta_scripts.mpi.linuxgccrelease @ /data/user/emmaqingjie/repos/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/relax/flags.txt
-basic.random.init_random_generator: (0) [2026-11-30 16:27:36:] 'RNG device' seed mode, using '/dev/urandom', seed=571053831 seed_offset=0 real_seed=571053831
-basic.random.init_random_generator: (0) [2026-11-30 16:27:36:] RandomGenerator:init: Normal mode, seed=571053831 RG_type=mt19937
-core.init: (0) [2026-11-30 16:27:36:] Resolved executable path: /usr/local/rosetta-2022.11/main/source/build/src/release/linux/5.15/64/x86/gcc/11/mpi/rosetta_scripts.mpi.linuxgccrelease
-core.init: (0) [2026-11-30 16:27:36:] Looking for database based on location of executable: /usr/local/rosetta-2022.11/main/database/
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:36:] Instantiate PDBJobInputter
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:36:] PDBJobInputter::fill_jobs
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:36:] pushed /data/user/emmaqingjie/repos/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb nstruct index 1
-protocols.evaluation.ChiWellRmsdEvaluatorCreator: (0) [2026-11-30 16:27:36:] Evaluation Creator active ... 
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:36:] PDBJobInputter::pose_from_job
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:36:] filling pose from PDB /data/user/emmaqingjie/repos/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb
-core.chemical.GlobalResidueTypeSet: (0) [2026-11-30 16:27:37:] Finished initializing fa_standard residue type set.  Created 983 residue types
-core.chemical.GlobalResidueTypeSet: (0) [2026-11-30 16:27:37:] Total time to initialize 1.41377 seconds.
-core.import_pose.import_pose: (0) [2026-11-30 16:27:37:] File '/data/user/emmaqingjie/repos/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb' automatically determined to be of type PDB
-core.conformation.Conformation: (0) [2026-11-30 16:27:38:] [ WARNING ] missing heavyatom:  OXT on residue GLN:CtermProteinFull 69
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:38:] dock_design_filename=/home/emmaqingjie/.cache/Python-Eggs/RosettaDDGPrediction-0.0.1-py3.10.egg-tmp/RosettaDDGPrediction/RosettaScripts/Cartddg2020_relax.xml
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:38:] Variable substitution will occur with the following values: '%%repeats%%'='4';  '%%scfname%%'='ref2015_cart';  
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:38:] Substituted script:
+core.init: (0) [2026-12- 8 13:28:42:] Checking for fconfig files in pwd and ./rosetta/flags 
+core.init: (0) [2026-12- 8 13:28:42:] Rosetta version information
+core.init: (0) [2026-12- 8 13:28:42:] Package:                 rosetta.source.release-314
+core.init: (0) [2026-12- 8 13:28:42:] Testing Server Revision: 314
+core.init: (0) [2026-12- 8 13:28:42:] PEP-440 Version:         2022.11+release.512e589
+core.init: (0) [2026-12- 8 13:28:42:] Git Commit:              512e58946eaed9de20d65cdeea465e7690dc9e9a
+core.init: (0) [2026-12- 8 13:28:42:] URL:                     https://www.rosettacommons.org
+core.init: (0) [2026-12- 8 13:28:42:] Date:                    2022-03-14T17:54:23.772418
+core.init: (0) [2026-12- 8 13:28:42:] command: /usr/local/rosetta-2022.11/main/source/bin/rosetta_scripts.mpi.linuxgccrelease @ /data/user/elenikia/MAVISp_auto_enst_id/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/relax/flags.txt
+basic.random.init_random_generator: (0) [2026-12- 8 13:28:42:] 'RNG device' seed mode, using '/dev/urandom', seed=1734508357 seed_offset=0 real_seed=1734508357
+basic.random.init_random_generator: (0) [2026-12- 8 13:28:42:] RandomGenerator:init: Normal mode, seed=1734508357 RG_type=mt19937
+core.init: (0) [2026-12- 8 13:28:42:] Resolved executable path: /usr/local/rosetta-2022.11/main/source/build/src/release/linux/5.15/64/x86/gcc/11/mpi/rosetta_scripts.mpi.linuxgccrelease
+core.init: (0) [2026-12- 8 13:28:42:] Looking for database based on location of executable: /usr/local/rosetta-2022.11/main/database/
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:42:] Instantiate PDBJobInputter
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:42:] PDBJobInputter::fill_jobs
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:42:] pushed /data/user/elenikia/MAVISp_auto_enst_id/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb nstruct index 1
+protocols.evaluation.ChiWellRmsdEvaluatorCreator: (0) [2026-12- 8 13:28:42:] Evaluation Creator active ... 
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:42:] PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:42:] filling pose from PDB /data/user/elenikia/MAVISp_auto_enst_id/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb
+core.chemical.GlobalResidueTypeSet: (0) [2026-12- 8 13:28:43:] Finished initializing fa_standard residue type set.  Created 983 residue types
+core.chemical.GlobalResidueTypeSet: (0) [2026-12- 8 13:28:43:] Total time to initialize 1.00711 seconds.
+core.import_pose.import_pose: (0) [2026-12- 8 13:28:43:] File '/data/user/elenikia/MAVISp_auto_enst_id/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb' automatically determined to be of type PDB
+core.conformation.Conformation: (0) [2026-12- 8 13:28:43:] [ WARNING ] missing heavyatom:  OXT on residue GLN:CtermProteinFull 69
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:43:] dock_design_filename=/home/elenikia/.cache/Python-Eggs/RosettaDDGPrediction-0.0.1-py3.10.egg-tmp/RosettaDDGPrediction/RosettaScripts/Cartddg2020_relax.xml
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:43:] Variable substitution will occur with the following values: '%%repeats%%'='4';  '%%scfname%%'='ref2015_cart';  
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:43:] Substituted script:
 <ROSETTASCRIPTS>
     <SCOREFXNS>
         <ScoreFunction name="fullatom" weights="ref2015_cart" symmetric="0">
@@ -38,375 +38,375 @@ protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:38:] Subst
     <OUTPUT scorefxn="fullatom"/>
  
 </ROSETTASCRIPTS>
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:38:] Validating input script...
-protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-11-30 16:27:38:] Generating XML Schema for rosetta_scripts...
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:38:] SCOREFUNCTION: ref2015
-core.scoring.etable: (0) [2026-11-30 16:27:38:] Starting energy table calculation
-core.scoring.etable: (0) [2026-11-30 16:27:38:] smooth_etable: changing atr/rep split to bottom of energy well
-core.scoring.etable: (0) [2026-11-30 16:27:38:] smooth_etable: spline smoothing lj etables (maxdis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:38:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:39:] Finished calculating energy tables.
-basic.io.database: (0) [2026-11-30 16:27:39:] Database file opened: scoring/score_functions/hbonds/ref2015_params/HBPoly1D.csv
-basic.io.database: (0) [2026-11-30 16:27:39:] Database file opened: scoring/score_functions/hbonds/ref2015_params/HBFadeIntervals.csv
-basic.io.database: (0) [2026-11-30 16:27:39:] Database file opened: scoring/score_functions/hbonds/ref2015_params/HBEval.csv
-basic.io.database: (0) [2026-11-30 16:27:39:] Database file opened: scoring/score_functions/hbonds/ref2015_params/DonStrength.csv
-basic.io.database: (0) [2026-11-30 16:27:39:] Database file opened: scoring/score_functions/hbonds/ref2015_params/AccStrength.csv
-basic.io.database: (0) [2026-11-30 16:27:39:] Database file opened: scoring/score_functions/rama/fd/all.ramaProb
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/rama/fd/prepro.ramaProb
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/omega/omega_ppdep.all.txt
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/omega/omega_ppdep.gly.txt
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/omega/omega_ppdep.pro.txt
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/omega/omega_ppdep.valile.txt
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/P_AA_pp/P_AA
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/P_AA_pp/P_AA_n
-core.scoring.P_AA: (0) [2026-11-30 16:27:40:] shapovalov_lib::shap_p_aa_pp_smooth_level of 1( aka low_smooth ) got activated.
-basic.io.database: (0) [2026-11-30 16:27:40:] Database file opened: scoring/score_functions/P_AA_pp/shapovalov/10deg/kappa131/a20.prop
-core.select.residue_selector.LayerSelector: (0) [2026-11-30 16:27:40:] Setting LayerSelector to use sidechain neighbors to determine burial.
-core.select.residue_selector.LayerSelector: (0) [2026-11-30 16:27:40:] Set cutoffs for core and surface to 5.2 and 2, respectively, in LayerSelector.
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:40:] SCOREFUNCTION: ref2015
-core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-11-30 16:27:40:] Skipping corrections:shapovalov_lib:shap_dun10_smooth_level
-core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-11-30 16:27:40:] Skipping corrections:shapovalov_lib:shap_dun10_dir
-core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-11-30 16:27:40:] Skipping corrections:shapovalov_lib:shap_rama_smooth_level
-core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-11-30 16:27:40:] Skipping corrections:shapovalov_lib:shap_rama_map
-core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-11-30 16:27:40:] Skipping corrections:shapovalov_lib:shap_p_aa_pp_smooth_level
-core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-11-30 16:27:40:] Skipping corrections:shapovalov_lib:shap_p_aa_pp
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:40:] SCOREFUNCTION: ref2015
-protocols.task_operations.ConservativeDesignOperation: (0) [2026-11-30 16:27:40:] Loading conservative mutational data 
-protocols.task_operations.ConservativeDesignOperation: (0) [2026-11-30 16:27:40:] Loading conservative mutational data 
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/EnvPairPotential/env_log.txt
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/EnvPairPotential/cbeta_den.txt
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/EnvPairPotential/pair_log.txt
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/EnvPairPotential/cenpack_log.txt
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/SecondaryStructurePotential/phi.theta.36.HS.resmooth
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/SecondaryStructurePotential/phi.theta.36.SS.resmooth
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/InterchainPotential/interchain_env_log.txt
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/InterchainPotential/interchain_pair_log.txt
-protocols.simple_moves.BBGaussianMover: (0) [2026-11-30 16:27:41:] Final factorA=1
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/PairEPotential/pdb_pair_stats_fine
-core.scoring.ramachandran: (0) [2026-11-30 16:27:41:] shapovalov_lib::shap_rama_smooth_level of 4( aka highest_smooth ) got activated.
-basic.io.database: (0) [2026-11-30 16:27:41:] Database file opened: scoring/score_functions/rama/shapovalov/kappa25/all.ramaProb
-core.scoring.etable: (0) [2026-11-30 16:27:41:] Starting energy table calculation
-core.scoring.etable: (0) [2026-11-30 16:27:41:] smooth_etable: changing atr/rep split to bottom of energy well
-core.scoring.etable: (0) [2026-11-30 16:27:41:] smooth_etable: spline smoothing lj etables (maxdis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:41:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:42:] Finished calculating energy tables.
-core.mm.MMBondAngleLibrary: (0) [2026-11-30 16:27:42:] MM bond angle sets added fully assigned: 604; wildcard: 0 and 1 virtual parameter.
-core.pack.dunbrack.RotamerLibrary: (0) [2026-11-30 16:27:42:] shapovalov_lib_fixes_enable option is true.
-core.pack.dunbrack.RotamerLibrary: (0) [2026-11-30 16:27:42:] shapovalov_lib::shap_dun10_smooth_level of 1( aka lowest_smooth ) got activated.
-core.pack.dunbrack.RotamerLibrary: (0) [2026-11-30 16:27:42:] Binary rotamer library selected: /usr/local/rosetta-2022.11/main/database/rotamer/shapovalov/StpDwn_0-0-0/Dunbrack10.lib.bin
-core.pack.dunbrack.RotamerLibrary: (0) [2026-11-30 16:27:42:] Using Dunbrack library binary file '/usr/local/rosetta-2022.11/main/database/rotamer/shapovalov/StpDwn_0-0-0/Dunbrack10.lib.bin'.
-core.pack.dunbrack.RotamerLibrary: (0) [2026-11-30 16:27:42:] Dunbrack 2010 library took 0.311902 seconds to load from binary
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: scoring/score_functions/centroid_smooth/cen_smooth_params.txt
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:42:] Initializing IdealParametersDatabase with default Ks=300 , 80 , 80 , 10 , 80
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: scoring/score_functions/bondlength_bondangle/default-lengths.txt
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:42:] Read 759 bb-independent lengths.
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: scoring/score_functions/bondlength_bondangle/default-angles.txt
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:42:] Read 1434 bb-independent angles.
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: scoring/score_functions/bondlength_bondangle/default-torsions.txt
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:42:] Read 1 bb-independent torsions.
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: scoring/score_functions/bondlength_bondangle/default-improper.txt
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:42:] Read 529 bb-independent improper tors.
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: sampling/branch_angle/branch_angle_1.txt
-basic.io.database: (0) [2026-11-30 16:27:42:] Database file opened: sampling/branch_angle/branch_angle_2.txt
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-protocols.carbohydrates.CreateGlycanSequonMover: (0) [2026-11-30 16:27:42:] Sequons created 
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-protocols.docking.DockingInitialPerturbation: (0) [2026-11-30 16:27:42:] Reading options...
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-protocols.docking.DockingInitialPerturbation: (0) [2026-11-30 16:27:42:] Reading options...
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:42:] SCOREFUNCTION: ref2015
-core.scoring.etable: (0) [2026-11-30 16:27:42:] Starting energy table calculation
-core.scoring.etable: (0) [2026-11-30 16:27:42:] smooth_etable: changing atr/rep split to bottom of energy well
-core.scoring.etable: (0) [2026-11-30 16:27:42:] smooth_etable: spline smoothing lj etables (maxdis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:42:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:43:] Finished calculating energy tables.
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunction: (0) [2026-11-30 16:27:44:] ATOM_VDW set to CENTROID_ROT_MIN
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_pair_params.txt
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_env_params.txt
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_cbeta_params.txt
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_pair_ang_params.txt
-core.scoring.AtomVDW: (0) [2026-11-30 16:27:44:] Openning alternative vdw file: /usr/local/rosetta-2022.11/main/database/chemical/atom_type_sets/centroid_rot//min.txt
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-protocols.glycan_docking.GlycanDockProtocol: (0) [2026-11-30 16:27:44:] Clearing counters
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:43:] Validating input script...
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-12- 8 13:28:43:] Generating XML Schema for rosetta_scripts...
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:43:] SCOREFUNCTION: ref2015
+core.scoring.etable: (0) [2026-12- 8 13:28:43:] Starting energy table calculation
+core.scoring.etable: (0) [2026-12- 8 13:28:43:] smooth_etable: changing atr/rep split to bottom of energy well
+core.scoring.etable: (0) [2026-12- 8 13:28:43:] smooth_etable: spline smoothing lj etables (maxdis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:43:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:44:] Finished calculating energy tables.
+basic.io.database: (0) [2026-12- 8 13:28:44:] Database file opened: scoring/score_functions/hbonds/ref2015_params/HBPoly1D.csv
+basic.io.database: (0) [2026-12- 8 13:28:44:] Database file opened: scoring/score_functions/hbonds/ref2015_params/HBFadeIntervals.csv
+basic.io.database: (0) [2026-12- 8 13:28:44:] Database file opened: scoring/score_functions/hbonds/ref2015_params/HBEval.csv
+basic.io.database: (0) [2026-12- 8 13:28:44:] Database file opened: scoring/score_functions/hbonds/ref2015_params/DonStrength.csv
+basic.io.database: (0) [2026-12- 8 13:28:44:] Database file opened: scoring/score_functions/hbonds/ref2015_params/AccStrength.csv
+basic.io.database: (0) [2026-12- 8 13:28:44:] Database file opened: scoring/score_functions/rama/fd/all.ramaProb
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/rama/fd/prepro.ramaProb
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/omega/omega_ppdep.all.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/omega/omega_ppdep.gly.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/omega/omega_ppdep.pro.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/omega/omega_ppdep.valile.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/P_AA_pp/P_AA
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/P_AA_pp/P_AA_n
+core.scoring.P_AA: (0) [2026-12- 8 13:28:45:] shapovalov_lib::shap_p_aa_pp_smooth_level of 1( aka low_smooth ) got activated.
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/P_AA_pp/shapovalov/10deg/kappa131/a20.prop
+core.select.residue_selector.LayerSelector: (0) [2026-12- 8 13:28:45:] Setting LayerSelector to use sidechain neighbors to determine burial.
+core.select.residue_selector.LayerSelector: (0) [2026-12- 8 13:28:45:] Set cutoffs for core and surface to 5.2 and 2, respectively, in LayerSelector.
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:45:] SCOREFUNCTION: ref2015
+core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-12- 8 13:28:45:] Skipping corrections:shapovalov_lib:shap_dun10_smooth_level
+core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-12- 8 13:28:45:] Skipping corrections:shapovalov_lib:shap_dun10_dir
+core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-12- 8 13:28:45:] Skipping corrections:shapovalov_lib:shap_rama_smooth_level
+core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-12- 8 13:28:45:] Skipping corrections:shapovalov_lib:shap_rama_map
+core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-12- 8 13:28:45:] Skipping corrections:shapovalov_lib:shap_p_aa_pp_smooth_level
+core.simple_metrics.composite_metrics.ProtocolSettingsMetric: (0) [2026-12- 8 13:28:45:] Skipping corrections:shapovalov_lib:shap_p_aa_pp
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:45:] SCOREFUNCTION: ref2015
+protocols.task_operations.ConservativeDesignOperation: (0) [2026-12- 8 13:28:45:] Loading conservative mutational data 
+protocols.task_operations.ConservativeDesignOperation: (0) [2026-12- 8 13:28:45:] Loading conservative mutational data 
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/EnvPairPotential/env_log.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/EnvPairPotential/cbeta_den.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/EnvPairPotential/pair_log.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/EnvPairPotential/cenpack_log.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/SecondaryStructurePotential/phi.theta.36.HS.resmooth
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/SecondaryStructurePotential/phi.theta.36.SS.resmooth
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/InterchainPotential/interchain_env_log.txt
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/InterchainPotential/interchain_pair_log.txt
+protocols.simple_moves.BBGaussianMover: (0) [2026-12- 8 13:28:45:] Final factorA=1
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/PairEPotential/pdb_pair_stats_fine
+core.scoring.ramachandran: (0) [2026-12- 8 13:28:45:] shapovalov_lib::shap_rama_smooth_level of 4( aka highest_smooth ) got activated.
+basic.io.database: (0) [2026-12- 8 13:28:45:] Database file opened: scoring/score_functions/rama/shapovalov/kappa25/all.ramaProb
+core.scoring.etable: (0) [2026-12- 8 13:28:46:] Starting energy table calculation
+core.scoring.etable: (0) [2026-12- 8 13:28:46:] smooth_etable: changing atr/rep split to bottom of energy well
+core.scoring.etable: (0) [2026-12- 8 13:28:46:] smooth_etable: spline smoothing lj etables (maxdis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:46:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:46:] Finished calculating energy tables.
+core.mm.MMBondAngleLibrary: (0) [2026-12- 8 13:28:46:] MM bond angle sets added fully assigned: 604; wildcard: 0 and 1 virtual parameter.
+core.pack.dunbrack.RotamerLibrary: (0) [2026-12- 8 13:28:46:] shapovalov_lib_fixes_enable option is true.
+core.pack.dunbrack.RotamerLibrary: (0) [2026-12- 8 13:28:46:] shapovalov_lib::shap_dun10_smooth_level of 1( aka lowest_smooth ) got activated.
+core.pack.dunbrack.RotamerLibrary: (0) [2026-12- 8 13:28:46:] Binary rotamer library selected: /usr/local/rosetta-2022.11/main/database/rotamer/shapovalov/StpDwn_0-0-0/Dunbrack10.lib.bin
+core.pack.dunbrack.RotamerLibrary: (0) [2026-12- 8 13:28:46:] Using Dunbrack library binary file '/usr/local/rosetta-2022.11/main/database/rotamer/shapovalov/StpDwn_0-0-0/Dunbrack10.lib.bin'.
+core.pack.dunbrack.RotamerLibrary: (0) [2026-12- 8 13:28:47:] Dunbrack 2010 library took 0.313371 seconds to load from binary
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: scoring/score_functions/centroid_smooth/cen_smooth_params.txt
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:47:] Initializing IdealParametersDatabase with default Ks=300 , 80 , 80 , 10 , 80
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: scoring/score_functions/bondlength_bondangle/default-lengths.txt
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:47:] Read 759 bb-independent lengths.
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: scoring/score_functions/bondlength_bondangle/default-angles.txt
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:47:] Read 1434 bb-independent angles.
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: scoring/score_functions/bondlength_bondangle/default-torsions.txt
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:47:] Read 1 bb-independent torsions.
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: scoring/score_functions/bondlength_bondangle/default-improper.txt
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:47:] Read 529 bb-independent improper tors.
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: sampling/branch_angle/branch_angle_1.txt
+basic.io.database: (0) [2026-12- 8 13:28:47:] Database file opened: sampling/branch_angle/branch_angle_2.txt
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+protocols.carbohydrates.CreateGlycanSequonMover: (0) [2026-12- 8 13:28:47:] Sequons created 
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+protocols.docking.DockingInitialPerturbation: (0) [2026-12- 8 13:28:47:] Reading options...
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+protocols.docking.DockingInitialPerturbation: (0) [2026-12- 8 13:28:47:] Reading options...
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:47:] SCOREFUNCTION: ref2015
+core.scoring.etable: (0) [2026-12- 8 13:28:47:] Starting energy table calculation
+core.scoring.etable: (0) [2026-12- 8 13:28:47:] smooth_etable: changing atr/rep split to bottom of energy well
+core.scoring.etable: (0) [2026-12- 8 13:28:47:] smooth_etable: spline smoothing lj etables (maxdis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:47:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:48:] Finished calculating energy tables.
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunction: (0) [2026-12- 8 13:28:48:] ATOM_VDW set to CENTROID_ROT_MIN
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_pair_params.txt
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_env_params.txt
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_cbeta_params.txt
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: scoring/score_functions/centroid_smooth/cen_rot_pair_ang_params.txt
+core.scoring.AtomVDW: (0) [2026-12- 8 13:28:48:] Openning alternative vdw file: /usr/local/rosetta-2022.11/main/database/chemical/atom_type_sets/centroid_rot//min.txt
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+protocols.glycan_docking.GlycanDockProtocol: (0) [2026-12- 8 13:28:48:] Clearing counters
 Preparing score function
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoringManager: (0) [2026-11-30 16:27:44:] Creating CHI Energy Function.
-core.scoring.carbohydrates.CHIEnergyFunction: (0) [2026-11-30 16:27:44:] Setting up chi sampling
-core.scoring.ScoringManager: (0) [2026-11-30 16:27:44:] Creating carbohydrate omega preferences function.
-core.scoring.carbohydrates.OmegaPreferencesFunction: (0) [2026-11-30 16:27:44:] Setting up omega preference sampling
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoringManager: (0) [2026-12- 8 13:28:48:] Creating CHI Energy Function.
+core.scoring.carbohydrates.CHIEnergyFunction: (0) [2026-12- 8 13:28:48:] Setting up chi sampling
+core.scoring.ScoringManager: (0) [2026-12- 8 13:28:48:] Creating carbohydrate omega preferences function.
+core.scoring.carbohydrates.OmegaPreferencesFunction: (0) [2026-12- 8 13:28:48:] Setting up omega preference sampling
 score function done
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-protocols.docking.DockingInitialPerturbation: (0) [2026-11-30 16:27:44:] Reading options...
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] Reading relax scripts list from database.
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] Looking for MonomerRelax2019.txt
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] ================== Reading script file: /usr/local/rosetta-2022.11/main/database/sampling/relax_scripts/MonomerRelax2019.txt ==================
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] repeat %%nrepeats%%
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] coord_cst_weight 1.0
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 0.040
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] repack
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 0.051
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] min 0.01
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] coord_cst_weight 0.5
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 0.265
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] repack
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 0.280
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] min 0.01
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] coord_cst_weight 0.0
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 0.559
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] repack
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 0.581
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] min 0.01
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] coord_cst_weight 0.0
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] scale:fa_rep 1
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] repack
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] min 0.00001
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] accept_to_best
-protocols.relax.RelaxScriptManager: (0) [2026-11-30 16:27:44:] endrepeat
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/envsmooth/envdata.txt
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/carbon_hbond/ch_o_bond_potential.dat
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/custom_pair_distance/pos_charge_repulsion
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: scoring/score_functions/custom_pair_distance/neg_charge_repulsion
-core.scoring.custom_pair_distance.FullatomCustomPairDistanceEnergy: (0) [2026-11-30 16:27:44:] Added 8 AtomPairFuncList lists
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.motif: (0) [2026-11-30 16:27:44:] init MotifHashManager
-core.scoring.motif: (0) [2026-11-30 16:27:44:] preload_motif_data
-core.scoring.methods.NMerPSSMEnergy: (0) [2026-11-30 16:27:44:] checking for NMerPSSMEnergy PSSM list
-core.scoring.methods.NMerPSSMEnergy: (0) [2026-11-30 16:27:44:] checking for NMerPSSMEnergy PSSM list
-core.scoring.ScoringManager: (0) [2026-11-30 16:27:44:] reading NMerSVM encoding matrix /usr/local/rosetta-2022.11/main/database/sequence/substitution_matrix/BLOSUM62.prob.rescale
-core.scoring.methods.NMerSVMEnergy: (0) [2026-11-30 16:27:44:] checking for NMerSVMEnergy SVM list
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: protocol_data/denovo_design/preproline_normalized.gz
-protocols.denovo_design.PreProlineFilter: (0) [2026-11-30 16:27:44:] X start: -180 delta: 11.25
-protocols.denovo_design.PreProlineFilter: (0) [2026-11-30 16:27:44:] Y start: -180 delta: 11.25
-protocols.denovo_design.PreProlineFilter: (0) [2026-11-30 16:27:44:] Spline for preproline residues has been trained from protocol_data/denovo_design/preproline_normalized.gz.
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-basic.io.database: (0) [2026-11-30 16:27:44:] Database file opened: protocol_data/SDE/GUIP.matrix
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:44:] SCOREFUNCTION: ref2015
-protocols.simple_filters.RotamerBoltzmannWeight2: (0) [2026-11-30 16:27:44:] Created new calculator id: RotamerBoltzmannWeight2_0
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] [ WARNING ] **************************************************************************
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+protocols.docking.DockingInitialPerturbation: (0) [2026-12- 8 13:28:48:] Reading options...
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] Reading relax scripts list from database.
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] Looking for MonomerRelax2019.txt
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] ================== Reading script file: /usr/local/rosetta-2022.11/main/database/sampling/relax_scripts/MonomerRelax2019.txt ==================
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] repeat %%nrepeats%%
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] coord_cst_weight 1.0
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 0.040
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] repack
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 0.051
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] min 0.01
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] coord_cst_weight 0.5
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 0.265
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] repack
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 0.280
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] min 0.01
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] coord_cst_weight 0.0
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 0.559
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] repack
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 0.581
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] min 0.01
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] coord_cst_weight 0.0
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] scale:fa_rep 1
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] repack
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] min 0.00001
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] accept_to_best
+protocols.relax.RelaxScriptManager: (0) [2026-12- 8 13:28:48:] endrepeat
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
+basic.io.database: (0) [2026-12- 8 13:28:48:] Database file opened: protocol_data/crick_parameters/alpha_helix.crick_params
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:48:] SCOREFUNCTION: ref2015
+basic.io.database: (0) [2026-12- 8 13:28:49:] Database file opened: scoring/score_functions/envsmooth/envdata.txt
+basic.io.database: (0) [2026-12- 8 13:28:49:] Database file opened: scoring/score_functions/carbon_hbond/ch_o_bond_potential.dat
+basic.io.database: (0) [2026-12- 8 13:28:49:] Database file opened: scoring/score_functions/custom_pair_distance/pos_charge_repulsion
+basic.io.database: (0) [2026-12- 8 13:28:49:] Database file opened: scoring/score_functions/custom_pair_distance/neg_charge_repulsion
+core.scoring.custom_pair_distance.FullatomCustomPairDistanceEnergy: (0) [2026-12- 8 13:28:49:] Added 8 AtomPairFuncList lists
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.motif: (0) [2026-12- 8 13:28:49:] init MotifHashManager
+core.scoring.motif: (0) [2026-12- 8 13:28:49:] preload_motif_data
+core.scoring.methods.NMerPSSMEnergy: (0) [2026-12- 8 13:28:49:] checking for NMerPSSMEnergy PSSM list
+core.scoring.methods.NMerPSSMEnergy: (0) [2026-12- 8 13:28:49:] checking for NMerPSSMEnergy PSSM list
+core.scoring.ScoringManager: (0) [2026-12- 8 13:28:49:] reading NMerSVM encoding matrix /usr/local/rosetta-2022.11/main/database/sequence/substitution_matrix/BLOSUM62.prob.rescale
+core.scoring.methods.NMerSVMEnergy: (0) [2026-12- 8 13:28:49:] checking for NMerSVMEnergy SVM list
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+basic.io.database: (0) [2026-12- 8 13:28:49:] Database file opened: protocol_data/denovo_design/preproline_normalized.gz
+protocols.denovo_design.PreProlineFilter: (0) [2026-12- 8 13:28:49:] X start: -180 delta: 11.25
+protocols.denovo_design.PreProlineFilter: (0) [2026-12- 8 13:28:49:] Y start: -180 delta: 11.25
+protocols.denovo_design.PreProlineFilter: (0) [2026-12- 8 13:28:49:] Spline for preproline residues has been trained from protocol_data/denovo_design/preproline_normalized.gz.
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+basic.io.database: (0) [2026-12- 8 13:28:49:] Database file opened: protocol_data/SDE/GUIP.matrix
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+protocols.simple_filters.RotamerBoltzmannWeight2: (0) [2026-12- 8 13:28:49:] Created new calculator id: RotamerBoltzmannWeight2_0
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] [ WARNING ] **************************************************************************
 *****************************************************
 ****************************************************
 talaris2013_cart may be a 'talaris' scorefunction, but ScoreFunctionFactory thinks the -restore_talaris_behavior flags weren't set.  Your scorefunction may be garbage!
 **************************************************************************
 *****************************************************
 ****************************************************
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:45:] SCOREFUNCTION: ref2015
-core.scoring.etable: (0) [2026-11-30 16:27:45:] Starting energy table calculation
-core.scoring.etable: (0) [2026-11-30 16:27:45:] smooth_etable: changing atr/rep split to bottom of energy well
-core.scoring.etable: (0) [2026-11-30 16:27:45:] smooth_etable: spline smoothing lj etables (maxdis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:45:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
-core.scoring.etable: (0) [2026-11-30 16:27:46:] Finished calculating energy tables.
-core.scoring.etable: (0) [2026-11-30 16:27:46:] Using alternate parameters: LK_DGFREE in MembEtable construction.
-core.scoring.etable: (0) [2026-11-30 16:27:46:] Using alternate parameters: MEMB_LK_DGFREE in MembEtable construction.
-core.scoring.etable: (0) [2026-11-30 16:27:46:] Using alternate parameters: LK_DGREFCE in MembEtable construction.
-core.scoring.etable: (0) [2026-11-30 16:27:46:] Using alternate parameters: MEMB_LK_DGREFCE in MembEtable construction.
-core.scoring.etable: (0) [2026-11-30 16:27:46:] Starting membrane specific energy table calculation
-basic.io.database: (0) [2026-11-30 16:27:46:] Database file opened: scoring/score_functions/MembranePotential/CEN10_Menv_smooth_log.txt
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-basic.io.database: (0) [2026-11-30 16:27:46:] Database file opened: sampling/branch_angle/branch_angle_1.txt
-basic.io.database: (0) [2026-11-30 16:27:46:] Database file opened: sampling/branch_angle/branch_angle_2.txt
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-basic.io.database: (0) [2026-11-30 16:27:46:] Database file opened: scoring/score_functions/P_AA_SS_cen6/P_AA_SS_cen6.txt
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] Using fullatom scorefunction from commandline:
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:49:] SCOREFUNCTION: ref2015
+core.scoring.etable: (0) [2026-12- 8 13:28:49:] Starting energy table calculation
+core.scoring.etable: (0) [2026-12- 8 13:28:49:] smooth_etable: changing atr/rep split to bottom of energy well
+core.scoring.etable: (0) [2026-12- 8 13:28:49:] smooth_etable: spline smoothing lj etables (maxdis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:49:] smooth_etable: spline smoothing solvation etables (max_dis = 6)
+core.scoring.etable: (0) [2026-12- 8 13:28:50:] Finished calculating energy tables.
+core.scoring.etable: (0) [2026-12- 8 13:28:50:] Using alternate parameters: LK_DGFREE in MembEtable construction.
+core.scoring.etable: (0) [2026-12- 8 13:28:50:] Using alternate parameters: MEMB_LK_DGFREE in MembEtable construction.
+core.scoring.etable: (0) [2026-12- 8 13:28:50:] Using alternate parameters: LK_DGREFCE in MembEtable construction.
+core.scoring.etable: (0) [2026-12- 8 13:28:50:] Using alternate parameters: MEMB_LK_DGREFCE in MembEtable construction.
+core.scoring.etable: (0) [2026-12- 8 13:28:50:] Starting membrane specific energy table calculation
+basic.io.database: (0) [2026-12- 8 13:28:50:] Database file opened: scoring/score_functions/MembranePotential/CEN10_Menv_smooth_log.txt
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+basic.io.database: (0) [2026-12- 8 13:28:50:] Database file opened: sampling/branch_angle/branch_angle_1.txt
+basic.io.database: (0) [2026-12- 8 13:28:50:] Database file opened: sampling/branch_angle/branch_angle_2.txt
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+basic.io.database: (0) [2026-12- 8 13:28:50:] Database file opened: scoring/score_functions/P_AA_SS_cen6/P_AA_SS_cen6.txt
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] Using fullatom scorefunction from commandline:
 ScoreFunction::show():
 weights: (fa_atr 1) (fa_rep 0.55) (fa_sol 1) (fa_intra_rep 0.005) (fa_intra_sol_xover4 1) (lk_ball_wtd 1) (fa_elec 1) (pro_close 1.25) (hbond_sr_bb 1) (hbond_lr_bb 1) (hbond_bb_sc 1) (hbond_sc 1) (dslf_fa13 1.25) (omega 0.4) (fa_dun 0.7) (p_aa_pp 0.6) (yhh_planarity 0.625) (ref 1) (rama_prepro 0.45)
 energy_method_options: EnergyMethodOptions::show: aa_composition_setup_files: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: mhc_epitope_setup_files: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: netcharge_setup_files: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: aspartimide_penalty_value: 25
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: etable_type: FA_STANDARD_DEFAULT
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: mhc_epitope_setup_files: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: netcharge_setup_files: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: aspartimide_penalty_value: 25
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: etable_type: FA_STANDARD_DEFAULT
 analytic_etable_evaluation: 1
 EnergyMethodOptions::show: method_weights: ref 1.32468 3.25479 -2.14574 -2.72453 1.21829 0.79816 -0.30065 2.30374 -0.71458 1.66147 1.65735 -1.34026 -1.64321 -1.45095 -0.09474 -0.28969 1.15175 2.64269 2.26099 0.58223
 EnergyMethodOptions::show: method_weights: free_res
 EnergyMethodOptions::show: unfolded_energies_type: UNFOLDED_SCORE12
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: split_unfolded_label_type: SPLIT_UNFOLDED_MM
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: split_unfolded_value_type: SPLIT_UNFOLDED_BOLTZ
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: atom_vdw_atom_type_set_name: centroid
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: covalent_labeling_input: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: covalent_labeling_fa_input: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: hrf_dynamics_input: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: depc_ms_input: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: exclude_protein_protein_fa_elec: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: exclude_RNA_RNA_fa_elec: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: exclude_RNA_protein_fa_elec: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: exclude_monomer_fa_elec: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_max_dis: 5.5
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_min_dis: 1.6
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_die: 10
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_no_dis_dep_die: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_sigmoidal_die: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_sigmoidal_D: 80
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_sigmoidal_D0: 6
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_sigmoidal_S: 0.4
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: smooth_fa_elec: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: grpelec_fade_type: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: grpelec_fade_param1: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: grpelec_fade_param2: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: grpelec_fade_hbond: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: grp_cpfxn: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: elec_group_file: /scoring/score_functions/elec_group_def.dat
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: grpelec_context_dependent: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: use_polarization: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: use_gen_kirkwood: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: protein_dielectric: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: water_dielectric: 78.3
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: exclude_DNA_DNA: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: exclude_intra_res_protein: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: count_pair_hybrid: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: count_pair_full: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: put_intra_into_total: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: geom_sol_interres_path_distance_cutoff: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: geom_sol_intrares_path_distance_cutoff: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: eval_intrares_elec_ST_only: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: envsmooth_zero_negatives: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: cst_max_seq_sep: 18446744073709551615
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: pb_bound_tag: bound
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: pb_unbound_tag: unbound
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: arg_cation_pi_his_can_be_pi: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: ordered_wat_penalty: 1.221
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: ordered_pt_wat_penalty: 2.709
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_ref_seq_length_: 9
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_term_length_: 3
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_pssm_feat_: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_scorecut_defined_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_scorecut_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_avg_rank_as_energy_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_aa_matrix_defined_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_aa_matrix_: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_list_defined_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_list_: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_defined_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_rank_list_defined_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_rank_list_: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_rank_defined_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: nmer_svm_rank_: 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: voids_penalty_energy_containing_cones_cutoff_:6
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: voids_penalty_energy_cone_distance_cutoff_: 8
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: voids_penalty_energy_cone_dotproduct_cutoff_: 0.1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: voids_penalty_energy_voxel_grid_padding_: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: voids_penalty_energy_voxel_size_: 0.5
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: voids_penalty_energy_disabled_except_during_packing_: TRUE
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: hbnet_bonus_ramping_function_: "quadratic"
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: hbnet_max_network_size_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_hbond_energy_threshold_: -0.25
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_burial_atomic_depth_: 4.5
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_burial_probe_radius_: 2.3
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_burial_resolution_: 0.5
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_oversat_penalty_: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_assume_const_backbone_:1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_natural_corrections1_:0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_hbond_bonus_cross_chain_:0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_hbond_bonus_ser_to_helix_bb_:0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_lys_ok_with_1_:0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: target_clash_pdb_:
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: dump_trajectory_prefix_: traj
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: dump_trajectory_gz_: FALSE
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: dump_trajectory_stride_: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: bond_angle_central_atoms_to_score:
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] EnergyMethodOptions::show: bond_angle_residue_type_param_set: none
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: hb_max_energy: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: exclude_DNA_DNA: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: exclude_intra_res_protein_: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: exclude_intra_res_RNA_: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: put_intra_into_total_: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: exclude_self_hbonds: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: use_hb_env_dep: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: use_hb_env_dep_DNA: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: smooth_hb_env_dep: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: bb_donor_acceptor_check: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: decompose_bb_hb_into_pair_energies: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: params_database_tag_: ref2015_params
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: use_sp2_chi_penalty_: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: sp2_BAH180_rise_: 0.75
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: sp2_outer_width_: 0.357
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: measure_sp3acc_BAH_from_hvy_: true
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: fade_energy_: 1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: exclude_ether_oxygens_: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: Mbhbond: false 
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HbondOptions::show: mphbond: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: hbond_energy_shift: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] HBondOptions::show: water_hybrid_sf: false
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] RNA_EnergyMethodOptions::show: syn_G_potential_bonus: 0
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] RNA_EnergyMethodOptions::show: torsion_potential: ps_04282011
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] RNA_EnergyMethodOptions::show: suiteness_bonus: Richardson
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] RNA_EnergyMethodOptions::show: rna_base_pair_xy_filename: scoring/rna/rna_base_pair_xy.dat
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] FreeDOF_Options::show: free_suite_bonus: -1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] FreeDOF_Options::show: free_2HOprime_bonus: -0.5
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] FreeDOF_Options::show: free_sugar_bonus: -1
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] FreeDOF_Options::show: pack_phosphate_penalty: 0.25
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] FreeDOF_Options::show: free_side_chain_bonus: -0.5
-protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-11-30 16:27:46:] 
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:46:] SCOREFUNCTION: ref2015
-protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-11-30 16:27:46:] ...done
-protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-11-30 16:27:46:] Initializing schema validator...
-protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-11-30 16:27:52:] ...done
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:52:] ...done
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:52:] Parsed script:
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: split_unfolded_label_type: SPLIT_UNFOLDED_MM
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: split_unfolded_value_type: SPLIT_UNFOLDED_BOLTZ
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: atom_vdw_atom_type_set_name: centroid
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: covalent_labeling_input: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: covalent_labeling_fa_input: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: hrf_dynamics_input: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: depc_ms_input: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: exclude_protein_protein_fa_elec: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: exclude_RNA_RNA_fa_elec: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: exclude_RNA_protein_fa_elec: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: exclude_monomer_fa_elec: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_max_dis: 5.5
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_min_dis: 1.6
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_die: 10
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_no_dis_dep_die: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_sigmoidal_die: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_sigmoidal_D: 80
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_sigmoidal_D0: 6
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_sigmoidal_S: 0.4
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: smooth_fa_elec: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: grpelec_fade_type: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: grpelec_fade_param1: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: grpelec_fade_param2: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: grpelec_fade_hbond: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: grp_cpfxn: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: elec_group_file: /scoring/score_functions/elec_group_def.dat
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: grpelec_context_dependent: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: use_polarization: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: use_gen_kirkwood: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: protein_dielectric: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: water_dielectric: 78.3
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: exclude_DNA_DNA: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: exclude_intra_res_protein: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: count_pair_hybrid: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: count_pair_full: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: put_intra_into_total: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: geom_sol_interres_path_distance_cutoff: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: geom_sol_intrares_path_distance_cutoff: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: eval_intrares_elec_ST_only: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: envsmooth_zero_negatives: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: cst_max_seq_sep: 18446744073709551615
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: pb_bound_tag: bound
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: pb_unbound_tag: unbound
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: arg_cation_pi_his_can_be_pi: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: ordered_wat_penalty: 1.221
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: ordered_pt_wat_penalty: 2.709
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_ref_seq_length_: 9
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_term_length_: 3
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_pssm_feat_: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_scorecut_defined_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_scorecut_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_avg_rank_as_energy_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_aa_matrix_defined_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_aa_matrix_: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_list_defined_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_list_: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_defined_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_rank_list_defined_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_rank_list_: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_rank_defined_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: nmer_svm_rank_: 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: voids_penalty_energy_containing_cones_cutoff_:6
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: voids_penalty_energy_cone_distance_cutoff_: 8
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: voids_penalty_energy_cone_dotproduct_cutoff_: 0.1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: voids_penalty_energy_voxel_grid_padding_: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: voids_penalty_energy_voxel_size_: 0.5
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: voids_penalty_energy_disabled_except_during_packing_: TRUE
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: hbnet_bonus_ramping_function_: "quadratic"
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: hbnet_max_network_size_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_hbond_energy_threshold_: -0.25
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_burial_atomic_depth_: 4.5
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_burial_probe_radius_: 2.3
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_burial_resolution_: 0.5
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_oversat_penalty_: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_assume_const_backbone_:1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_natural_corrections1_:0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_hbond_bonus_cross_chain_:0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_hbond_bonus_ser_to_helix_bb_:0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: approximate_buried_unsat_penalty_lys_ok_with_1_:0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: target_clash_pdb_:
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: dump_trajectory_prefix_: traj
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: dump_trajectory_gz_: FALSE
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: dump_trajectory_stride_: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: bond_angle_central_atoms_to_score:
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] EnergyMethodOptions::show: bond_angle_residue_type_param_set: none
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: hb_max_energy: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: exclude_DNA_DNA: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: exclude_intra_res_protein_: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: exclude_intra_res_RNA_: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: put_intra_into_total_: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: exclude_self_hbonds: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: use_hb_env_dep: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: use_hb_env_dep_DNA: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: smooth_hb_env_dep: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: bb_donor_acceptor_check: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: decompose_bb_hb_into_pair_energies: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: params_database_tag_: ref2015_params
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: use_sp2_chi_penalty_: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: sp2_BAH180_rise_: 0.75
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: sp2_outer_width_: 0.357
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: measure_sp3acc_BAH_from_hvy_: true
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: fade_energy_: 1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: exclude_ether_oxygens_: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: Mbhbond: false 
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HbondOptions::show: mphbond: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: hbond_energy_shift: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] HBondOptions::show: water_hybrid_sf: false
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] RNA_EnergyMethodOptions::show: syn_G_potential_bonus: 0
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] RNA_EnergyMethodOptions::show: torsion_potential: ps_04282011
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] RNA_EnergyMethodOptions::show: suiteness_bonus: Richardson
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] RNA_EnergyMethodOptions::show: rna_base_pair_xy_filename: scoring/rna/rna_base_pair_xy.dat
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] FreeDOF_Options::show: free_suite_bonus: -1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] FreeDOF_Options::show: free_2HOprime_bonus: -0.5
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] FreeDOF_Options::show: free_sugar_bonus: -1
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] FreeDOF_Options::show: pack_phosphate_penalty: 0.25
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] FreeDOF_Options::show: free_side_chain_bonus: -0.5
+protocols.chemically_conjugated_docking.UBQ_GTPaseMover: (0) [2026-12- 8 13:28:50:] 
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:50:] SCOREFUNCTION: ref2015
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-12- 8 13:28:50:] ...done
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-12- 8 13:28:50:] Initializing schema validator...
+protocols.rosetta_scripts.RosettaScriptsSchemaValidator: (0) [2026-12- 8 13:28:53:] ...done
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:53:] ...done
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:53:] Parsed script:
 <ROSETTASCRIPTS>
 	<SCOREFXNS>
 		<ScoreFunction name="fullatom" symmetric="0" weights="ref2015_cart"/>
@@ -419,171 +419,171 @@ protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:52:] Parse
 	</PROTOCOLS>
 	<OUTPUT scorefxn="fullatom"/>
 </ROSETTASCRIPTS>
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:52:] SCOREFUNCTION: ref2015
-protocols.jd2.parser.ScoreFunctionLoader: (0) [2026-11-30 16:27:52:] defined score function "fullatom" with weights "ref2015_cart"
-protocols.jd2.parser.ScoreFunctionLoader: (0) [2026-11-30 16:27:52:] Scorefunction tag contains 'symmetric' option. This is no longer needed.
-core.scoring.ScoreFunctionFactory: (0) [2026-11-30 16:27:52:] SCOREFUNCTION: ref2015
-protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-11-30 16:27:52:] Defined mover named "fastrelax" of type FastRelax
-protocols.rosetta_scripts.ParsedProtocol: (0) [2026-11-30 16:27:52:] ParsedProtocol mover with the following settings
-protocols.rosetta_scripts.ParsedProtocol: (0) [2026-11-30 16:27:52:] Added mover "fastrelax"
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:52:] PDBJobInputter::pose_from_job
-protocols.jd2.PDBJobInputter: (0) [2026-11-30 16:27:52:] filling pose from saved copy /data/user/emmaqingjie/repos/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb
-protocols.rosetta_scripts.ParsedProtocol: (0) [2026-11-30 16:27:52:] =======================BEGIN MOVER FastRelax - fastrelax=======================
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Creating new peptide-bonded energy container (69)
-basic.io.database: (0) [2026-11-30 16:27:52:] Database file opened: scoring/score_functions/elec_cp_reps.dat
-core.scoring.elec.util: (0) [2026-11-30 16:27:52:] Read 40 countpair representative atoms
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined angle PRO: CD,NV,CAV to DB with theta0 = 1.99196 , Ktheta = 80
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined angle PRO: CD,NV,1H to DB with theta0 = 1.91114 , Ktheta = 80
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined angle PRO: CD,NV,2H to DB with theta0 = 1.91114 , Ktheta = 80
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined angle PRO: CAV,NV,1H to DB with theta0 = 1.86886 , Ktheta = 80
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined angle PRO: CAV,NV,2H to DB with theta0 = 1.86886 , Ktheta = 80
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined angle PRO: 1H,NV,2H to DB with theta0 = 1.91013 , Ktheta = 80
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined length PRO: NV,CAV, to DB with d0 = 1.38302 , Kd = 300
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined length PRO: NV,1H, to DB with d0 = 1 , Kd = 300
-core.energy_methods.CartesianBondedEnergy: (0) [2026-11-30 16:27:52:] Adding undefined length PRO: NV,2H, to DB with d0 = 1 , Kd = 300
-protocols.relax.FastRelax: (0) [2026-11-30 16:27:52:] CMD: repeat  21.2155  0  0  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:27:52:] CMD: coord_cst_weight  21.2155  0  0  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:27:52:] CMD: scale:fa_rep  -1.54108  0  0  0.022
-core.pack.task: (0) [2026-11-30 16:27:52:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:27:52:] built 1278 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:27:52:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:27:53:] CMD: repack  -115.975  0  0  0.022
-protocols.relax.FastRelax: (0) [2026-11-30 16:27:53:] CMD: scale:fa_rep  -114.492  0  0  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:26:] CMD: min  -273.262  1.11024  1.11024  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:26:] CMD: coord_cst_weight  -273.262  1.11024  1.11024  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:26:] CMD: scale:fa_rep  -163.093  1.11024  1.11024  0.14575
-core.pack.task: (0) [2026-11-30 16:28:26:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:28:26:] built 1167 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:28:26:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:27:] CMD: repack  -167.334  1.11024  1.11024  0.14575
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:27:] CMD: scale:fa_rep  -160.283  1.11024  1.11024  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:56:] CMD: min  -232.329  0.902995  0.902995  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:56:] CMD: coord_cst_weight  -232.329  0.902995  0.902995  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:56:] CMD: scale:fa_rep  -205.159  0.902995  0.902995  0.30745
-core.pack.task: (0) [2026-11-30 16:28:56:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:28:56:] built 1132 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:28:56:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:56:] CMD: repack  -205.195  0.902995  0.902995  0.30745
-protocols.relax.FastRelax: (0) [2026-11-30 16:28:56:] CMD: scale:fa_rep  -203.055  0.902995  0.902995  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:29: 6:] CMD: min  -211.678  0.832552  0.832552  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:29: 6:] CMD: coord_cst_weight  -211.678  0.832552  0.832552  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:29: 6:] CMD: scale:fa_rep  -189.543  0.832552  0.832552  0.55
-core.pack.task: (0) [2026-11-30 16:29: 6:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:29: 6:] built 1129 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:29: 6:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:29: 7:] CMD: repack  -189.554  0.832552  0.832552  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:19:] CMD: min  -194.265  0.792892  0.792892  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:19:] MRP: 0  -194.265  -194.265  0.792892  0.792892  
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:19:] CMD: accept_to_best  -194.265  0.792892  0.792892  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:19:] CMD: endrepeat  -194.265  0.792892  0.792892  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:19:] CMD: coord_cst_weight  -194.265  0.792892  0.792892  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:19:] CMD: scale:fa_rep  -227.292  0.792892  0.792892  0.022
-core.pack.task: (0) [2026-11-30 16:29:19:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:29:19:] built 1234 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:29:19:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:20:] CMD: repack  -232.684  0.792892  0.792892  0.022
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:20:] CMD: scale:fa_rep  -231.511  0.792892  0.792892  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:39:] CMD: min  -278.308  1.08784  1.08784  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:39:] CMD: coord_cst_weight  -278.308  1.08784  1.08784  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:39:] CMD: scale:fa_rep  -172.578  1.08784  1.08784  0.14575
-core.pack.task: (0) [2026-11-30 16:29:39:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:29:39:] built 1140 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:29:39:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:40:] CMD: repack  -174.737  1.08784  1.08784  0.14575
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:40:] CMD: scale:fa_rep  -167.766  1.08784  1.08784  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:51:] CMD: min  -234.776  0.899978  0.899978  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:51:] CMD: coord_cst_weight  -234.776  0.899978  0.899978  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:51:] CMD: scale:fa_rep  -207.506  0.899978  0.899978  0.30745
-core.pack.task: (0) [2026-11-30 16:29:51:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:29:51:] built 1129 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:29:51:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:52:] CMD: repack  -207.864  0.899978  0.899978  0.30745
-protocols.relax.FastRelax: (0) [2026-11-30 16:29:52:] CMD: scale:fa_rep  -205.712  0.899978  0.899978  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:30: 2:] CMD: min  -215.981  0.83651  0.83651  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:30: 2:] CMD: coord_cst_weight  -215.981  0.83651  0.83651  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:30: 2:] CMD: scale:fa_rep  -193.846  0.83651  0.83651  0.55
-core.pack.task: (0) [2026-11-30 16:30: 2:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:30: 2:] built 1132 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:30: 2:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:30: 3:] CMD: repack  -193.846  0.83651  0.83651  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:12:] CMD: min  -198.634  0.795129  0.795129  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:12:] MRP: 1  -198.634  -198.634  0.795129  0.795129  
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:12:] CMD: accept_to_best  -198.634  0.795129  0.795129  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:12:] CMD: endrepeat  -198.634  0.795129  0.795129  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:12:] CMD: coord_cst_weight  -198.634  0.795129  0.795129  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:12:] CMD: scale:fa_rep  -231.684  0.795129  0.795129  0.022
-core.pack.task: (0) [2026-11-30 16:30:12:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:30:12:] built 1238 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:30:12:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:13:] CMD: repack  -236.301  0.795129  0.795129  0.022
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:13:] CMD: scale:fa_rep  -235.341  0.795129  0.795129  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:32:] CMD: min  -280.16  1.08935  1.08935  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:32:] CMD: coord_cst_weight  -280.16  1.08935  1.08935  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:32:] CMD: scale:fa_rep  -174.026  1.08935  1.08935  0.14575
-core.pack.task: (0) [2026-11-30 16:30:32:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:30:32:] built 1142 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:30:32:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:33:] CMD: repack  -176.175  1.08935  1.08935  0.14575
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:33:] CMD: scale:fa_rep  -169.164  1.08935  1.08935  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:48:] CMD: min  -236.894  0.892755  0.892755  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:48:] CMD: coord_cst_weight  -236.894  0.892755  0.892755  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:48:] CMD: scale:fa_rep  -209.983  0.892755  0.892755  0.30745
-core.pack.task: (0) [2026-11-30 16:30:48:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:30:49:] built 1134 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:30:49:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:49:] CMD: repack  -209.983  0.892755  0.892755  0.30745
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:49:] CMD: scale:fa_rep  -207.861  0.892755  0.892755  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:59:] CMD: min  -216.33  0.830973  0.830973  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:59:] CMD: coord_cst_weight  -216.33  0.830973  0.830973  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:30:59:] CMD: scale:fa_rep  -194.257  0.830973  0.830973  0.55
-core.pack.task: (0) [2026-11-30 16:30:59:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:30:59:] built 1135 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:30:59:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 0:] CMD: repack  -194.257  0.830973  0.830973  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 8:] CMD: min  -198.901  0.801818  0.801818  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 8:] MRP: 2  -198.901  -198.901  0.801818  0.801818  
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 8:] CMD: accept_to_best  -198.901  0.801818  0.801818  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 8:] CMD: endrepeat  -198.901  0.801818  0.801818  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 8:] CMD: coord_cst_weight  -198.901  0.801818  0.801818  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 8:] CMD: scale:fa_rep  -232.162  0.801818  0.801818  0.022
-core.pack.task: (0) [2026-11-30 16:31: 8:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:31: 8:] built 1240 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:31: 8:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 9:] CMD: repack  -236.538  0.801818  0.801818  0.022
-protocols.relax.FastRelax: (0) [2026-11-30 16:31: 9:] CMD: scale:fa_rep  -235.57  0.801818  0.801818  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:26:] CMD: min  -280.185  1.09546  1.09546  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:26:] CMD: coord_cst_weight  -280.185  1.09546  1.09546  0.02805
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:26:] CMD: scale:fa_rep  -173.802  1.09546  1.09546  0.14575
-core.pack.task: (0) [2026-11-30 16:31:26:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:31:26:] built 1143 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:31:26:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:27:] CMD: repack  -175.986  1.09546  1.09546  0.14575
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:27:] CMD: scale:fa_rep  -168.96  1.09546  1.09546  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:42:] CMD: min  -236.914  0.898548  0.898548  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:42:] CMD: coord_cst_weight  -236.914  0.898548  0.898548  0.154
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:42:] CMD: scale:fa_rep  -209.987  0.898548  0.898548  0.30745
-core.pack.task: (0) [2026-11-30 16:31:42:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:31:42:] built 1135 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:31:42:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:43:] CMD: repack  -209.987  0.898548  0.898548  0.30745
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:43:] CMD: scale:fa_rep  -207.864  0.898548  0.898548  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:53:] CMD: min  -216.331  0.838347  0.838347  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:53:] CMD: coord_cst_weight  -216.331  0.838347  0.838347  0.31955
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:53:] CMD: scale:fa_rep  -194.25  0.838347  0.838347  0.55
-core.pack.task: (0) [2026-11-30 16:31:53:] Packer task: initialize from command line() 
-core.pack.pack_rotamers: (0) [2026-11-30 16:31:53:] built 1134 rotamers at 69 positions.
-core.pack.interaction_graph.interaction_graph_factory: (0) [2026-11-30 16:31:53:] Instantiating DensePDInteractionGraph
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:54:] CMD: repack  -194.25  0.838347  0.838347  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:59:] CMD: min  -198.855  0.810938  0.810938  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:59:] MRP: 3  -198.855  -198.901  0.801818  0.801818  
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:59:] CMD: accept_to_best  -198.855  0.810938  0.810938  0.55
-protocols.relax.FastRelax: (0) [2026-11-30 16:31:59:] CMD: endrepeat  -198.855  0.810938  0.810938  0.55
-protocols::checkpoint: (0) [2026-11-30 16:31:59:] Deleting checkpoints of FastRelax
-protocols.rosetta_scripts.ParsedProtocol: (0) [2026-11-30 16:31:59:] setting status to success
-protocols.jd2.JobDistributor: (0) [2026-11-30 16:31:59:] relax_O43186_36-104_0001 reported success in 263 seconds
-protocols.jd2.JobDistributor: (0) [2026-11-30 16:31:59:] no more batches to process... 
-protocols.jd2.JobDistributor: (0) [2026-11-30 16:31:59:] 1 jobs considered, 1 jobs attempted in 263 seconds
-basic.citation_manager.CitationManager: (0) [2026-11-30 16:31:59:] 
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:53:] SCOREFUNCTION: ref2015
+protocols.jd2.parser.ScoreFunctionLoader: (0) [2026-12- 8 13:28:53:] defined score function "fullatom" with weights "ref2015_cart"
+protocols.jd2.parser.ScoreFunctionLoader: (0) [2026-12- 8 13:28:53:] Scorefunction tag contains 'symmetric' option. This is no longer needed.
+core.scoring.ScoreFunctionFactory: (0) [2026-12- 8 13:28:53:] SCOREFUNCTION: ref2015
+protocols.rosetta_scripts.RosettaScriptsParser: (0) [2026-12- 8 13:28:53:] Defined mover named "fastrelax" of type FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) [2026-12- 8 13:28:53:] ParsedProtocol mover with the following settings
+protocols.rosetta_scripts.ParsedProtocol: (0) [2026-12- 8 13:28:53:] Added mover "fastrelax"
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:53:] PDBJobInputter::pose_from_job
+protocols.jd2.PDBJobInputter: (0) [2026-12- 8 13:28:53:] filling pose from saved copy /data/user/elenikia/MAVISp_auto_enst_id/MAVISp_automatization/example/standard/rosetta_data/tf/CRX/free/AFDB_36-104/v3_model/ref2015_cartesian2020/O43186_36-104.pdb
+protocols.rosetta_scripts.ParsedProtocol: (0) [2026-12- 8 13:28:53:] =======================BEGIN MOVER FastRelax - fastrelax=======================
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Creating new peptide-bonded energy container (69)
+basic.io.database: (0) [2026-12- 8 13:28:53:] Database file opened: scoring/score_functions/elec_cp_reps.dat
+core.scoring.elec.util: (0) [2026-12- 8 13:28:53:] Read 40 countpair representative atoms
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined angle PRO: CD,NV,CAV to DB with theta0 = 1.99196 , Ktheta = 80
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined angle PRO: CD,NV,1H to DB with theta0 = 1.91114 , Ktheta = 80
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined angle PRO: CD,NV,2H to DB with theta0 = 1.91114 , Ktheta = 80
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined angle PRO: CAV,NV,1H to DB with theta0 = 1.86886 , Ktheta = 80
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined angle PRO: CAV,NV,2H to DB with theta0 = 1.86886 , Ktheta = 80
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined angle PRO: 1H,NV,2H to DB with theta0 = 1.91013 , Ktheta = 80
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined length PRO: NV,CAV, to DB with d0 = 1.38302 , Kd = 300
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined length PRO: NV,1H, to DB with d0 = 1 , Kd = 300
+core.energy_methods.CartesianBondedEnergy: (0) [2026-12- 8 13:28:53:] Adding undefined length PRO: NV,2H, to DB with d0 = 1 , Kd = 300
+protocols.relax.FastRelax: (0) [2026-12- 8 13:28:53:] CMD: repeat  21.2155  0  0  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:28:53:] CMD: coord_cst_weight  21.2155  0  0  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:28:53:] CMD: scale:fa_rep  -1.54108  0  0  0.022
+core.pack.task: (0) [2026-12- 8 13:28:53:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:28:53:] built 1278 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:28:53:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:28:54:] CMD: repack  -115.804  0  0  0.022
+protocols.relax.FastRelax: (0) [2026-12- 8 13:28:54:] CMD: scale:fa_rep  -114.326  0  0  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:17:] CMD: min  -271.256  1.15755  1.15755  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:17:] CMD: coord_cst_weight  -271.256  1.15755  1.15755  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:17:] CMD: scale:fa_rep  -157.05  1.15755  1.15755  0.14575
+core.pack.task: (0) [2026-12- 8 13:29:17:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:29:17:] built 1152 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:29:17:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:18:] CMD: repack  -161.328  1.15755  1.15755  0.14575
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:18:] CMD: scale:fa_rep  -153.938  1.15755  1.15755  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:35:] CMD: min  -231.661  0.956007  0.956007  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:35:] CMD: coord_cst_weight  -231.661  0.956007  0.956007  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:35:] CMD: scale:fa_rep  -203.271  0.956007  0.956007  0.30745
+core.pack.task: (0) [2026-12- 8 13:29:35:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:29:35:] built 1166 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:29:35:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:36:] CMD: repack  -203.214  0.956007  0.956007  0.30745
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:36:] CMD: scale:fa_rep  -200.972  0.956007  0.956007  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:46:] CMD: min  -211.167  0.87101  0.87101  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:46:] CMD: coord_cst_weight  -211.167  0.87101  0.87101  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:46:] CMD: scale:fa_rep  -187.96  0.87101  0.87101  0.55
+core.pack.task: (0) [2026-12- 8 13:29:46:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:29:46:] built 1157 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:29:46:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:47:] CMD: repack  -187.96  0.87101  0.87101  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:52:] CMD: min  -192.55  0.835034  0.835034  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:52:] MRP: 0  -192.55  -192.55  0.835034  0.835034  
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:52:] CMD: accept_to_best  -192.55  0.835034  0.835034  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:52:] CMD: endrepeat  -192.55  0.835034  0.835034  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:52:] CMD: coord_cst_weight  -192.55  0.835034  0.835034  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:52:] CMD: scale:fa_rep  -227.751  0.835034  0.835034  0.022
+core.pack.task: (0) [2026-12- 8 13:29:52:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:29:53:] built 1250 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:29:53:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:53:] CMD: repack  -233.551  0.835034  0.835034  0.022
+protocols.relax.FastRelax: (0) [2026-12- 8 13:29:53:] CMD: scale:fa_rep  -232.537  0.835034  0.835034  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30: 8:] CMD: min  -281.038  1.18332  1.18332  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30: 8:] CMD: coord_cst_weight  -281.038  1.18332  1.18332  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30: 8:] CMD: scale:fa_rep  -168.305  1.18332  1.18332  0.14575
+core.pack.task: (0) [2026-12- 8 13:30: 8:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:30: 8:] built 1156 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:30: 8:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30: 9:] CMD: repack  -171.364  1.18332  1.18332  0.14575
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30: 9:] CMD: scale:fa_rep  -164.116  1.18332  1.18332  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:19:] CMD: min  -235.41  0.967712  0.967712  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:19:] CMD: coord_cst_weight  -235.41  0.967712  0.967712  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:19:] CMD: scale:fa_rep  -207.212  0.967712  0.967712  0.30745
+core.pack.task: (0) [2026-12- 8 13:30:19:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:30:19:] built 1157 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:30:19:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:20:] CMD: repack  -207.212  0.967712  0.967712  0.30745
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:20:] CMD: scale:fa_rep  -204.989  0.967712  0.967712  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:27:] CMD: min  -213.853  0.884496  0.884496  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:27:] CMD: coord_cst_weight  -213.853  0.884496  0.884496  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:27:] CMD: scale:fa_rep  -190.679  0.884496  0.884496  0.55
+core.pack.task: (0) [2026-12- 8 13:30:27:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:30:27:] built 1144 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:30:27:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:28:] CMD: repack  -190.679  0.884496  0.884496  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: min  -195.316  0.842668  0.842668  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] MRP: 1  -195.316  -195.316  0.842668  0.842668  
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: accept_to_best  -195.316  0.842668  0.842668  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: endrepeat  -195.316  0.842668  0.842668  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: coord_cst_weight  -195.316  0.842668  0.842668  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: scale:fa_rep  -230.53  0.842668  0.842668  0.022
+core.pack.task: (0) [2026-12- 8 13:30:34:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:30:34:] built 1246 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:30:34:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: repack  -235.676  0.842668  0.842668  0.022
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:34:] CMD: scale:fa_rep  -234.639  0.842668  0.842668  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:47:] CMD: min  -282.727  1.17579  1.17579  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:47:] CMD: coord_cst_weight  -282.727  1.17579  1.17579  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:47:] CMD: scale:fa_rep  -170.639  1.17579  1.17579  0.14575
+core.pack.task: (0) [2026-12- 8 13:30:47:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:30:47:] built 1144 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:30:47:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:48:] CMD: repack  -173.209  1.17579  1.17579  0.14575
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:48:] CMD: scale:fa_rep  -165.782  1.17579  1.17579  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:58:] CMD: min  -236.923  0.946208  0.946208  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:58:] CMD: coord_cst_weight  -236.923  0.946208  0.946208  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:58:] CMD: scale:fa_rep  -208.254  0.946208  0.946208  0.30745
+core.pack.task: (0) [2026-12- 8 13:30:58:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:30:58:] built 1164 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:30:58:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:59:] CMD: repack  -208.254  0.946208  0.946208  0.30745
+protocols.relax.FastRelax: (0) [2026-12- 8 13:30:59:] CMD: scale:fa_rep  -205.993  0.946208  0.946208  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31: 6:] CMD: min  -214.891  0.862241  0.862241  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31: 6:] CMD: coord_cst_weight  -214.891  0.862241  0.862241  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31: 6:] CMD: scale:fa_rep  -191.509  0.862241  0.862241  0.55
+core.pack.task: (0) [2026-12- 8 13:31: 6:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:31: 7:] built 1154 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:31: 7:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31: 7:] CMD: repack  -191.509  0.862241  0.862241  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:13:] CMD: min  -196.187  0.826911  0.826911  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:13:] MRP: 2  -196.187  -196.187  0.826911  0.826911  
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:13:] CMD: accept_to_best  -196.187  0.826911  0.826911  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:13:] CMD: endrepeat  -196.187  0.826911  0.826911  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:13:] CMD: coord_cst_weight  -196.187  0.826911  0.826911  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:13:] CMD: scale:fa_rep  -231.679  0.826911  0.826911  0.022
+core.pack.task: (0) [2026-12- 8 13:31:13:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:31:13:] built 1255 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:31:13:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:14:] CMD: repack  -236.02  0.826911  0.826911  0.022
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:14:] CMD: scale:fa_rep  -235.272  0.826911  0.826911  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:27:] CMD: min  -282.695  1.16902  1.16902  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:27:] CMD: coord_cst_weight  -282.695  1.16902  1.16902  0.02805
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:27:] CMD: scale:fa_rep  -169.909  1.16902  1.16902  0.14575
+core.pack.task: (0) [2026-12- 8 13:31:27:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:31:27:] built 1152 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:31:27:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:28:] CMD: repack  -172.962  1.16902  1.16902  0.14575
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:28:] CMD: scale:fa_rep  -165.683  1.16902  1.16902  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:37:] CMD: min  -235.489  0.954451  0.954451  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:37:] CMD: coord_cst_weight  -235.489  0.954451  0.954451  0.154
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:37:] CMD: scale:fa_rep  -207.24  0.954451  0.954451  0.30745
+core.pack.task: (0) [2026-12- 8 13:31:37:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:31:37:] built 1155 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:31:37:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:38:] CMD: repack  -207.24  0.954451  0.954451  0.30745
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:38:] CMD: scale:fa_rep  -205.013  0.954451  0.954451  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:45:] CMD: min  -213.906  0.874426  0.874426  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:45:] CMD: coord_cst_weight  -213.906  0.874426  0.874426  0.31955
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:45:] CMD: scale:fa_rep  -190.675  0.874426  0.874426  0.55
+core.pack.task: (0) [2026-12- 8 13:31:45:] Packer task: initialize from command line() 
+core.pack.pack_rotamers: (0) [2026-12- 8 13:31:45:] built 1145 rotamers at 69 positions.
+core.pack.interaction_graph.interaction_graph_factory: (0) [2026-12- 8 13:31:45:] Instantiating DensePDInteractionGraph
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:45:] CMD: repack  -190.675  0.874426  0.874426  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:51:] CMD: min  -195.397  0.837708  0.837708  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:51:] MRP: 3  -195.397  -196.187  0.826911  0.826911  
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:51:] CMD: accept_to_best  -195.397  0.837708  0.837708  0.55
+protocols.relax.FastRelax: (0) [2026-12- 8 13:31:51:] CMD: endrepeat  -195.397  0.837708  0.837708  0.55
+protocols::checkpoint: (0) [2026-12- 8 13:31:51:] Deleting checkpoints of FastRelax
+protocols.rosetta_scripts.ParsedProtocol: (0) [2026-12- 8 13:31:51:] setting status to success
+protocols.jd2.JobDistributor: (0) [2026-12- 8 13:31:51:] relax_O43186_36-104_0001 reported success in 189 seconds
+protocols.jd2.JobDistributor: (0) [2026-12- 8 13:31:51:] no more batches to process... 
+protocols.jd2.JobDistributor: (0) [2026-12- 8 13:31:51:] 1 jobs considered, 1 jobs attempted in 189 seconds
+basic.citation_manager.CitationManager: (0) [2026-12- 8 13:31:51:] 
 The following Rosetta modules were used during this run of Rosetta, and should be cited:
 
 rosetta_scripts Application's citation(s):

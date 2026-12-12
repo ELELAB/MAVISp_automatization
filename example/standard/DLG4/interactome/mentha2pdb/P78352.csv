@@ -1,0 +1,103 @@
+target uniprot id,target uniprot gene,interactor uniprot id,interactor uniprot gene,mentha score,PDB id,fusion,target chain id,target starting residue,target ending residue,interactor chain id,interactor starting residue,interactor ending residue,other interactors,method,resolution,dna chains,num ligands,PMID,pDockQ HuMap,pDockQ HuRI
+P78352,DLG4,P22459,KCNA4,0.993,na,na,na,na,na,na,na,na,na,na,na,na,na,11937501 11723117 8938729 12435606 9581762 7477295 8601796 11744724 11997254 ,na,na
+P78352,DLG4,O14490,DLGAP1,0.977,na,na,na,na,na,na,na,na,na,na,na,na,na,9024696 11060025 9286858 22117215 10844022 10527873 9115257 ,na,na
+P78352,DLG4,Q13224,GRIN2B,0.971,na,na,na,na,na,na,na,na,na,na,na,na,na,12738960 11937501 11723117 9278515 9581762 8601796 7569905 11997254 ,na,na
+P78352,DLG4,Q12879,GRIN2A,0.958,na,na,na,na,na,na,na,na,na,na,na,na,na,11937501 9278515 12419528 9286858 8601796 10648730 ,na,na
+P78352,DLG4,Q15303,ERBB4,0.945,na,na,na,na,na,na,na,na,na,na,na,na,na,10725395 10839362 16767099 17018285 ,na,na
+P78352,DLG4,Q13002,GRIK2,0.837,na,na,na,na,na,na,na,na,na,na,na,na,na,12597860 11279111 9808460 11744724 ,na,na
+P78352,DLG4,P29475,NOS1,0.765,na,na,na,na,na,na,na,na,na,na,na,na,na,9459447 8625413 ,na,na
+P78352,DLG4,P22460,KCNA5,0.765,na,na,na,na,na,na,na,na,na,na,na,na,na,12860415 12435606 16466689 ,na,na
+P78352,DLG4,Q96A65,EXOC4,0.702,na,na,na,na,na,na,na,na,na,na,na,na,na,12738960 12675619 ,na,na
+P78352,DLG4,Q00987,MDM2,0.702,na,na,na,na,na,na,na,na,na,na,na,na,na,23260144 ,na,na
+P78352,DLG4,P08588,ADRB1,0.702,na,na,na,na,na,na,na,na,na,na,na,na,na,10995758 11526121 ,na,na
+P78352,DLG4,Q9P021,CRIPT,0.692,na,na,na,na,na,na,na,na,na,na,na,na,na,9581762 11937501 ,na,na
+P78352,DLG4,Q09470,KCNA1,0.681,na,na,na,na,na,na,na,na,na,na,na,na,na,11937501 12435606 ,na,na
+P78352,DLG4,P48050,KCNJ4,0.659,na,na,na,na,na,na,na,na,na,na,na,na,na,14960569 10627592 11997254 ,na,na
+P78352,DLG4,P98164,LRP2,0.636,na,na,na,na,na,na,na,na,na,na,na,na,na,10827173 12713445 ,na,na
+P78352,DLG4,Q9C0C4,SEMA4C,0.623,na,na,na,na,na,na,na,na,na,na,na,na,na,11134026 ,na,na
+P78352,DLG4,Q8N2Q7,NLGN1,0.61,na,na,na,na,na,na,na,na,na,na,na,na,na,11937501 9278515 ,na,na
+P78352,DLG4,Q16478,GRIK5,0.569,na,na,na,na,na,na,na,na,na,na,na,na,na,11279111 9808460 ,na,na
+P78352,DLG4,Q92796,DLG3,0.523,na,na,na,na,na,na,na,na,na,na,na,na,na,10026200 ,na,na
+P78352,DLG4,Q14957,GRIN2C,0.523,na,na,na,na,na,na,na,na,na,na,na,na,na,11937501 ,na,na
+P78352,DLG4,P35326,SPRR2A,0.523,na,na,na,na,na,na,na,na,na,na,na,na,na,18155796 ,na,na
+P78352,DLG4,P16389,KCNA2,0.523,na,na,na,na,na,na,na,na,na,na,na,na,na,12435606 ,na,na
+P78352,DLG4,P04626,ERBB2,0.523,na,na,na,na,na,na,na,na,na,na,na,na,na,10839362 ,na,na
+P78352,DLG4,P06241,FYN,0.507,na,na,na,na,na,na,na,na,na,na,na,na,na,9892651 12419528 ,na,na
+P78352,DLG4,Q9Y698,CACNG2,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,11805122 11140673 ,na,na
+P78352,DLG4,Q9P2E7,PCDH10,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,23260144 ,na,na
+P78352,DLG4,Q9NQT8,KIF13B,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,10859302 ,na,na
+P78352,DLG4,Q96FJ2,DYNLL2,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,10844022 ,na,na
+P78352,DLG4,Q14289,PTK2B,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,12576483 ,na,na
+P78352,DLG4,P78559,MAP1A,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,9786987 ,na,na
+P78352,DLG4,P63252,KCNJ2,0.454,6SPZ,na,A,55,249,P;Q,422;422,427;427,na,X-ray diffraction,2.08,0.0,1.0,10627592 ,na,na
+P78352,DLG4,P63167,DYNLL1,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,10844022 ,na,na
+P78352,DLG4,P39086,GRIK1,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,12597860 ,na,na
+P78352,DLG4,O75084,FZD7,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,12067714 ,na,na
+P78352,DLG4,O60333,KIF1B,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,12097473 ,na,na
+P78352,DLG4,O14964,HGS,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,12151521 ,na,na
+P78352,DLG4,O14936,CASK,0.454,na,na,na,na,na,na,na,na,na,na,na,na,na,12151521 ,na,na
+P78352,DLG4,O14514,BAI1,0.396,na,na,na,na,na,na,na,na,na,na,na,na,na,23782696 11937501 ,na,na
+P78352,DLG4,Q9UPX8,SHANK2,0.376,na,na,na,na,na,na,na,na,na,na,na,na,na,10844022 10527873 ,na,na
+P78352,DLG4,Q9P0K1,ADAM22,0.376,na,na,na,na,na,na,na,na,na,na,na,na,na,16990550 ,na,na
+P78352,DLG4,Q9H204,MED28,0.376,na,na,na,na,na,na,na,na,na,na,na,na,na,16964398 ,na,na
+P78352,DLG4,Q14500,KCNJ12,0.376,na,na,na,na,na,na,na,na,na,na,na,na,na,14960569 15024025 ,na,na
+P78352,DLG4,P54829,PTPN5,0.376,na,na,na,na,na,na,na,na,na,na,na,na,na,27457929 ,na,na
+P78352,DLG4,P22001,KCNA3,0.376,na,na,na,na,na,na,na,na,na,na,na,na,na,17854350 21726550 ,na,na
+P78352,DLG4,Q07954,LRP1,0.332,na,na,na,na,na,na,na,na,na,na,na,na,na,10827173 ,na,na
+P78352,DLG4,Q9Y2H0,DLGAP4,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,9115257 ,na,na
+P78352,DLG4,Q9UP38,FZD1,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,12067714 ,na,na
+P78352,DLG4,Q9ULV1,FZD4,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,12067714 ,na,na
+P78352,DLG4,Q9NZV8,KCND2,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,12435606 ,na,na
+P78352,DLG4,Q9NZ94,NLGN3,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,9278515 ,na,na
+P78352,DLG4,Q9BTT6,LRRC1,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,11440998 ,na,na
+P78352,DLG4,Q96PV0,SYNGAP1,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,9581761 ,na,na
+P78352,DLG4,Q8NFZ4,NLGN2,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,9278515 ,na,na
+P78352,DLG4,Q14332,FZD2,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,12067714 ,na,na
+P78352,DLG4,P35609,ACTN2,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,12435606 ,na,na
+P78352,DLG4,P28335,HTR2C,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,12006486 ,na,na
+P78352,DLG4,P23470,PTPRG,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,10521598 ,na,na
+P78352,DLG4,P15529,CD46,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,11714708 ,na,na
+P78352,DLG4,P05067,APP,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,20573181 ,na,na
+P78352,DLG4,O95886,DLGAP3,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,9115257 ,na,na
+P78352,DLG4,O43166,SIPA1L1,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,22117215 ,na,na
+P78352,DLG4,O14910,LIN7A,0.309,na,na,na,na,na,na,na,na,na,na,na,na,na,10341223 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,9TNG,na,A,302,403,A,302,403,na,X-ray diffraction,0.95,0,1,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,9TNF,na,A;B,302;302,403;403,A;B,302;302,403;403,na,X-ray diffraction,1.45,0,0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,9A2F,none,none,none,none,none,none,none,none,none,none,none,none,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,9A2E,none,none,none,none,none,none,none,none,none,none,none,none,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,8AH8,na,A,302,403,A,302,403,na,X-ray diffraction,1.5,0.0,0.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,8AH7,na,A,302,403,A,302,403,na,X-ray diffraction,1.25,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,8AH6,na,A;B,302;302,403;403,A;B,302;302,403;403,na,X-ray diffraction,1.63,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,8AH5,na,A,302,403,A,302,403,na,X-ray diffraction,1.25,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,8AH4,na,A;B;C;D;E;F,302;302;302;302;302;302,403;403;403;403;403;403,A;B;C;D;E;F,302;302;302;302;302;302,403;403;403;403;403;403,na,X-ray diffraction,1.48,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6SPZ,na,A,55,249,A,55,249,P63252,X-ray diffraction,2.08,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6SPV,na,A,55,249,A,55,249,na,X-ray diffraction,2.04,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJN,na,A;B,302;302,403;403,A;B,302;302,403;403,na,X-ray diffraction,1.8,0.0,0.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJL,na,A;B,302;302,403;403,A;B,302;302,403;403,na,X-ray diffraction,1.043,0.0,2.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJK,na,A,305,403,A,305,403,na,X-ray diffraction,1.046,0.0,2.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJJ,na,A,305,403,A,305,403,na,X-ray diffraction,1.7,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJI,na,A;B;C;D;E;F,305;305;305;305;305;305,403;403;403;403;403;403,A;B;C;D;E;F,305;305;305;305;305;305,403;403;403;403;403;403,na,X-ray diffraction,1.5,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJG,na,A;B;C;D,302;302;302;302,403;403;403;403,A;B;C;D,302;302;302;302,403;403;403;403,na,X-ray diffraction,2.003,0.0,0.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJF,na,A;B;C;D,302;302;302;302,403;403;403;403,A;B;C;D,302;302;302;302,403;403;403;403,na,X-ray diffraction,1.5,0.0,0.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,6QJD,na,A;B;C;D,302;302;302;302,393;393;393;393,A;B;C;D,302;302;302;302,393;393;393;393,na,X-ray diffraction,1.551,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,5JXB,na,A;C,309;309,413;413,A;C,309;309,413;413,J3QQ18,X-ray diffraction,2.9,0.0,0.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,5J7J,na,B,1,19,B,1,19,P0DP33,Solution NMR,na,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,3ZRT,na,A;B;C;D,61;61;61;61,249;249;249;249,A;B;C;D,61;61;61;61,249;249;249;249,na,X-ray diffraction,3.398,0.0,0.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,3K82,na,A,305,402,A,305,402,na,X-ray diffraction,1.4,0.0,3.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,3I4W,na,A;B;C;D,302;302;302;302,403;403;403;403,A;B;C;D,302;302;302;302,403;403;403;403,na,X-ray diffraction,1.35,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,2MES,na,B,1,71,B,1,71,P0DP33,Solution NMR,na,0.0,1.0,9182804 ,na,na
+P78352,DLG4,P78352,DLG4,0.236,1KEF,na,A,62,154,A,62,154,na,Solution NMR,na,0.0,0.0,9182804 ,na,na
+P78352,DLG4,Q9UHC3,ASIC3,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,15317815 ,na,na
+P78352,DLG4,Q9HAP6,LIN7B,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,10341223 ,na,na
+P78352,DLG4,Q96NW7,LRRC7,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,12390249 ,na,na
+P78352,DLG4,Q8N0W4,NLGN4X,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,11368788 ,na,na
+P78352,DLG4,Q16584,MAP3K11,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,11152698 ,na,na
+P78352,DLG4,Q15700,DLG2,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,9182804 ,na,na
+P78352,DLG4,Q02779,MAP3K10,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,11152698 ,na,na
+P78352,DLG4,P54725,RAD23A,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,23260144 ,na,na
+P78352,DLG4,P42263,GRIA3,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,16990550 ,na,na
+P78352,DLG4,P42262,GRIA2,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,16990550 ,na,na
+P78352,DLG4,P33402,GUCY1A2,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,11572861 ,na,na
+P78352,DLG4,P28223,HTR2A,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,12682061 ,na,na
+P78352,DLG4,O95970,LGI1,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,16990550 ,na,na
+P78352,DLG4,O60260,PARK2,0.21,na,na,na,na,na,na,na,na,na,na,na,na,na,11679592 ,na,na
