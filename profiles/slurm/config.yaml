@@ -1,4 +1,4 @@
-slurm: true
+executor: slurm
 jobs: 1
 cores: 1
 local-cores: 1
