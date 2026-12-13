@@ -1,0 +1,6 @@
+start;end;pfam_domain;accession
+31;64;Polyubiquitination (PEST) N-terminal domain of MAGUK;PF10608
+65;149;PDZ domain;PF00595
+245;312;PDZ-associated domain of NMDA receptors;PF10600
+434;490;SH3 domain;PF00018
+534;710;Guanylate kinase;PF00625

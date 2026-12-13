@@ -4,6 +4,7 @@ curators:
     - DCI, Denmark
 uniprot_ac: P48539
 refseq_id: NP_006189
+ensembl_transcript_id: ENST00000328619
 allosigma_distance_cutoff:
 - 5.5
 allosigma_distance_mode:
@@ -11,5 +12,6 @@ allosigma_distance_mode:
 review_status: 0
 structure_source: AFDB
 linker_design: false
-pdb_id: PCP4_2-62.pdb
+pdb_id: ''
+cofactors_in_structure: []
 stability_foldx_version: null
