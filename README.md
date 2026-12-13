@@ -67,10 +67,10 @@ Before running the pipeline, please ensure that all the requirements are met.
 
 The pipeline necessitates a CSV input file, a folder containing the scripts essential for the MAVISP framework (mavisp_templates), and a config.yaml file specifying the locations of the scripts essential for the pipeline. The input file, 'input.csv,' and the scripts directory should reside in the same directory as the Snakefile (an example is provided in the repository). The CSV file should encompass the subsequent comma-separated columns:
 
-|protein|uniprot_ac|uniprot_id|trimmed|ref_seq|enst_id|research_field|binding_state|input_pdb|structure_source|model|curator_name|affiliation|
-|-------|----------|----------|-------|-------|---|--------------|-------------|---------|----------------|-----|------------|-----------|
-|GPR42|O15529|GPR42_HUMAN|13-324_400-534|NP_001335124||elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|
-|PSG9|Q00887|PSG9_HUMAN|31-418|NP_002775||elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|
+|protein|uniprot_ac|uniprot_id|trimmed|ref_seq|enst_id|research_field|binding_state|input_pdb|structure_source|model|curator_name|affiliation|linker_design|
+|-------|----------|----------|-------|-------|---|--------------|-------------|---------|----------------|-----|------------|-----------|-------------|
+|GPR42|O15529|GPR42_HUMAN|13-324_400-534|NP_001335124||elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|false|
+|PSG9|Q00887|PSG9_HUMAN|31-418|NP_002775||elegant|free||AFDB|v3|Pablo Sanchez-Izquierdo|"DTU, Denmark; DCI, Denmark"|false|
 
 where:
 "protein" is the hugo name of the protein
@@ -93,6 +93,8 @@ where:
 | `PDB` | Experimental Protein Data Bank structure | An uppercase four-character PDB ID, such as `3PTB` |
 | `Mod` | Homology or edited template-based model | The experimental template’s uppercase PDB ID, or `AFDB`, `AF2`, or `AF3` for a predicted template |
 | `AlphaFill` | Cofactor-bound model prepared with AlphaFill | `v4` for an AlphaFill-provided model, `v6` for a supplied AFDB v6 model, or `AF3` or `AF2` for a supplied AlphaFold model |
+
+- `linker_design` is optional and defaults to `false`. Set it to `true` only for `Mod` entries with an intentionally designed linker. This relaxes the missing-position check across the entire entry. Mutation-list generation reports all missing PDB positions within the requested ranges and omits their mutations. A wild-type mismatch at a present position still causes an error. The value is written as a boolean in `metadata.yaml`. See the [linker-design example](example/linker_design/) to test both settings.
 
 PDB IDs are validated for format and must use uppercase letters. When updating a legacy entry, confirm the correct source and model before changing the CSV and the corresponding repository paths.
 

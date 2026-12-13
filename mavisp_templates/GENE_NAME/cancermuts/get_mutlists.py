@@ -67,7 +67,7 @@ def pdb_dict(pdb_file):
     
     return pdb_dict
 
-def check_WT(metatable, pdb_dict, error_file,exclude_sanity_check):
+def check_WT(metatable, pdb_dict, error_file, exclude_sanity_check, *, allow_missing_pdb_residues=False):
     '''The function compares the wt residue of the metatable
     and of the pdb and returns a filtered metatable not including
     the rows with unmatched wt residues. Furthermore, it creates
@@ -79,8 +79,12 @@ def check_WT(metatable, pdb_dict, error_file,exclude_sanity_check):
     
     # Check pdb range and cancermuts metatable range
     # to be correspondent
-    if metatable['wt_pdb'].isnull().values.any():
-        if not exclude_sanity_check:
+    missing = metatable['wt_pdb'].isna()
+    if missing.any():
+        if allow_missing_pdb_residues:
+            positions = ', '.join(map(str, sorted(metatable.loc[missing, 'aa_position'].unique())))
+            log.warning(f"Omitting mutations at positions missing from the PDB: {positions}")
+        elif not exclude_sanity_check:
             log.error('Please check the residue range in the pdb(s) and ' \
                        'the range used in cancermuts correspond. \n' \
                        'Inconsistencies found. Exiting...')
@@ -95,7 +99,10 @@ def check_WT(metatable, pdb_dict, error_file,exclude_sanity_check):
 
 
     # Create dataframe containing the unmatched residues
-    error_df = metatable.loc[~(metatable['wt_3L'].str.upper() == metatable['wt_pdb'])].drop_duplicates(subset = ['wt_3L', 'aa_position', 'wt_pdb']).copy()
+    matches = metatable['wt_3L'].str.upper().eq(metatable['wt_pdb'])
+    error_df = metatable.loc[~missing & ~matches].drop_duplicates(
+        subset=['wt_3L', 'aa_position', 'wt_pdb']
+    ).copy()
     
     # If the error dataframe contains unmatches
     if not exclude_sanity_check and not error_df.empty:
@@ -121,7 +128,7 @@ def check_WT(metatable, pdb_dict, error_file,exclude_sanity_check):
         if not exclude_sanity_check:
             log.info('All the WT residues match correctly.')
 
-    checked_df = metatable.loc[(metatable['wt_3L'].str.upper() == metatable['wt_pdb'])].copy()
+    checked_df = metatable.loc[matches].copy()
     checkef_df = checked_df.drop(columns = 'wt_pdb')
 
     return checked_df
@@ -300,6 +307,13 @@ def main():
                         required = False,
                         help = s_helpstr)
 
+    parser.add_argument(
+        "--allow-missing-pdb-residues",
+        action="store_true",
+        help=("Skip mutations at positions missing from the PDB, such as a designed linker. "
+              "Wild-type identity is still checked at present positions."),
+    )
+
     mutatex_helpstr = "Generate mutatex mutlist"
     parser.add_argument("-M", "--mutatex",
                         action = 'store_true',
@@ -373,7 +387,10 @@ def main():
     filtered_df['mut_3L'] = filtered_df['alt_aa'].apply(seq3) 
     
     # Check WT residues
-    input_df = check_WT(filtered_df, pdb_dictionary, 'wt.err',args.exclude_sanity_check)
+    input_df = check_WT(
+        filtered_df, pdb_dictionary, 'wt.err', args.exclude_sanity_check,
+        allow_missing_pdb_residues=args.allow_missing_pdb_residues,
+    )
     
     # Generate one letter mutlist 
     output = f'mutlist_{date}.txt'
