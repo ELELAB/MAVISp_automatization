@@ -27,3 +27,13 @@ requests for the accepted accessions.
 
 Both shell scripts default to /data/databases/uniprot-human/. Set
 UNIPROT_SNAPSHOT_DIR only when using a different snapshot directory.
+
+Review the workflow input fields in mavisp_input.csv before running Snakemake.
+The preparation script fills enst_id when the selected RefSeq protein has a
+unique Ensembl transcript in the MANE summary. It leaves enst_id blank when
+there is no unique match. The review CSV also shows the selected transcript.
+For non-MANE entries, verify the transcript manually if you want to supply one.
+
+Generated rows set linker_design to false. For an intentionally designed
+linker, set linker_design to true, use structure_source Mod, and supply the
+edited PDB and the appropriate model and trimmed ranges.

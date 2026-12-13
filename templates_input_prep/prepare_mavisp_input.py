@@ -11,12 +11,12 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 COLUMNS = [
-    'protein', 'uniprot_ac', 'uniprot_id', 'trimmed', 'ref_seq',
+    'protein', 'uniprot_ac', 'uniprot_id', 'trimmed', 'ref_seq', 'enst_id',
     'research_field', 'binding_state', 'input_pdb', 'structure_source', 'model',
-    'curator_name', 'affiliation'
+    'curator_name', 'affiliation', 'linker_design'
 ]
 REVIEW_COLUMNS = [
-    'protein', 'uniprot_ac', 'ref_seq', 'refseq_selection_status',
+    'protein', 'uniprot_ac', 'ref_seq', 'enst_id', 'refseq_selection_status',
     'perfect_match_candidates', 'mane_candidates', 'uniprot_id',
     'sequence_length', 'pdb_status', 'issues'
 ]
@@ -63,8 +63,9 @@ def load_mane(path):
                      keep_default_na=False, comment='#')
     df.columns = df.columns.str.strip()
     require_columns(df, ('symbol', 'RefSeq_prot', 'MANE_status'), path)
-    for col in ('symbol', 'RefSeq_prot', 'MANE_status'):
+    for col in ('symbol', 'MANE_status'):
         df[col] = df[col].map(clean)
+    df['RefSeq_prot'] = df['RefSeq_prot'].map(accession_base)
     return df
 
 
@@ -100,11 +101,20 @@ def select_refseq(protein, accession, matches, mane):
         (mane['symbol'] == protein) &
         (mane['MANE_status'].str.contains('MANE Select', case=False, regex=False))
     ]
-    mane_ids = {accession_base(x) for x in mane_rows['RefSeq_prot']}
+    mane_ids = set(mane_rows['RefSeq_prot'])
     selected = sorted(set(candidates) & mane_ids)
     if len(selected) == 1:
         return selected[0], 'mane_selected_among_100_percent', candidates, selected
     return '', 'ambiguous_100_percent_matches', candidates, selected
+
+
+def select_ensembl_transcript(refseq_id, mane):
+    if not refseq_id or 'Ensembl_nuc' not in mane.columns:
+        return ''
+    rows = mane.loc[mane['RefSeq_prot'] == refseq_id, 'Ensembl_nuc']
+    candidates = {accession_base(value) for value in rows}
+    transcripts = {value for value in candidates if re.fullmatch(r'ENST\d+', value)}
+    return next(iter(transcripts)) if len(transcripts) == 1 else ''
 
 
 def make_session():
@@ -193,6 +203,7 @@ def main():
         protein, accession = row.PROTEIN, row.UNIPROT
         refseq_id, selection, candidates, mane_candidates = select_refseq(
             protein, accession, matches, mane)
+        enst_id = select_ensembl_transcript(refseq_id, mane)
         problems = []
         if not refseq_id:
             problems.append(selection)
@@ -213,16 +224,17 @@ def main():
         prepared.append({
             'protein': protein, 'uniprot_ac': accession,
             'uniprot_id': uniprot_id, 'trimmed': trimmed, 'ref_seq': refseq_id,
+            'enst_id': enst_id,
             'research_field': args.research_field,
             'binding_state': 'free',
             'input_pdb': f'{accession}.pdb',
             'structure_source': args.structure_source,
             'model': args.model, 'curator_name': args.curator,
-            'affiliation': args.affiliation
+            'affiliation': args.affiliation, 'linker_design': 'false'
         })
         review.append({
             'protein': protein, 'uniprot_ac': accession,
-            'ref_seq': refseq_id, 'refseq_selection_status': selection,
+            'ref_seq': refseq_id, 'enst_id': enst_id, 'refseq_selection_status': selection,
             'perfect_match_candidates': ';'.join(candidates),
             'mane_candidates': ';'.join(mane_candidates),
             'uniprot_id': uniprot_id, 'sequence_length': length,
