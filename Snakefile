@@ -49,6 +49,9 @@ STRUCTURE_MODEL_RULES = {
 }
 
 
+# Keep the model wildcard from consuming the IDP collection suffix.
+COLLECTION_MODEL_PATTERN = "(?:" + "|".join(pattern for pattern, _ in STRUCTURE_MODEL_RULES.values()) + ")"
+
 def mutation_converter(x):
     return f"p.{IUPACData.protein_letters_1to3.get(x[0])}{x[1:-1]}\
                         {IUPACData.protein_letters_1to3.get(x[-1])}"
@@ -2203,6 +2206,8 @@ rule collect_outputs:
         metadata = lambda wcs: f"{wcs.hugo_name}/metadata/metadata.yaml"
     output:
         temp("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.done")
+    wildcard_constraints:
+        model=COLLECTION_MODEL_PATTERN
     run:
         hn   = wildcards.hugo_name
         out  = Path(hn) / "simple_mode"
@@ -2387,6 +2392,8 @@ rule collect_outputs_idps:
         metadata = lambda wcs: f"{wcs.hugo_name}/metadata/metadata.yaml"
     output:
         temp("{hugo_name}/simple_mode/collection__{research_field}__{binding_state}__{structure_source}__{resrange}__{uniprot_ac}__{model}.idp.done")
+    wildcard_constraints:
+        model=COLLECTION_MODEL_PATTERN
     run:
         hn   = wildcards.hugo_name
         out  = Path(hn) / "simple_mode"
