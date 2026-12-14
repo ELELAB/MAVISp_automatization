@@ -245,7 +245,7 @@ Notice that when using the `idps` target rule, the PDB file always needs to be s
 
 - **Prediction of early folding sites**: EFoldMine is employed in order to predict regions with early folding propensity from the target protein's primary sequence, so that it can be subsequently identified whether the mutation sites of the investigated variants fall within the predicted early folding regions. The EFoldMine output is stored in the "efoldmine/" folder.
 
-- **Metadata generation step**: All the relevant information of the curation of each protein for each run is stored in "metadata" folder.
+- **Metadata generation step**: All the relevant information of the curation of each protein for each run is stored in "metadata" folder. The pipeline omits `allosigma_distance_cutoff` and `allosigma_distance_mode` from generated metadata. Add both fields manually when adding AlloSigMA results under `simple_mode/long_range/`.
 
 - **Output collection**: The most relevant outputs from all the steps are collected in one single folder that will be further used to automatically generate the mavisp.csv. The output is stored in the "simple_mode" folder.  
 
