@@ -2005,8 +2005,6 @@ rule metadata:
             'uniprot_ac': uniprot_ac,
             'refseq_id': refseq_id,
             'ensembl_transcript_id': ensembl_transcript_id,
-            'allosigma_distance_cutoff': [5.5],
-	    'allosigma_distance_mode': ['atomic_contacts'],
             'review_status': 0,
             'structure_source': structure_source,
             'linker_design': params.linker_design,
