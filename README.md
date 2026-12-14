@@ -341,6 +341,7 @@ BLM
 │   │   ├── config_alphafolddb.yaml
 │   │   ├── get_alphafolddb_data.py
 │   │   ├── readme.txt
+│   │   ├── readme_alphafold.txt
 │   │   └── regions_pLDDT.csv
 │   ├── domain_annotations
 │   │   ├── domains_mutlist.csv
