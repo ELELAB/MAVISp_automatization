@@ -10,10 +10,6 @@ curators:
 uniprot_ac: P78352
 refseq_id: NP_001308004
 ensembl_transcript_id: ENST00000302955
-allosigma_distance_cutoff:
-- 5.5
-allosigma_distance_mode:
-- atomic_contacts
 review_status: 0
 structure_source: PDB
 linker_design: false
